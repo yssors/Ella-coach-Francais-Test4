@@ -1,0 +1,2 @@
+# PDF extraction dependencies
+pymupdf>=1.24.0

@@ -69,39 +69,41 @@ Un coach d’orthographe et de grammaire pour Ella (élève de Cycle d’Orienta
 | Lexique | — | « Mots à savoir » |
 | Annexes | — | Trucs mnémotechniques |
 
-### 4.2 Modèle de données (contenu structuré)
+### 4.2 Contenu extrait pour LLM (en place)
 
-Chaque règle devient un fichier (ou entrée) versionné, par ex. `content/rules/07-participes-passes.yaml` :
+Le PDF local `content/source/memento_2021.pdf` est extrait en Markdown optimisé contexte :
 
-```yaml
-id: "07"
-slug: "participes-passes"
-title: "Accord des participes passés"
-section: "accords"
-source:
-  pdf: "https://coveveyse.ch/wp-content/uploads/2024/03/memento_2021.pdf"
-  pages: [11]          # indicatif ; à affiner après extraction propre
-  memento_ref: "Règle 7"
-summary: |
-  # Résumé fidèle, reformulé sans ajouter de règle
-statements:
-  - id: "07.base.sans-aux"
-    text: "Sans auxiliaire, le PP s'accorde comme un adjectif…"
-  - id: "07.etre"
-    text: "Avec être, le PP s'accorde avec le sujet…"
-  # …
-exceptions: []
-examples:
-  - text: "Recouverte de neige, la campagne dormait."
-    tags: ["sans-auxiliaire"]
-mnemonics: []
-difficulty: 3          # 1–5, heuristique pour le coach
-prerequisites: ["01", "06"]
-exercise_hints:
-  focus: ["CVD avant/après", "pronominaux", "fait/laissé + infinitif"]
+```
+content/
+  source/memento_2021.pdf          # autorité
+  memento/
+    INDEX.md                       # navigation
+    FULL.md                        # tout le mémento
+    rules/NN-slug.md               # 59 fichiers (frontmatter YAML + corps)
+    mots-a-savoir.md
+    mnemoniques.md
 ```
 
-**Règle d’or d’extraction :** le champ `statements` doit être traçable au PDF. Reformulation OK ; ajout de cas hors mémento = interdit.
+Chaque règle :
+
+```yaml
+---
+id: 07
+slug: participes-passes
+title: "Accord des participes passés"
+section: accords
+booklet_pages: [11, 12]
+memento_ref: "Règle 7"
+---
+# Règle 7 — …
+# corps fidèle extrait du PDF
+```
+
+**Usage Claude Code :** charger `rules/NN-*.md` pour une séance ciblée ; `FULL.md` seulement si besoin d’un panorama.
+
+**Règle d’or :** le corps Markdown doit rester traçable au PDF. Reformulation pédagogique OK en séance ; ajout de cas hors mémento = interdit.
+
+Script : `scripts/extract_memento.py`.
 
 ### 4.3 Exercices
 
@@ -177,9 +179,8 @@ ella-coach-francais/
 │   └── DECISIONS.md          # décisions tranchées
 ├── content/
 │   ├── SOURCE.md             # lien + licence / usage du PDF
-│   ├── rules/                # 59 règles structurées
-│   ├── mots-a-savoir/        # listes découpées
-│   └── mnemonics/
+│   ├── source/memento_2021.pdf
+│   └── memento/              # extraction Markdown LLM (INDEX, FULL, rules/)
 ├── exercises/                # banques d’items par règle
 ├── progress/                 # état apprenant (local)
 └── scripts/                  # validation schéma, stats
@@ -208,8 +209,9 @@ ella-coach-francais/
 - Valider personas, MVP, modèle de contenu, ton, suivi.
 
 ### Phase 1 — Fondation contenu
-- Extraire / structurer règles 1–59 + mots à savoir + mnémotechniques.
-- `CLAUDE.md` v1 + 1 parcours démo (ex. homophones 34–37).
+- [x] PDF local + extraction Markdown des règles 1–59 + mots à savoir + mnémotechniques.
+- [ ] `CLAUDE.md` v1 + 1 parcours démo (ex. homophones 34–37).
+- [ ] Relecture spot-check fidélité vs PDF (règles critiques 6, 7, 14, 58…).
 
 ### Phase 2 — Coaching opérationnel
 - Banque d’exercices pour un premier bloc (Homophones **ou** Accords — à trancher).

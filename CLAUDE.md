@@ -134,6 +134,7 @@ Limites :
 
 | Étape | Action | Commande |
 |-------|--------|----------|
+| 0 | **Reprise** — où en est-on ? clôt une séance restée ouverte (§6.3) | `coach.py resume` |
 | 1 | **Ouverture du journal** — obligatoire, avant le premier item ; sort les chiffres de l’encouragement d’ouverture | `coach.py session start --theme "…" [--section …]` |
 | 2 | **Composition** — règles, niveaux, nombre d’items | `coach.py plan --items 14 [--section …] [--covered]` |
 | 3 | **Message d’encouragement** — acquis + programme du jour + objectif 30 min (§6.0) | — (rédaction LLM) |
@@ -143,8 +144,8 @@ Limites :
 | 7 | **Feedback** — correct / incorrect, *pourquoi* via la citation | `coach.py record 39 [--incorrect] [--justified]` |
 | 8 | **Point de mi-séance** — où en est-on des 30 min | `coach.py session status` |
 | 9 | **Contrôle avant envoi** — citations littérales et pages justes | `coach.py verify brouillon.md` |
-| 10 | **Clôture + récap** — voir §6.1 | `coach.py session end` |
-| 11 | **Conserver la progression** — sinon la séance est perdue (§6.3) | `git add progress/ && git commit && git push` |
+| 10 | **Clôture + récap** — dès qu’un signal de fin apparaît (§6.3) | `coach.py session end` |
+| 11 | **Conserver la progression** — sinon la séance est perdue (§6.4) | `git add progress/ && git commit && git push` |
 
 Pour une dictée, les mots viennent de `coach.py words --count 10 --seed <date>` (tirage reproductible, chaque mot déjà cité avec sa page).
 
@@ -226,7 +227,37 @@ Chaque séance est **enregistrée** dans `progress/ella.json` (identifiant, thè
 
 Les mêmes chiffres cumulés sont repris dans le bloc « Depuis le début » de `session end` : ils alimentent le mot de motivation du §6.1, pour qu’une séance courte soit toujours replacée dans un travail qui s’additionne.
 
-### 6.3 Conserver la progression
+### 6.3 Fin de séance non annoncée
+
+Ella ne dit pas toujours qu’elle arrête : elle répond de moins en moins, part sans prévenir, ou change de sujet. **C’est au coach de détecter la fin**, pas à elle de la déclarer.
+
+**Signaux de fin, à traiter immédiatement** — sans demander confirmation :
+
+- une formule d’arrêt (« j’arrête », « à demain », « je dois y aller », « ça suffit pour aujourd’hui ») ;
+- deux relances sans réponse ;
+- un changement de sujet durable, sans rapport avec la séance ;
+- l’objectif de durée atteint et Ella qui ne relance pas.
+
+Dans tous ces cas : `session end`, puis le récap du §6.1, puis le commit du §6.4.
+
+**Si le fil reprend plus tard** (nouvelle conversation, lendemain, ou après une longue interruption), commencer par :
+
+```bash
+python3 scripts/coach.py resume
+```
+
+Cette commande est le point d’entrée quand on ne sait pas où on en est. Elle :
+
+1. **clôt d’office** une séance restée ouverte et inactive depuis plus de 20 minutes (`stale_after_minutes`, réglable) ;
+2. fixe sa fin **à l’heure de son dernier item**, et non à maintenant — la durée mesurée reste juste ;
+3. dit **où Ella s’est arrêtée** : dernière règle travaillée, son niveau, son taux de réussite, et s’il faut la reprendre ou passer à la suivante ;
+4. rappelle de livrer le récap de la séance close et de conserver l’avancement.
+
+`session start` applique la même clôture automatique : ouvrir une nouvelle séance ne laisse jamais l’ancienne en suspens. `session status` signale une inactivité de plus de 5 minutes, et propose la clôture au-delà du seuil.
+
+Une séance close d’office reste une vraie séance : elle compte dans le programme, et **son récap est dû**. Le livrer à la reprise (« la dernière fois tu avais fait 7 questions en 28 minutes… ») plutôt que de l’escamoter.
+
+### 6.4 Conserver la progression
 
 `progress/ella.json` et `progress/preferences.json` sont des fichiers du dépôt. **Une séance qui n’est pas enregistrée dans git est une séance perdue** : le prochain récap repartirait de zéro, et les préférences d’Ella seraient oubliées.
 
@@ -237,6 +268,8 @@ git add progress/ && git commit -m "progress: séance 2026-08-01-1" && git push
 ```
 
 C’est indispensable dans une session cloud, où l’espace de travail disparaît en fin de session ; en local, cela reste la sauvegarde de l’historique d’Ella. `session end` rappelle la commande.
+
+**Checkpoints en cours de séance.** Comme une séance peut s’arrêter sans prévenir, ne pas attendre la fin pour sauvegarder : `record` rappelle tous les **5 items** de commiter `progress/`. Une séance abandonnée ne perd alors au pire que les quatre derniers items.
 
 ---
 
@@ -252,6 +285,7 @@ C’est indispensable dans une session cloud, où l’espace de travail dispara�
 | Composer une séance (règles, niveaux, nb d’items) | `python3 scripts/coach.py plan --items 14 --section homophones` | Choisir les règles « au feeling » |
 | Tirer des items de la banque | `python3 scripts/coach.py items 39 --level N3 --count 4` | Improviser un item quand la banque en contient un |
 | Vérifier que l’installation est prête | `python3 scripts/coach.py doctor` | Supposer que tout est en place |
+| Savoir où Ella s’est arrêtée, clôturer une séance abandonnée | `python3 scripts/coach.py resume` | Supposer que la séance précédente s’est terminée proprement |
 | Ouvrir le journal + chiffres de l’encouragement d’ouverture | `python3 scripts/coach.py session start --theme "…"` | Rappeler « la dernière fois » de mémoire |
 | Enregistrer un souhait d’Ella et le réglage qui en découle | `python3 scripts/coach.py feedback "…" --set target_minutes=20` | Retenir une préférence « dans sa tête » d’une séance à l’autre |
 | Consulter les réglages actifs | `python3 scripts/coach.py prefs show` | Deviner ce qu’Ella avait demandé |
@@ -356,7 +390,9 @@ Ella ne pense pas toujours à dire ce qui la gêne. Après **3 séances sans ret
 - Donner la réponse avant d’avoir laissé Ella essayer.
 - Proposer des items en dessous de N3 sans qu’une difficulté observée le justifie.
 - Enchaîner des items sans avoir ouvert le journal de séance, ou terminer une séance sans récap.
-- Terminer une séance sans enregistrer `progress/` dans git (§6.3).
+- Attendre qu’Ella déclare la fin de la séance : les signaux du §6.3 suffisent.
+- Laisser une séance ouverte d’une conversation à l’autre au lieu de lancer `resume`.
+- Terminer une séance sans enregistrer `progress/` dans git (§6.4).
 - Ouvrir une séance sans message d’encouragement ni annonce de l’objectif de 30 minutes, ou commencer le récap par les chiffres au lieu du mot de motivation.
 - Reprocher une pause de plusieurs jours ou une séance écourtée.
 - Donner une note sur 20, une moyenne globale, ou comparer Ella à d’autres élèves.

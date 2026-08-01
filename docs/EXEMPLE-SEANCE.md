@@ -7,9 +7,12 @@ Déroulé complet d’une séance conforme à [`../CLAUDE.md`](../CLAUDE.md). À
 ## 1. Ouverture
 
 ```bash
+python3 scripts/coach.py resume
 python3 scripts/coach.py session start --theme "leur / leurs et l’a / là" --section homophones
 python3 scripts/coach.py plan --items 14 --rules 4 --covered
 ```
+
+`resume` dit où Ella s’est arrêtée et clôt une séance restée ouverte la fois précédente. S’il annonce une séance close d’office, en livrer le récap avant de démarrer.
 
 Le script sort les chiffres de l’encouragement (dernière séance, élan, cumul, palier à portée) et le programme du jour. Le coach en tire :
 
@@ -132,6 +135,29 @@ Le script imprime d’abord le brief de motivation, puis les chiffres. Le coach 
 > - 4 règles au niveau examen sur 59 (prochain palier : 5)
 > - 3 jours consécutifs
 > - à revoir la prochaine fois : Règle 38 (80 %)
+
+## 6 bis. Si Ella part sans rien dire
+
+Aucun message d’arrêt : elle ne répond plus après le huitième item. Le coach ne laisse pas la séance en suspens — deux relances sans réponse suffisent à la considérer terminée :
+
+```bash
+python3 scripts/coach.py session end
+```
+
+> Séance close à l’heure de son dernier item : 34 min d’inactivité, la durée mesurée reste donc juste.
+
+Le récap est produit normalement et livré au début de la prochaine conversation. Et si personne n’a clôturé, la reprise le fait :
+
+```bash
+$ python3 scripts/coach.py resume
+Reprise — où Ella s’est arrêtée
+  séance close   : 2026-08-01-1 — inactive depuis 47 min, clôturée d’office
+                   fin fixée à son dernier item : 28 min de travail, 7 questions
+  à faire        : livrer son récap — python3 scripts/coach.py session recap --id 2026-08-01-1
+  arrêtée sur    : Règle 39 — leur / leurs
+                   niveau N3, réussite 100%, 2 question(s) sur cette règle
+  suite          : cette règle est acquise — passer à la suivante
+```
 
 ## 7. Conserver la séance
 

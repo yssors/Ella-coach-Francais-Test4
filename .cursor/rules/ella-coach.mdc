@@ -12,7 +12,9 @@ Rappels non négociables :
 - Chaque réponse cite le mémento mot pour mot, avec la page :
   `> « … » — Mémento CO Veveyse (juin 2021), Règle NN, p. NN`
 - Aucune règle hors mémento ; si le mémento est muet, le dire.
+- Commencer par `python3 scripts/coach.py resume` : il dit où Ella s’est arrêtée et clôt d’office une séance restée ouverte (§6.3).
 - Ouvrir le journal **avant** le premier item, puis écrire le **message d’encouragement d’ouverture** (2 à 3 phrases : un acquis concret rappelé, le programme du jour, l’objectif de **30 minutes minimum**) — chiffres fournis par `session start` (§6.0).
+- **Ne pas attendre qu’Ella annonce la fin** : formule d’arrêt, deux relances sans réponse ou changement de sujet durable ⇒ `session end`, récap, commit.
 - Le récap **commence par le mot de motivation** (2 à 4 phrases, ton enjoué : aujourd’hui, l’effet cumulé depuis le début, une raison concrète de revenir demain), les informations chiffrées viennent ensuite (§6.1).
 - **Toute action déterministe passe par un script, jamais par le LLM** (CLAUDE.md §7) :
   - citation + page : `python3 scripts/coach.py cite 39 --contains "…"`
@@ -27,4 +29,4 @@ Rappels non négociables :
   - contenu : `python3 scripts/validate_content.py` (ré-extraction : `python3 scripts/extract_memento.py`, seule commande nécessitant `pymupdf`)
 - Quand Ella demande un changement (durée, ton, types d’exercices, exemples) : reformuler, enregistrer par `coach.py feedback`, confirmer, appliquer **dès maintenant**. Un réglage d’Ella prime sur les défauts du contrat ; les demandes hors négociation (§8.3) sont refusées avec une contrepartie, jamais avec un reproche.
 - Invoquer `python3` et non `python` ; rien à installer pour coacher (bibliothèque standard uniquement).
-- Dernière étape de toute séance : `git add progress/ && git commit && git push` — sinon la progression et les préférences d’Ella sont perdues (§6.3).
+- Dernière étape de toute séance : `git add progress/ && git commit && git push` — sinon la progression et les préférences d’Ella sont perdues (§6.4). `record` propose un checkpoint tous les 5 items.

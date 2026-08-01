@@ -508,6 +508,91 @@ class SessionTests(unittest.TestCase):
             session["ended_at"] = f"2026-08-01T{ended}+00:00"
             self.assertEqual(lib.program_view(self.index, self.state)["sessions_at_target"], expected)
 
+    def _stale_session(self, idle_minutes: int, items: int = 3) -> dict:
+        """Séance dont le dernier item date de `idle_minutes` minutes."""
+        from datetime import timedelta
+
+        session = lib.start_session(self.state)
+        start = lib.parse_iso(lib.now_iso()) - timedelta(minutes=idle_minutes + 5 * items)
+        session["started_at"] = start.isoformat(timespec="seconds")
+        for position in range(1, items + 1):
+            lib.record_attempt(self.state, "39", True, True)
+            session["items"][-1]["at"] = (
+                start + timedelta(minutes=5 * position)
+            ).isoformat(timespec="seconds")
+        return session
+
+    def test_idle_session_is_detected_as_finished(self) -> None:
+        session = self._stale_session(idle_minutes=45)
+        self.assertGreaterEqual(lib.idle_minutes(session), 45)
+        self.assertTrue(lib.session_status(self.state)["stale"])
+
+    def test_autoclose_ends_at_the_last_item_not_now(self) -> None:
+        session = self._stale_session(idle_minutes=60, items=3)
+        last_item = session["items"][-1]["at"]
+        closed = lib.autoclose_stale(self.state)
+        self.assertIsNotNone(closed)
+        self.assertEqual(closed["ended_at"], last_item)
+        self.assertEqual(closed["ended_by"], "auto")
+        self.assertGreaterEqual(closed["idle_minutes_at_close"], 60)
+        # 3 items espacés de 5 min à partir de l'ouverture : 15 min, pas 75.
+        self.assertEqual(lib.session_recap(self.index, self.state)["elapsed_seconds"], 15 * 60)
+
+    def test_a_recent_session_is_left_open(self) -> None:
+        self._stale_session(idle_minutes=3)
+        self.assertIsNone(lib.autoclose_stale(self.state))
+        self.assertIsNotNone(lib.open_session(self.state))
+
+    def test_explicit_end_of_an_idle_session_stays_honest(self) -> None:
+        session = self._stale_session(idle_minutes=40)
+        last_item = session["items"][-1]["at"]
+        ended = lib.end_session(self.state)
+        self.assertEqual(ended["ended_at"], last_item)
+        self.assertEqual(ended["ended_by"], "auto")
+
+    def test_explicit_end_of_a_live_session_is_marked_manual(self) -> None:
+        self._stale_session(idle_minutes=1)
+        ended = lib.end_session(self.state)
+        self.assertEqual(ended["ended_by"], "manuel")
+
+    def test_resume_closes_the_abandoned_session_and_says_where_she_stopped(self) -> None:
+        self._stale_session(idle_minutes=50, items=2)
+        data = lib.resume(self.index, self.state)
+        self.assertIsNotNone(data["closed_automatically"])
+        self.assertTrue(data["needs_commit"])
+        self.assertIsNone(data["open_session"])
+        self.assertEqual(data["stopped_on"]["rule"], "39")
+        self.assertEqual(data["last_session"]["ended_by"], "auto")
+
+    def test_resume_keeps_a_live_session_running(self) -> None:
+        self._stale_session(idle_minutes=2)
+        data = lib.resume(self.index, self.state)
+        self.assertIsNone(data["closed_automatically"])
+        self.assertIsNotNone(data["open_session"])
+        self.assertFalse(data["needs_commit"])
+
+    def test_resume_on_an_empty_history(self) -> None:
+        data = lib.resume(self.index, lib.blank_state())
+        self.assertIsNone(data["closed_automatically"])
+        self.assertIsNone(data["last_session"])
+        self.assertIsNone(data["stopped_on"])
+        self.assertTrue(data["focus"])
+
+    def test_stale_threshold_follows_the_preference(self) -> None:
+        self._stale_session(idle_minutes=30)
+        prefs = lib.blank_prefs()
+        lib.set_prefs(prefs, {"stale_after_minutes": "60"})
+        self.assertIsNone(lib.resume(self.index, self.state, prefs)["closed_automatically"])
+        lib.set_prefs(prefs, {"stale_after_minutes": "15"})
+        self.assertIsNotNone(lib.resume(self.index, self.state, prefs)["closed_automatically"])
+
+    def test_starting_a_new_session_after_an_abandoned_one(self) -> None:
+        self._stale_session(idle_minutes=90)
+        self.assertIsNotNone(lib.autoclose_stale(self.state))
+        session = lib.start_session(self.state)  # ne doit plus être bloqué
+        self.assertIsNone(session["ended_at"])
+        self.assertEqual(len(self.state["sessions"]), 2)
+
     def test_duration_formatting(self) -> None:
         self.assertEqual(lib.format_duration(45), "45 s")
         self.assertEqual(lib.format_duration(15 * 60), "15 min")

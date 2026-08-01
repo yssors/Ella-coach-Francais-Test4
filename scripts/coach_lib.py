@@ -80,6 +80,14 @@ MAX_ITEM_GAP_S = 300
 # Attente de séance : au moins 30 minutes, davantage si l'élan est là.
 DEFAULT_TARGET_MINUTES = 30
 
+# Sans activité depuis ce délai, une séance est considérée comme terminée :
+# Ella ne dit pas toujours qu'elle s'arrête.
+DEFAULT_STALE_MINUTES = 20
+
+# Rappel de sauvegarde tous les N items, pour qu'une séance abandonnée ne
+# perde presque rien.
+CHECKPOINT_EVERY = 5
+
 # Paliers annoncés à Ella : ils rendent la progression tangible sans note.
 MILESTONES_RULES_AT_N3 = (5, 10, 20, 30, 40, 50, 59)
 MILESTONES_ITEMS = (25, 50, 100, 250, 500, 1000)
@@ -380,6 +388,13 @@ PREF_SPEC: dict[str, dict] = {
         "max": 20,
         "default": 10,
         "label": "Nombre de mots par dictée",
+    },
+    "stale_after_minutes": {
+        "kind": "int",
+        "min": 10,
+        "max": 120,
+        "default": DEFAULT_STALE_MINUTES,
+        "label": "Inactivité au bout de laquelle la séance est close d’office",
     },
     "celebrate_streaks": {
         "kind": "bool",
@@ -1015,7 +1030,7 @@ def opening_brief(
     }
 
 
-def session_status(state: dict) -> dict:
+def session_status(state: dict, stale_after: int = DEFAULT_STALE_MINUTES) -> dict:
     """Où en est la séance en cours par rapport à l'objectif de durée."""
     session = open_session(state)
     if session is None:
@@ -1024,6 +1039,7 @@ def session_status(state: dict) -> dict:
     elapsed = (parse_iso(now_iso()) - started).total_seconds() if started else 0.0
     target = session.get("target_minutes", DEFAULT_TARGET_MINUTES) * 60
     items = session["items"]
+    idle = idle_minutes(session) or 0.0
     return {
         "session": session["id"],
         "theme": session.get("theme"),
@@ -1033,14 +1049,60 @@ def session_status(state: dict) -> dict:
         "target_reached": elapsed >= target,
         "items": len(items),
         "correct": sum(1 for item in items if item["correct"]),
+        "idle_minutes": round(idle),
+        "stale": idle >= stale_after,
+        "stale_after_minutes": stale_after,
     }
 
 
-def end_session(state: dict) -> dict:
+def last_activity(session: dict) -> datetime | None:
+    """Dernier signe de vie : le dernier item, sinon l'ouverture."""
+    if session.get("items"):
+        return parse_iso(session["items"][-1].get("at"))
+    return parse_iso(session.get("started_at"))
+
+
+def idle_minutes(session: dict) -> float | None:
+    last = last_activity(session)
+    if last is None:
+        return None
+    now = parse_iso(now_iso())
+    return max(0.0, (now - last).total_seconds() / 60) if now else None
+
+
+def _close_at_last_activity(session: dict, idle: float) -> None:
+    last = last_activity(session)
+    session["ended_at"] = (last or parse_iso(now_iso())).replace(microsecond=0).isoformat()
+    session["ended_by"] = "auto"
+    session["idle_minutes_at_close"] = round(idle)
+
+
+def autoclose_stale(state: dict, after_minutes: int = DEFAULT_STALE_MINUTES) -> dict | None:
+    """Clôt une séance abandonnée, à l'heure de son dernier item.
+
+    Ella ne signale pas toujours qu'elle s'arrête. Fixer la fin au dernier item
+    (et non à maintenant) garde la durée mesurée honnête.
+    """
+    session = open_session(state)
+    if session is None:
+        return None
+    idle = idle_minutes(session)
+    if idle is None or idle < after_minutes:
+        return None
+    _close_at_last_activity(session, idle)
+    return session
+
+
+def end_session(state: dict, after_minutes: int = DEFAULT_STALE_MINUTES) -> dict:
     session = open_session(state)
     if session is None:
         raise CoachError("Aucune séance ouverte. Démarrer avec : coach.py session start")
-    session["ended_at"] = now_iso()
+    idle = idle_minutes(session)
+    if idle is not None and idle >= after_minutes:
+        _close_at_last_activity(session, idle)
+    else:
+        session["ended_at"] = now_iso()
+        session["ended_by"] = "manuel"
     return session
 
 
@@ -1224,6 +1286,84 @@ def session_recap(index: dict, state: dict, session_id: str | None = None) -> di
         "next_streak_milestone": _next_milestone(streak, MILESTONES_DAY_STREAK),
         "since_start": since_start,
         "next_focus": next_rules(index, state, count=2),
+    }
+
+
+def _session_digest(session: dict) -> dict:
+    items = session["items"]
+    started = parse_iso(session.get("started_at"))
+    ended = parse_iso(session.get("ended_at"))
+    elapsed = (ended - started).total_seconds() if started and ended else 0.0
+    target = session.get("target_minutes", DEFAULT_TARGET_MINUTES)
+    correct = sum(1 for item in items if item["correct"])
+    day = parse_iso(session["id"][:10] + "T00:00:00+00:00")
+    today = parse_iso(now_iso()[:10] + "T00:00:00+00:00")
+    return {
+        "id": session["id"],
+        "theme": session.get("theme"),
+        "ended_by": session.get("ended_by", "manuel"),
+        "idle_minutes_at_close": session.get("idle_minutes_at_close"),
+        "items": len(items),
+        "correct": correct,
+        "accuracy": correct / len(items) if items else None,
+        "elapsed_seconds": round(elapsed),
+        "target_minutes": target,
+        "target_reached": elapsed >= target * 60,
+        "days_ago": (today - day).days if today and day else None,
+        "rules": sorted({item["rule"] for item in items}, key=int),
+    }
+
+
+def resume(index: dict, state: dict, prefs: dict | None = None) -> dict:
+    """Où Ella s'est arrêtée, en clôturant d'office une séance abandonnée.
+
+    Point d'entrée quand on ne sait pas où on en est : la séance précédente a
+    pu s'interrompre sans qu'Ella dise qu'elle arrêtait.
+    """
+    after = pref(prefs, "stale_after_minutes") if prefs else DEFAULT_STALE_MINUTES
+    closed = autoclose_stale(state, after)
+    running = open_session(state)
+
+    open_info = None
+    if running is not None:
+        started = parse_iso(running["started_at"])
+        now = parse_iso(now_iso())
+        open_info = {
+            "id": running["id"],
+            "theme": running.get("theme"),
+            "items": len(running["items"]),
+            "elapsed_seconds": round((now - started).total_seconds()) if started and now else 0,
+            "idle_minutes": round(idle_minutes(running) or 0),
+            "target_minutes": running.get("target_minutes", DEFAULT_TARGET_MINUTES),
+        }
+
+    past = [s for s in state.get("sessions", []) if s.get("items")]
+    last = past[-1] if past else None
+    last_info = _session_digest(last) if last and last.get("ended_at") else None
+
+    stopped_on = None
+    if last is not None and last["items"]:
+        key = last["items"][-1]["rule"]
+        st = {**blank_rule_state(), **state.get("rules", {}).get(key, {})}
+        rule = index["rules"].get(key, {})
+        stopped_on = {
+            "rule": key,
+            "ref": rule.get("ref", f"Règle {int(key)}"),
+            "title": rule.get("title", ""),
+            "level": st["level"],
+            "mastery": mastery(st),
+            "items_on_that_rule": sum(1 for item in last["items"] if item["rule"] == key),
+            "finished": (mastery(st) or 0) >= 0.8 and st["level"] == "N3",
+        }
+
+    return {
+        "stale_after_minutes": after,
+        "closed_automatically": _session_digest(closed) if closed else None,
+        "open_session": open_info,
+        "last_session": last_info,
+        "stopped_on": stopped_on,
+        "focus": next_rules(index, state, count=2),
+        "needs_commit": closed is not None,
     }
 
 

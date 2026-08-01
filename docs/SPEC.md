@@ -239,7 +239,18 @@ Ce que le journal rend calculable, donc fiable :
 
 `coach.py program` agrège les séances : nombre de séances, temps cumulé, couverture des 59 règles bloc par bloc, règles au niveau examen. C’est ce qui transforme des séances isolées en **programme de préparation d’examen** et sert de base au bilan parent.
 
-**Persistance (D23) :** `progress/` fait partie du dépôt ; une séance doit être commitée pour exister. En session cloud l’espace de travail est éphémère, donc `session end` rappelle `git add progress/ && git commit && git push`, et le contrat en fait la dernière étape obligatoire de la séance (§6.3 de `CLAUDE.md`).
+**Fin non annoncée (D24).** Une séance s’interrompt souvent sans qu’Ella le dise. La fin est donc **détectée**, pas déclarée :
+
+| Situation | Traitement |
+|-----------|------------|
+| Formule d’arrêt, deux relances sans réponse, changement de sujet durable | `session end` immédiat, puis récap et commit |
+| Séance restée ouverte, inactive depuis plus de `stale_after_minutes` (20 par défaut, réglable) | `coach.py resume` ou `session start` la clôt d’office |
+| Durée d’une séance close d’office | Fixée à l’heure de son **dernier item**, pas à l’instant de la clôture : la durée mesurée reste juste |
+| Reprise après interruption | `coach.py resume` dit où Ella s’est arrêtée (dernière règle, niveau, réussite) et si son récap reste à livrer |
+
+`coach.py resume` est le point d’entrée quand l’état est inconnu ; `session status` signale une inactivité de plus de 5 minutes et propose la clôture au-delà du seuil.
+
+**Persistance (D23) :** `progress/` fait partie du dépôt ; une séance doit être commitée pour exister. En session cloud l’espace de travail est éphémère, donc `session end` rappelle `git add progress/ && git commit && git push`, le contrat en fait la dernière étape obligatoire de la séance (§6.4 de `CLAUDE.md`), et `record` propose un checkpoint tous les 5 items — une séance abandonnée ne perd ainsi que ses derniers items.
 
 Leviers de motivation retenus pour le récap (§6.1 de `CLAUDE.md`) : progression visible et finie (X/59), séries et records personnels, erreur reformulée en acquis, point fort nommé précisément, objectif court laissé au choix d’Ella. Écartés : note sur 20, moyenne globale, comparaison entre élèves, éloge systématique.
 

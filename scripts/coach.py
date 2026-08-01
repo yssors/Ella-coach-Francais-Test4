@@ -147,6 +147,7 @@ def cmd_plan(args: argparse.Namespace) -> int:
 def cmd_record(args: argparse.Namespace) -> int:
     index = lib.load_index()
     state = lib.load_progress(args.progress)
+    prefs = lib.load_prefs(args.prefs)
     rule = lib.get_rule(index, args.rule)
     correct = not args.incorrect
     result = lib.record_attempt(state, args.rule, correct, justified=args.justified and correct)
@@ -167,6 +168,16 @@ def cmd_record(args: argparse.Namespace) -> int:
     print(f"  consigne   : {result['directive']}")
     if args.dry_run:
         print("  (dry-run : progression non enregistrée)")
+        return 0
+
+    running = lib.open_session(state)
+    if running is not None:
+        done = len(running["items"])
+        if done and done % lib.CHECKPOINT_EVERY == 0:
+            print(f"  checkpoint : {done} items — conserver l’avancement maintenant,"
+                  " au cas où la séance s’arrête sans prévenir :")
+            print("               git add progress/ && git commit -m \"progress:"
+                  f" séance {running['id']}\"")
     return 0
 
 
@@ -414,7 +425,7 @@ def _print_recap(data: dict, prefs: dict | None = None, state: dict | None = Non
     print("#   4. jalon /59, séries, et l’objectif suivant au choix entre deux règles")
     print("# Les chiffres ne sont ni recalculés ni arrondis autrement que par le script.")
     print("#")
-    print("# Puis conserver la progression, sinon la séance sera perdue (§6.3) :")
+    print("# Puis conserver la progression, sinon la séance sera perdue (§6.4) :")
     print("#   git add progress/ && git commit -m \"progress: séance"
           f" {data['session']}\" && git push")
 
@@ -425,7 +436,19 @@ def cmd_session(args: argparse.Namespace) -> int:
 
     prefs = lib.load_prefs(args.prefs)
 
+    stale_after = lib.pref(prefs, "stale_after_minutes")
+
     if args.action == "start":
+        # Ella n'a pas toujours dit qu'elle arrêtait : solder l'ancienne séance.
+        abandoned = lib.autoclose_stale(state, stale_after)
+        if abandoned is not None:
+            lib.save_progress(state, args.progress)
+            print(f"Séance {abandoned['id']} clôturée d’office :"
+                  f" inactive depuis {abandoned['idle_minutes_at_close']} min,"
+                  " fin fixée à son dernier item.")
+            print(f"  son récap reste disponible : python3 scripts/coach.py"
+                  f" session recap --id {abandoned['id']}")
+            print()
         target = args.target if args.target is not None else lib.pref(prefs, "target_minutes")
         section = args.section
         if section is None:
@@ -456,7 +479,7 @@ def cmd_session(args: argparse.Namespace) -> int:
         return 0
 
     if args.action == "status":
-        status = lib.session_status(state)
+        status = lib.session_status(state, stale_after)
         if args.json:
             print(json.dumps(status, ensure_ascii=False, indent=2))
             return 0
@@ -472,10 +495,22 @@ def cmd_session(args: argparse.Namespace) -> int:
         else:
             print(f"  reste         : {lib.format_duration(status['remaining_seconds'])}"
                   " avant l’objectif — encourager à tenir jusque-là")
+        if status["stale"]:
+            print(f"  inactive      : {status['idle_minutes']} min sans réponse"
+                  f" (seuil {status['stale_after_minutes']} min) — considérer la séance"
+                  " terminée : session end, puis récap et commit")
+        elif status["idle_minutes"] >= 5:
+            print(f"  inactive      : {status['idle_minutes']} min sans réponse — relancer,"
+                  " ou clôturer si Ella a décroché")
         return 0
 
     if args.action == "end":
-        session = lib.end_session(state)
+        session = lib.end_session(state, stale_after)
+        if session.get("ended_by") == "auto":
+            print(f"Séance close à l’heure de son dernier item :"
+                  f" {session['idle_minutes_at_close']} min d’inactivité,"
+                  " la durée mesurée reste donc juste.")
+            print()
         data = lib.session_recap(index, state, session["id"])
         lib.save_progress(state, args.progress)
         if args.json:
@@ -489,6 +524,81 @@ def cmd_session(args: argparse.Namespace) -> int:
         print(json.dumps(data, ensure_ascii=False, indent=2))
     else:
         _print_recap(data, prefs, state)
+    return 0
+
+
+def cmd_resume(args: argparse.Namespace) -> int:
+    index = lib.load_index()
+    state = lib.load_progress(args.progress)
+    prefs = lib.load_prefs(args.prefs)
+    data = lib.resume(index, state, prefs)
+    if data["closed_automatically"]:
+        lib.save_progress(state, args.progress)
+    if args.json:
+        print(json.dumps(data, ensure_ascii=False, indent=2))
+        return 0
+
+    print("Reprise — où Ella s’est arrêtée")
+
+    closed = data["closed_automatically"]
+    if closed:
+        print(f"  séance close   : {closed['id']} — inactive depuis"
+              f" {closed['idle_minutes_at_close']} min, clôturée d’office")
+        print(f"                   fin fixée à son dernier item :"
+              f" {lib.format_duration(closed['elapsed_seconds'])} de travail,"
+              f" {closed['items']} questions")
+        print(f"  à faire        : livrer son récap — python3 scripts/coach.py"
+              f" session recap --id {closed['id']}")
+
+    running = data["open_session"]
+    if running:
+        print(f"  séance en cours: {running['id']}"
+              + (f" ({running['theme']})" if running["theme"] else ""))
+        print(f"                   {lib.format_duration(running['elapsed_seconds'])} écoulées,"
+              f" {running['items']} questions, inactive depuis {running['idle_minutes']} min")
+        print("  à faire        : on continue cette séance (session status pour l’objectif)")
+
+    last = data["last_session"]
+    if last and not running:
+        when = {0: "aujourd’hui", 1: "hier"}.get(last["days_ago"], f"il y a {last['days_ago']} jours")
+        closure = "clôturée d’office" if last["ended_by"] == "auto" else "terminée normalement"
+        accuracy = "—" if last["accuracy"] is None else f"{last['accuracy']:.0%}"
+        print(f"  dernière séance: {last['id']} — {when}, {closure}")
+        print(f"                   {lib.format_duration(last['elapsed_seconds'])},"
+              f" {last['items']} questions, {accuracy} de réussite")
+
+    stopped = data["stopped_on"]
+    if stopped:
+        score = "—" if stopped["mastery"] is None else f"{stopped['mastery']:.0%}"
+        label = "dernier item   " if running else "arrêtée sur    "
+        print(f"  {label}: {stopped['ref']} — {stopped['title']}")
+        print(f"                   niveau {stopped['level']}, réussite {score},"
+              f" {stopped['items_on_that_rule']} question(s) sur cette règle")
+        if stopped["finished"]:
+            print("  suite          : cette règle est acquise — passer à la suivante")
+        else:
+            verbe = "continuer" if running else "reprendre"
+            print(f"  suite          : {verbe} {stopped['ref']} en {stopped['level']},"
+                  " puis enchaîner")
+
+    if data["focus"]:
+        bank = lib.bank_index()
+        focus = " ou ".join(
+            f"{row['ref']} — {row['title']}" + ("" if row["rule"] in bank else " (items à rédiger)")
+            for row in data["focus"]
+        )
+        print(f"  ensuite        : {focus}")
+
+    if not last and not running:
+        print("  aucune séance encore enregistrée — première séance à démarrer")
+
+    print()
+    if running:
+        print("# Poursuivre : record après chaque item, session end à la fin.")
+    else:
+        print("# Démarrer : python3 scripts/coach.py session start --theme \"…\"")
+    if data["needs_commit"]:
+        print("# Puis conserver la séance close : git add progress/ && git commit && git push")
     return 0
 
 
@@ -735,7 +845,13 @@ def cmd_doctor(args: argparse.Namespace) -> int:
     print(f"  Progression       : {args.progress}"
           f" — {len(sessions)} séance(s), {len(state.get('rules', {}))} règle(s) suivie(s)")
     if running:
-        notes.append(f"séance {running['id']} encore ouverte — la clôturer avec : session end")
+        idle = round(lib.idle_minutes(running) or 0)
+        stale = idle >= lib.pref(lib.load_prefs(args.prefs), "stale_after_minutes")
+        if stale:
+            notes.append(f"séance {running['id']} ouverte et inactive depuis {idle} min —"
+                         " `coach.py resume` la clôturera d’office")
+        else:
+            notes.append(f"séance {running['id']} en cours ({idle} min d’inactivité)")
 
     prefs = lib.load_prefs(args.prefs)
     custom = lib.customised(prefs)
@@ -769,6 +885,7 @@ def cmd_doctor(args: argparse.Namespace) -> int:
 
     print()
     print("Prêt. Séance de 30 min, dans l’ordre :")
+    print("  python3 scripts/coach.py resume                                       # où en est-on ?")
     print("  python3 scripts/coach.py session start --theme \"homophones\" --section homophones")
     print("  python3 scripts/coach.py plan --items 14 --rules 4 --section homophones --covered")
     if covered:
@@ -871,6 +988,12 @@ def build_parser() -> argparse.ArgumentParser:
     p_session.add_argument("--id", help="Identifiant de séance (recap ; défaut : la dernière)")
     p_session.add_argument("--json", action="store_true")
     p_session.set_defaults(func=cmd_session)
+
+    p_resume = sub.add_parser(
+        "resume", help="Où Ella s’est arrêtée ; clôt d’office une séance abandonnée"
+    )
+    p_resume.add_argument("--json", action="store_true")
+    p_resume.set_defaults(func=cmd_resume)
 
     p_program = sub.add_parser("program", help="Vue longitudinale : couverture des 59 règles")
     p_program.add_argument("--json", action="store_true")

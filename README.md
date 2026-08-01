@@ -23,6 +23,7 @@ Puis, dans Claude Code (le contrat `CLAUDE.md` s’applique automatiquement) :
 Déroulé d’une séance de 30 minutes, tel que le coach l’exécute :
 
 ```bash
+python3 scripts/coach.py resume                       # où en est-on ?
 python3 scripts/coach.py session start --theme "leur / leurs" --section homophones
 python3 scripts/coach.py plan --items 14 --rules 4 --covered
 python3 scripts/coach.py rule 39
@@ -34,7 +35,9 @@ python3 scripts/coach.py session end                  # récap
 git add progress/ && git commit -m "progress: séance du jour" && git push
 ```
 
-Le dernier pas compte : `progress/` contient la progression et les préférences d’Ella. **Une séance non commitée est une séance perdue** — indispensable en session cloud, où l’espace de travail disparaît à la fin.
+Le dernier pas compte : `progress/` contient la progression et les préférences d’Ella. **Une séance non commitée est une séance perdue** — indispensable en session cloud, où l’espace de travail disparaît à la fin. `record` propose un checkpoint tous les 5 items, au cas où la séance s’arrête sans prévenir.
+
+Ella n’a pas besoin d’annoncer qu’elle arrête : le coach détecte la fin (formule d’arrêt, relances sans réponse, changement de sujet). Une séance laissée ouverte et inactive plus de 20 minutes est clôturée d’office par `resume`, avec une fin fixée à son dernier item pour que la durée reste juste — et `resume` dit où reprendre.
 
 Séance complète, commande par commande et message par message : [`docs/EXEMPLE-SEANCE.md`](docs/EXEMPLE-SEANCE.md).
 
@@ -91,7 +94,8 @@ python3 scripts/extract_memento.py
 | `python3 scripts/coach.py verify brouillon.md` | Vérifie qu’une réponse cite le mémento, littéralement et à la bonne page |
 | `python3 scripts/coach.py plan --items 14 --section homophones --covered` | Compose une séance (règles, niveaux, nombre d’items) |
 | `python3 scripts/coach.py session start --theme "homophones"` | Ouvre le journal, fixe l’objectif de 30 min, sort les chiffres de l’encouragement |
-| `python3 scripts/coach.py session status` | Temps écoulé et reste à courir avant les 30 min |
+| `python3 scripts/coach.py resume` | Où Ella s’est arrêtée ; clôt d’office une séance abandonnée |
+| `python3 scripts/coach.py session status` | Temps écoulé, reste à courir, inactivité |
 | `python3 scripts/coach.py record 39 --incorrect` | Enregistre un item, calcule le niveau et la consigne |
 | `python3 scripts/coach.py session end` | Clôture et sort les chiffres du récap (motivation d’abord) |
 | `python3 scripts/coach.py program` | Vue programme : couverture des 59 règles, temps cumulé, séries |

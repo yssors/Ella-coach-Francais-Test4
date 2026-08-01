@@ -1,0 +1,123 @@
+#!/usr/bin/env python3
+"""Tests de la logique déterministe du coach.
+
+    python scripts/test_coach.py
+"""
+
+from __future__ import annotations
+
+import unittest
+
+import coach_lib as lib
+
+
+class CitationTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.index = lib.load_index()
+
+    def test_rule_key_normalisation(self) -> None:
+        self.assertEqual(lib.rule_key(7), "07")
+        self.assertEqual(lib.rule_key("Règle 39"), "39")
+        with self.assertRaises(lib.CoachError):
+            lib.rule_key(99)
+
+    def test_citation_is_verbatim_and_verifiable(self) -> None:
+        for rule_id in range(1, 60):
+            rule = lib.get_rule(self.index, rule_id)
+            quote, pages = lib.first_citation(rule)
+            citation = lib.format_citation(quote, rule["ref"], pages)
+            problems, found = lib.verify_text(self.index, citation)
+            self.assertEqual(found, 1, citation)
+            self.assertEqual(problems, [], citation)
+
+    def test_cited_page_is_the_passage_page_not_the_first(self) -> None:
+        rule = lib.get_rule(self.index, 7)
+        self.assertEqual(rule["pages"], [11, 12])
+        quote, pages = lib.find_citations(rule, "verbe pronominal par construction")[0]
+        self.assertEqual(pages, [12], quote)
+
+    def test_missing_quote_is_refused(self) -> None:
+        rule = lib.get_rule(self.index, 34)
+        with self.assertRaises(lib.CoachError):
+            lib.find_citations(rule, "cette règle n’existe pas dans le mémento")
+
+    def test_verify_rejects_invented_quote(self) -> None:
+        citation = lib.format_citation("leur est toujours invariable", "Règle 39", [29])
+        problems, _ = lib.verify_text(self.index, citation)
+        self.assertTrue(problems)
+
+    def test_verify_rejects_wrong_page(self) -> None:
+        rule = lib.get_rule(self.index, 39)
+        quote, _ = lib.first_citation(rule)
+        problems, _ = lib.verify_text(self.index, lib.format_citation(quote, "Règle 39", [28]))
+        self.assertTrue(any("Page erronée" in p for p in problems))
+
+    def test_verify_ignores_fenced_templates(self) -> None:
+        text = "```\n> « gabarit » — Mémento CO Veveyse (juin 2021), Règle 1, p. 5\n```\n"
+        problems, found = lib.verify_text(self.index, text)
+        self.assertEqual((problems, found), ([], 0))
+
+    def test_words_sample_is_reproducible(self) -> None:
+        first = lib.sample_words(self.index, 8, seed=20260801)
+        second = lib.sample_words(self.index, 8, seed=20260801)
+        self.assertEqual(first, second)
+        self.assertNotEqual(first, lib.sample_words(self.index, 8, seed=20260802))
+
+
+class ProgressTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.index = lib.load_index()
+
+    def setUp(self) -> None:
+        self.state = lib.blank_state()
+
+    def record(self, correct: bool, justified: bool = False, rule: str = "39") -> dict:
+        return lib.record_attempt(self.state, rule, correct, justified)
+
+    def test_starts_at_exam_level(self) -> None:
+        self.assertEqual(self.record(correct=True, justified=True)["level"], "N3")
+
+    def test_two_errors_drop_to_n2_three_to_n1(self) -> None:
+        self.assertEqual(self.record(correct=False)["level"], "N3")
+        self.assertEqual(self.record(correct=False)["level"], "N2")
+        self.assertEqual(self.record(correct=False)["level"], "N1")
+
+    def test_two_justified_successes_climb_one_level(self) -> None:
+        for _ in range(3):
+            self.record(correct=False)
+        self.record(correct=True, justified=True)
+        self.assertEqual(self.record(correct=True, justified=True)["level"], "N2")
+        self.record(correct=True, justified=True)
+        self.assertEqual(self.record(correct=True, justified=True)["level"], "N3")
+
+    def test_unjustified_success_does_not_promote(self) -> None:
+        for _ in range(3):
+            self.record(correct=False)
+        for _ in range(4):
+            result = self.record(correct=True, justified=False)
+        self.assertEqual(result["level"], "N1")
+        self.assertIn("non justifiée", result["directive"])
+
+    def test_level_never_exceeds_n3(self) -> None:
+        for _ in range(6):
+            result = self.record(correct=True, justified=True)
+        self.assertEqual(result["level"], "N3")
+
+    def test_weak_rules_come_first(self) -> None:
+        self.record(correct=False, rule="39")
+        self.record(correct=False, rule="39")
+        rows = lib.next_rules(self.index, self.state, count=1, section="homophones")
+        self.assertEqual(rows[0]["rule"], "39")
+
+    def test_report_counts_attempts(self) -> None:
+        self.record(correct=True, justified=True)
+        self.record(correct=False)
+        data = lib.report(self.index, self.state)
+        self.assertEqual((data["attempts"], data["correct"]), (2, 1))
+        self.assertAlmostEqual(data["accuracy"], 0.5)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

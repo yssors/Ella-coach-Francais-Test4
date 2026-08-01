@@ -65,6 +65,76 @@ class CitationTests(unittest.TestCase):
         self.assertNotEqual(first, lib.sample_words(self.index, 8, seed=20260802))
 
 
+class BankTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.index = lib.load_index()
+
+    def test_every_item_carries_a_verifiable_citation(self) -> None:
+        for key in lib.bank_index():
+            bank = lib.load_bank(key)
+            for item in bank["items"]:
+                rule = lib.get_rule(self.index, item["cite"]["rule"])
+                quote, pages = lib.find_citations(rule, item["cite"]["contains"], limit=1)[0]
+                citation = lib.format_citation(quote, rule["ref"], pages)
+                problems, found = lib.verify_text(self.index, citation)
+                self.assertEqual((problems, found), ([], 1), f"{item['id']} : {citation}")
+
+    def test_bank_has_at_least_three_exam_items_per_rule(self) -> None:
+        counts = lib.bank_index()
+        self.assertTrue(counts)
+        for key, per_level in counts.items():
+            self.assertGreaterEqual(per_level["N3"], 3, f"règle {key}")
+
+    def test_pick_items_respects_level_and_count(self) -> None:
+        items = lib.pick_items(self.index, "39", level="N3", count=3)
+        self.assertEqual(len(items), 3)
+        self.assertTrue(all(item["level"] == "N3" for item in items))
+        self.assertTrue(all(item["citation"].startswith("> «") for item in items))
+
+    def test_pick_items_is_reproducible_with_a_seed(self) -> None:
+        first = lib.pick_items(self.index, "38", count=2, seed=7)
+        second = lib.pick_items(self.index, "38", count=2, seed=7)
+        self.assertEqual([i["id"] for i in first], [i["id"] for i in second])
+
+    def test_pick_items_refuses_impossible_requests(self) -> None:
+        with self.assertRaises(lib.CoachError):
+            lib.pick_items(self.index, "39", count=99)
+        with self.assertRaises(lib.CoachError):
+            lib.pick_items(self.index, "39", level="N4")
+        with self.assertRaises(lib.CoachError):
+            lib.load_bank("59")  # règle non couverte par la banque
+
+    def test_plan_can_be_restricted_to_covered_rules(self) -> None:
+        covered = set(lib.bank_index())
+        rows = lib.next_rules(self.index, lib.blank_state(), count=4, covered_only=True)
+        self.assertTrue(rows)
+        self.assertTrue({row["rule"] for row in rows} <= covered)
+
+
+class VerifyFormattingTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.index = lib.load_index()
+
+    def test_nested_blockquote_is_accepted(self) -> None:
+        rule = lib.get_rule(self.index, 39)
+        quote, pages = lib.first_citation(rule)
+        nested = "> > " + lib.format_citation(quote, rule["ref"], pages)[2:]
+        problems, found = lib.verify_text(self.index, nested)
+        self.assertEqual((problems, found), ([], 1))
+
+    def test_inline_code_template_is_not_a_citation(self) -> None:
+        text = "Format : `> « … » — Mémento CO Veveyse (juin 2021), Règle 39, p. 29`\n"
+        problems, found = lib.verify_text(self.index, text)
+        self.assertEqual((problems, found), ([], 0))
+
+    def test_prose_quoting_an_exercise_is_not_a_citation(self) -> None:
+        text = "> Corrige : « Je leurs ai rendu les livres qu’ils m’avaient prêté. »\n"
+        problems, found = lib.verify_text(self.index, text)
+        self.assertEqual((problems, found), ([], 0))
+
+
 class ProgressTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:

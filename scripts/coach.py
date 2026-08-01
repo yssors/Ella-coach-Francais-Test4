@@ -83,13 +83,16 @@ def cmd_verify(args: argparse.Namespace) -> int:
 def cmd_plan(args: argparse.Namespace) -> int:
     index = lib.load_index()
     state = lib.load_progress(args.progress)
-    rows = lib.next_rules(index, state, count=args.rules, section=args.section)
+    rows = lib.next_rules(
+        index, state, count=args.rules, section=args.section, covered_only=args.covered
+    )
     if not rows:
         print("Aucune règle à proposer.")
         return 1
 
     per_rule = max(1, args.items // len(rows))
     remainder = args.items - per_rule * len(rows)
+    bank = lib.bank_index()
 
     print(f"# Séance — {args.items} items, {len(rows)} règle(s)")
     print(f"# Apprenante : {state.get('learner', 'Ella')} ({state.get('grade', '11e CO')})")
@@ -105,6 +108,13 @@ def cmd_plan(args: argparse.Namespace) -> int:
             f"{row['attempts']} items, {mastery:.0%} de réussite"
         )
         print(f"  historique : {seen}")
+        counts = bank.get(row["rule"])
+        if counts:
+            print(f"  banque     : {counts['N3']} N3, {counts['N2']} N2, {counts['N1']} N1"
+                  f" — python scripts/coach.py items {int(row['rule'])}"
+                  f" --level {row['level']} --count {items}")
+        else:
+            print("  banque     : aucun item — à rédiger au niveau visé (CLAUDE.md §3)")
         print()
     print("# Rappel : items au niveau indiqué, justification exigée, citation obligatoire.")
     return 0
@@ -465,6 +475,101 @@ def cmd_program(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_items(args: argparse.Namespace) -> int:
+    index = lib.load_index()
+    items = lib.pick_items(index, args.rule, level=args.level, count=args.count, seed=args.seed)
+    if args.json:
+        print(json.dumps(items, ensure_ascii=False, indent=2))
+        return 0
+
+    print(f"# {len(items)} item(s) niveau {args.level} — ne pas montrer les réponses à Ella")
+    for position, item in enumerate(items, start=1):
+        print()
+        print(f"{position}. [{item['id']}] {item['type']} — règles {', '.join(item['rule_ids'])}")
+        print(f"   énoncé     : {item['prompt']}")
+        print(f"   réponse    : {item['answer']}")
+        if item.get("traps"):
+            print(f"   pièges     : {' ; '.join(item['traps'])}")
+        print(f"   explication: {item['explanation']}")
+        print(f"   {item['citation']}")
+    return 0
+
+
+def cmd_doctor(args: argparse.Namespace) -> int:
+    problems: list[str] = []
+    notes: list[str] = []
+
+    print("Diagnostic — Ella Coach Français")
+
+    pdf = lib.ROOT / "content" / "source" / "memento_2021.pdf"
+    print(f"  PDF source        : {'ok' if pdf.exists() else 'MANQUANT'}")
+    if not pdf.exists():
+        problems.append(f"PDF absent ({pdf.relative_to(lib.ROOT)}) — voir content/SOURCE.md")
+
+    rules = sorted((lib.MEMENTO_DIR / "rules").glob("*.md")) if lib.MEMENTO_DIR.exists() else []
+    print(f"  Règles extraites  : {len(rules)}/59")
+    if len(rules) != 59:
+        problems.append("Extraction incomplète — lancer : python scripts/extract_memento.py")
+
+    if lib.CITATIONS_PATH.exists():
+        index = lib.load_index()
+        print(f"  Index citations   : ok ({len(index['rules'])} règles,"
+              f" {len(index['mots_a_savoir']['entries'])} mots à savoir)")
+    else:
+        index = None
+        print("  Index citations   : MANQUANT")
+        problems.append("citations.json absent — lancer : python scripts/extract_memento.py")
+
+    counts = lib.bank_index()
+    covered = sorted(counts)
+    total_items = sum(c["total"] for c in counts.values())
+    print(f"  Banque d’items    : {len(covered)} règles, {total_items} items")
+    if covered:
+        print(f"    règles couvertes: {', '.join(covered)}")
+        thin = [key for key, c in counts.items() if c["N3"] < 3]
+        if thin:
+            notes.append(f"moins de 3 items N3 pour : {', '.join(thin)}")
+    else:
+        problems.append("Aucun item dans exercises/ — le coach devrait en rédiger avant la séance")
+
+    state = lib.load_progress(args.progress)
+    sessions = [s for s in state.get("sessions", []) if s.get("items")]
+    running = lib.open_session(state)
+    print(f"  Progression       : {args.progress}"
+          f" — {len(sessions)} séance(s), {len(state.get('rules', {}))} règle(s) suivie(s)")
+    if running:
+        notes.append(f"séance {running['id']} encore ouverte — la clôturer avec : session end")
+
+    try:
+        args.progress.parent.mkdir(parents=True, exist_ok=True)
+        probe = args.progress.parent / ".write-probe"
+        probe.write_text("", encoding="utf-8")
+        probe.unlink()
+    except OSError as exc:
+        problems.append(f"Dossier de progression non inscriptible : {exc}")
+
+    for note in notes:
+        print(f"  À noter           : {note}")
+
+    if problems:
+        print()
+        print(f"ÉCHEC : {len(problems)} point(s) à régler")
+        for problem in problems:
+            print(f"  - {problem}")
+        return 1
+
+    print()
+    print("Prêt. Séance de 30 min, dans l’ordre :")
+    print("  python scripts/coach.py session start --theme \"homophones\" --section homophones")
+    print("  python scripts/coach.py plan --items 14 --section homophones --covered")
+    if covered:
+        print(f"  python scripts/coach.py items {int(covered[0])} --level N3 --count 4")
+    print("  python scripts/coach.py record <règle> [--incorrect] [--justified]   # après chaque item")
+    print("  python scripts/coach.py session status                               # à mi-séance")
+    print("  python scripts/coach.py session end                                  # récap")
+    return 0
+
+
 def cmd_words(args: argparse.Namespace) -> int:
     index = lib.load_index()
     words = lib.sample_words(index, args.count, args.seed, args.page)
@@ -510,9 +615,14 @@ def build_parser() -> argparse.ArgumentParser:
     p_verify.set_defaults(func=cmd_verify, require=True)
 
     p_plan = sub.add_parser("plan", help="Composer une séance (règles, niveaux, nombre d’items)")
-    p_plan.add_argument("--items", type=int, default=8)
+    p_plan.add_argument("--items", type=int, default=14)
     p_plan.add_argument("--rules", type=int, default=2)
     p_plan.add_argument("--section", choices=lib.SECTIONS)
+    p_plan.add_argument(
+        "--covered",
+        action="store_true",
+        help="Ne proposer que des règles ayant des items dans exercises/",
+    )
     p_plan.set_defaults(func=cmd_plan)
 
     p_record = sub.add_parser("record", help="Enregistrer un item et calculer le niveau suivant")
@@ -549,6 +659,17 @@ def build_parser() -> argparse.ArgumentParser:
     p_program = sub.add_parser("program", help="Vue longitudinale : couverture des 59 règles")
     p_program.add_argument("--json", action="store_true")
     p_program.set_defaults(func=cmd_program)
+
+    p_items = sub.add_parser("items", help="Tirer des items de la banque exercises/")
+    p_items.add_argument("rule")
+    p_items.add_argument("--level", choices=lib.LEVELS, default=lib.DEFAULT_LEVEL)
+    p_items.add_argument("--count", type=int, default=4)
+    p_items.add_argument("--seed", type=int, help="Graine pour varier le tirage (ex. date)")
+    p_items.add_argument("--json", action="store_true")
+    p_items.set_defaults(func=cmd_items)
+
+    p_doctor = sub.add_parser("doctor", help="Vérifier l’installation et afficher les 1res commandes")
+    p_doctor.set_defaults(func=cmd_doctor)
 
     p_words = sub.add_parser("words", help="Tirage reproductible de mots à savoir (dictée)")
     p_words.add_argument("--count", type=int, default=10)

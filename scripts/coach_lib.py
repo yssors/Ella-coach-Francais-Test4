@@ -18,17 +18,22 @@ ROOT = Path(__file__).resolve().parents[1]
 MEMENTO_DIR = ROOT / "content" / "memento"
 CITATIONS_PATH = MEMENTO_DIR / "citations.json"
 PROGRESS_PATH = ROOT / "progress" / "ella.json"
+EXERCISES_DIR = ROOT / "exercises"
 
 CITATION_LABEL = "Mémento CO Veveyse (juin 2021)"
 
 # Greedy on the quote: the memento itself uses « » inside its sentences, so the
 # closing guillemet is the last one before the source label.
 CITATION_RE = re.compile(
-    r"^>\s*«\s*(?P<quote>.+)\s*»\s*[—-]\s*"
+    r"^«\s*(?P<quote>.+)\s*»\s*[—-]\s*"
     r"Mémento CO Veveyse \(juin 2021\),\s*"
     r"(?P<ref>Règle\s*\d+|Mots à savoir|Trucs mnémotechniques),\s*"
     r"p\.\s*(?P<pages>\d+(?:\s*[,–-]\s*\d+)*)\s*$"
 )
+
+# Une ligne n'est une tentative de citation que si elle nomme la source : une
+# phrase d'exercice entre guillemets n'en est pas une.
+SOURCE_MARKER = "Mémento CO Veveyse"
 
 LEVELS = ("N1", "N2", "N3")
 DEFAULT_LEVEL = "N3"
@@ -288,6 +293,78 @@ def rule_body(rule: dict) -> str:
 
 
 # --------------------------------------------------------------------------
+# Banque d'exercices
+# --------------------------------------------------------------------------
+
+
+def bank_path(rule_id: str | int) -> Path | None:
+    key = rule_key(rule_id)
+    matches = sorted(EXERCISES_DIR.glob(f"{key}-*.json"))
+    return matches[0] if matches else None
+
+
+def load_bank(rule_id: str | int) -> dict:
+    path = bank_path(rule_id)
+    if path is None:
+        key = rule_key(rule_id)
+        available = ", ".join(sorted(p.name[:2] for p in EXERCISES_DIR.glob("*.json"))) or "aucune"
+        raise CoachError(
+            f"Pas d’items pour la règle {key} dans exercises/. Règles couvertes : {available}. "
+            "Rédiger les items au niveau N3 avant la séance, ou choisir une règle couverte."
+        )
+    bank = json.loads(path.read_text(encoding="utf-8"))
+    bank["path"] = str(path.relative_to(ROOT))
+    return bank
+
+
+def bank_index() -> dict[str, dict[str, int]]:
+    """{rule_key: {N1: n, N2: n, N3: n, total: n}} pour toute la banque."""
+    counts: dict[str, dict[str, int]] = {}
+    if not EXERCISES_DIR.exists():
+        return counts
+    for path in sorted(EXERCISES_DIR.glob("*.json")):
+        bank = json.loads(path.read_text(encoding="utf-8"))
+        key = rule_key(bank["rule"])
+        per_level = {level: 0 for level in LEVELS}
+        for item in bank["items"]:
+            if item.get("level") in per_level:
+                per_level[item["level"]] += 1
+        per_level["total"] = sum(per_level[level] for level in LEVELS)
+        counts[key] = per_level
+    return counts
+
+
+def pick_items(
+    index: dict,
+    rule_id: str | int,
+    level: str = DEFAULT_LEVEL,
+    count: int = 4,
+    seed: int | None = None,
+) -> list[dict]:
+    """Tirage reproductible d'items du bon niveau, citation attachée."""
+    if level not in LEVELS:
+        raise CoachError(f"Niveau inconnu : {level}. Attendu : {', '.join(LEVELS)}")
+    bank = load_bank(rule_id)
+    pool = [item for item in bank["items"] if item.get("level") == level]
+    if not pool:
+        raise CoachError(
+            f"{bank['ref']} : aucun item de niveau {level} dans {bank['path']}"
+        )
+    if count > len(pool):
+        raise CoachError(
+            f"{bank['ref']} : {count} items {level} demandés, {len(pool)} disponibles dans {bank['path']}"
+        )
+
+    chosen = pool[:count] if seed is None else random.Random(seed).sample(pool, count)
+    out = []
+    for item in chosen:
+        rule = get_rule(index, item["cite"]["rule"])
+        quote, pages = find_citations(rule, item["cite"]["contains"], limit=1)[0]
+        out.append({**item, "citation": format_citation(quote, rule["ref"], pages)})
+    return out
+
+
+# --------------------------------------------------------------------------
 # Citation verification
 # --------------------------------------------------------------------------
 
@@ -316,7 +393,10 @@ def verify_text(index: dict, text: str) -> tuple[list[str], int]:
             continue
         if in_fence:
             continue
-        if not line.startswith(">") or "«" not in line:
+        while line.startswith(">"):  # blockquotes imbriqués
+            line = line[1:].lstrip()
+        # Le code inline montre le format ; seule une citation hors code compte.
+        if SOURCE_MARKER not in re.sub(r"`[^`]*`", "", line):
             continue
         found += 1
         match = CITATION_RE.match(line)
@@ -922,13 +1002,20 @@ def next_rules(
     state: dict,
     count: int = 3,
     section: str | None = None,
+    covered_only: bool = False,
 ) -> list[dict]:
     if section and section not in SECTIONS:
         raise CoachError(f"Section inconnue : {section}. Attendu : {', '.join(SECTIONS)}")
 
+    covered = set(bank_index()) if covered_only else None
+    if covered is not None and not covered:
+        raise CoachError("Aucune règle couverte par la banque exercises/")
+
     rows = []
     for key, rule in index["rules"].items():
         if section and rule["section"] != section:
+            continue
+        if covered is not None and key not in covered:
             continue
         st = {**blank_rule_state(), **state.get("rules", {}).get(key, {})}
         rows.append(

@@ -30,7 +30,7 @@ Le LLM rédige et explique ; **tout ce qui est calculable passe par un script** 
 | `python scripts/coach.py plan --items 8 --section homophones` | Compose une séance (règles, niveaux, nombre d’items) |
 | `python scripts/coach.py session start --theme "homophones"` | Ouvre le journal de séance (obligatoire avant le 1er item) |
 | `python scripts/coach.py record 39 --incorrect` | Enregistre un item, calcule le niveau et la consigne |
-| `python scripts/coach.py session end` | Clôture et sort les chiffres du récap (durée, questions, sujets, progrès, jalons) |
+| `python scripts/coach.py session end` | Clôture et sort les chiffres du récap (durée, questions, sujets, progrès, jalons, cumul depuis le début) |
 | `python scripts/coach.py program` | Vue programme : couverture des 59 règles, temps cumulé, séries |
 | `python scripts/coach.py next --count 3` | Règles à revoir en priorité |
 | `python scripts/coach.py report` | Chiffres du bilan par règle |
@@ -51,4 +51,4 @@ Phase **spec + extraction mémento + contrat coach** — voir [`docs/SPEC.md`](d
 
 Les items sont calibrés **niveau examen 11e (N3)** par défaut, y compris sur les sujets réputés simples ; le coach ne descend en difficulté qu’en réaction à une difficulté observée, et remonte dès deux réussites justifiées.
 
-Chaque séance est **journalisée** (`progress/ella.json`) et se termine par un récap à Ella : temps passé, nombre de questions, sujets traités, progrès, jalons et objectif suivant. `coach.py program` situe ces séances dans le programme complet des 59 règles.
+Chaque séance est **journalisée** (`progress/ella.json`) et se termine par un récap à Ella : temps passé, nombre de questions, sujets traités, progrès, jalons, objectif suivant, puis un mot de motivation qui replace la séance du jour dans le travail accumulé depuis le début. `coach.py program` situe ces séances dans le programme complet des 59 règles.

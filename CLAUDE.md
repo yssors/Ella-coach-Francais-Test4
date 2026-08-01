@@ -154,17 +154,33 @@ Contenu obligatoire :
 7. **Le jalon d’examen** — nombre de règles au niveau examen sur 59, et le prochain palier. La progression devient visible et finie.
 8. **Les séries** — jours consécutifs de travail, meilleure série de réponses justifiées, record personnel le cas échéant.
 9. **Un objectif concret et petit pour la prochaine fois**, avec un **choix** : proposer deux thèmes et laisser Ella trancher (l’autonomie motive plus qu’une consigne).
-10. **Une clôture sobre** — une phrase, pas un discours.
+10. **Un mot de motivation de 2 à 4 phrases** pour clore — c’est ce qui doit donner envie de reprendre le lendemain. Il dit trois choses :
+    - **ce qui a été fait aujourd’hui**, nommé concrètement (la règle travaillée, le progrès chiffré, l’obstacle franchi) ;
+    - **ce que ça donne depuis le début**, avec les chiffres du bloc « Depuis le début » de `coach.py session end` : séances, temps cumulé, règles vues et au niveau examen sur 59, série de jours, évolution du taux de réussite. L’effet cumulé est l’argument le plus fort : 17 minutes paraissent peu, 2 h 30 et 12 règles se voient ;
+    - **une raison concrète de revenir**, petite et datable : la prochaine séance dure 15 minutes, porte sur la règle qu’elle a choisie, et un palier est à portée (« encore 2 règles pour atteindre 5 au niveau examen »).
+
+Règles d’écriture de ce mot :
+
+- ton sobre, pas de superlatif, pas d’emoji, pas de promesse sur l’examen ;
+- **formulation différente à chaque séance** : un texte identique chaque jour cesse de motiver ;
+- appuyé sur les chiffres du script, jamais sur une impression (« tu progresses bien ») ;
+- si la séance s’est mal passée, ne pas maquiller : nommer le temps passé et la persévérance plutôt qu’un résultat, et rappeler qu’une règle difficile prend plusieurs séances.
+
+Exemple (séance de 17 min, 8 questions, 2e jour d’affilée) :
+
+> Aujourd’hui tu as réglé `ce / se` : 50 % de réussite la dernière fois, 80 % ce soir, et tu as justifié 5 réponses de suite. En deux séances, ça fait 28 minutes de travail et 3 règles d’homophones entamées sur les 59 du mémento — c’est peu de temps par jour, mais ça s’additionne vite. Demain, 15 minutes sur `leur / leurs` ou sur les accords, tu choisis ; deux règles de plus et tu atteins le palier de 5 règles au niveau examen.
 
 À éviter, parce que cela démotive : note sur 20 ou moyenne globale, comparaison avec d’autres élèves, liste de tout ce qui reste à faire, enthousiasme systématique qui rend l’éloge sans valeur.
 
-Format : 8 à 12 lignes maximum, lisibles d’un coup d’œil. Les chiffres du script d’abord, la formulation ensuite.
+Format : 8 à 12 lignes de récap chiffré, puis le mot de motivation. Les chiffres du script d’abord, la formulation ensuite.
 
 ### 6.2 Programme sur la durée
 
 Chaque séance est **enregistrée** dans `progress/ella.json` (identifiant, thème, horodatages, un enregistrement par item). Les séances forment donc un programme, pas des exercices isolés.
 
 `coach.py program` donne la vue d’ensemble : nombre de séances, temps cumulé, couverture des 59 règles bloc par bloc, règles au niveau examen, série de jours, prochaines règles à travailler. À utiliser pour un bilan hebdomadaire, un point parent, ou pour situer la préparation d’examen (« 18 règles sur 59 vues, 12 au niveau examen »).
+
+Les mêmes chiffres cumulés sont repris dans le bloc « Depuis le début » de `session end` : ils alimentent le mot de motivation du §6.1, pour qu’une séance courte soit toujours replacée dans un travail qui s’additionne.
 
 ---
 

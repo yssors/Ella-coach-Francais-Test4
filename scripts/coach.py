@@ -221,9 +221,31 @@ def _print_recap(data: dict) -> None:
     if data["next_focus"]:
         focus = " · ".join(f"{row['ref']} ({row['level']})" for row in data["next_focus"])
         print(f"  prochaine fois: {focus}")
+
+    start = data["since_start"]
     print()
-    print("# Reformuler pour Ella sans changer les chiffres : durée, nombre de questions,")
-    print("# sujets, progrès, un point fort nommé, un objectif pour la prochaine séance.")
+    print("Depuis le début")
+    print(f"  séances       : {start['sessions']} (première : {start['first_session']})")
+    print(f"  temps cumulé  : {lib.format_duration(start['total_seconds'])}"
+          f" — {start['total_items']} questions")
+    print(f"  couverture    : {start['rules_seen']}/{start['rules_total']} règles vues,"
+          f" {start['rules_solid']} au niveau examen")
+    if start["sections_started"]:
+        print(f"  blocs entamés : {', '.join(start['sections_started'])}")
+    if start["previous_accuracy"] is not None and data["accuracy"] is not None:
+        print(f"  réussite      : {start['previous_accuracy']:.0%} sur les séances précédentes"
+              f" → {data['accuracy']:.0%} aujourd’hui")
+    if start["first_session_accuracy"] is not None and start["sessions"] > 1:
+        print(f"  1re séance    : {start['first_session_accuracy']:.0%} de réussite")
+
+    print()
+    print("# À rédiger pour Ella (§6.1 de CLAUDE.md) — sans changer les chiffres :")
+    print("#   1. durée, nombre de questions, sujets traités, progrès de la séance")
+    print("#   2. un point fort nommé précisément, une erreur devenue acquis")
+    print("#   3. jalon /59, séries, puis un objectif court au choix entre deux règles")
+    print("#   4. un mot de motivation de 2 à 4 phrases : ce qui a été fait aujourd’hui,")
+    print("#      l’effet cumulé « depuis le début », et une raison concrète de revenir demain")
+    print("#      (ton sobre, formulation différente de la séance précédente)")
 
 
 def cmd_session(args: argparse.Namespace) -> int:

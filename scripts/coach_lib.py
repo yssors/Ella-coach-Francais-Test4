@@ -669,10 +669,35 @@ def session_recap(index: dict, state: dict, session_id: str | None = None) -> di
     total_items = sum(len(s["items"]) for s in state.get("sessions", []))
     streak = day_streak(state)
     best_run = _best_justified_run(items)
-    previous_best = max(
-        (_best_justified_run(s["items"]) for s in state.get("sessions", []) if s is not session),
-        default=0,
+    earlier = [s for s in state.get("sessions", []) if s is not session and s.get("items")]
+    previous_best = max((_best_justified_run(s["items"]) for s in earlier), default=0)
+
+    # « Depuis le début » : l'effet cumulé est le principal levier pour donner
+    # envie de revenir, il doit donc être chiffré et non estimé.
+    program = program_view(index, state)
+    earlier_items = [item for s in earlier for item in s["items"]]
+    previous_accuracy = (
+        sum(1 for item in earlier_items if item["correct"]) / len(earlier_items)
+        if earlier_items
+        else None
     )
+    first_items = earlier[0]["items"] if earlier else items
+    first_accuracy = (
+        sum(1 for item in first_items if item["correct"]) / len(first_items) if first_items else None
+    )
+    since_start = {
+        "sessions": program["sessions"],
+        "first_session": program["first_session"],
+        "total_seconds": program["total_seconds"],
+        "total_items": program["total_items"],
+        "rules_seen": program["rules_seen"],
+        "rules_solid": program["rules_solid"],
+        "rules_total": program["rules_total"],
+        "day_streak": streak,
+        "first_session_accuracy": first_accuracy,
+        "previous_accuracy": previous_accuracy,
+        "sections_started": [row["label"] for row in program["by_section"] if row["seen"]],
+    }
 
     return {
         "session": session["id"],
@@ -696,6 +721,7 @@ def session_recap(index: dict, state: dict, session_id: str | None = None) -> di
         "next_items_milestone": _next_milestone(total_items, MILESTONES_ITEMS),
         "day_streak": streak,
         "next_streak_milestone": _next_milestone(streak, MILESTONES_DAY_STREAK),
+        "since_start": since_start,
         "next_focus": next_rules(index, state, count=2),
     }
 

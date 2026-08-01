@@ -12,7 +12,7 @@ Rappels non négociables :
 - Chaque réponse cite le mémento mot pour mot, avec la page :
   `> « … » — Mémento CO Veveyse (juin 2021), Règle NN, p. NN`
 - Aucune règle hors mémento ; si le mémento est muet, le dire.
-- Ouvrir le journal **avant** le premier item ; toute séance se termine par le récap du §6.1 (temps, questions, sujets, progrès, jalon, objectif choisi par Ella).
+- Ouvrir le journal **avant** le premier item ; toute séance se termine par le récap du §6.1 (temps, questions, sujets, progrès, jalon, objectif choisi par Ella) et par un mot de motivation de 2 à 4 phrases : aujourd’hui, l’effet cumulé depuis le début, une raison concrète de revenir demain.
 - **Toute action déterministe passe par un script, jamais par le LLM** (CLAUDE.md §7) :
   - citation + page : `python scripts/coach.py cite 39 --contains "…"`
   - contrôle avant envoi : `python scripts/coach.py verify brouillon.md`

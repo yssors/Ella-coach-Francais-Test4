@@ -229,11 +229,14 @@ Ce que le journal rend calculable, donc fiable :
 | Progrès | taux de réussite avant / après la séance par règle, changements de niveau, règles découvertes |
 | Séries | meilleure suite de réponses justifiées, record personnel, jours consécutifs travaillés |
 | Jalons | règles au niveau examen sur 59, paliers de questions, paliers de série |
+| Depuis le début | séances, temps cumulé, questions, règles vues et au niveau examen sur 59, blocs entamés, réussite des séances précédentes et de la première séance |
 | Objectif suivant | `next_rules` (deux propositions à soumettre au choix d’Ella) |
 
 `coach.py program` agrège les séances : nombre de séances, temps cumulé, couverture des 59 règles bloc par bloc, règles au niveau examen. C’est ce qui transforme des séances isolées en **programme de préparation d’examen** et sert de base au bilan parent.
 
 Leviers de motivation retenus pour le récap (§6.1 de `CLAUDE.md`) : progression visible et finie (X/59), séries et records personnels, erreur reformulée en acquis, point fort nommé précisément, objectif court laissé au choix d’Ella. Écartés : note sur 20, moyenne globale, comparaison entre élèves, éloge systématique.
+
+Le récap se termine par un **mot de motivation de 2 à 4 phrases** (D15) qui articule trois temps : ce qui a été fait aujourd’hui, l’effet cumulé depuis le début (le bloc « Depuis le début » sert à cela : une séance de 15 min paraît peu, 2 h 30 et 12 règles se voient), et une raison concrète de revenir le lendemain. Le script fournit les chiffres, le LLM la formulation — qui doit **changer à chaque séance**, un texte répété cessant de motiver.
 
 ---
 

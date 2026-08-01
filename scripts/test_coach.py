@@ -189,6 +189,35 @@ class SessionTests(unittest.TestCase):
         self.assertEqual(per_rule["39"], 120 + lib.MAX_ITEM_GAP_S)
         self.assertEqual(active, 120 + lib.MAX_ITEM_GAP_S)
 
+    def test_recap_carries_cumulative_figures_for_the_motivation_text(self) -> None:
+        lib.start_session(self.state)
+        lib.record_attempt(self.state, "39", False, False)
+        lib.record_attempt(self.state, "39", True, True)
+        lib.end_session(self.state)
+
+        lib.start_session(self.state)
+        for _ in range(4):
+            lib.record_attempt(self.state, "36", True, True)
+        lib.end_session(self.state)
+
+        start = lib.session_recap(self.index, self.state)["since_start"]
+        self.assertEqual(start["sessions"], 2)
+        self.assertEqual(start["total_items"], 6)
+        self.assertEqual(start["rules_seen"], 2)
+        self.assertEqual(start["rules_total"], 59)
+        self.assertAlmostEqual(start["previous_accuracy"], 0.5)
+        self.assertAlmostEqual(start["first_session_accuracy"], 0.5)
+        self.assertEqual(start["sections_started"], ["Homophones"])
+
+    def test_first_session_recap_has_no_previous_accuracy(self) -> None:
+        lib.start_session(self.state)
+        lib.record_attempt(self.state, "39", True, True)
+        lib.end_session(self.state)
+
+        start = lib.session_recap(self.index, self.state)["since_start"]
+        self.assertIsNone(start["previous_accuracy"])
+        self.assertEqual(start["sessions"], 1)
+
     def test_program_tracks_coverage_of_the_59_rules(self) -> None:
         lib.start_session(self.state)
         for _ in range(5):

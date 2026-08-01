@@ -7,6 +7,8 @@
 from __future__ import annotations
 
 import ast
+import json
+import shlex
 import sys
 import unittest
 from pathlib import Path
@@ -16,6 +18,50 @@ import coach_lib as lib
 SCRIPTS = Path(__file__).resolve().parent
 # Modules utilisés pendant une séance : ils doivent tourner sans rien installer.
 SESSION_MODULES = ("coach.py", "coach_lib.py", "validate_content.py", "test_coach.py")
+
+
+class HookTests(unittest.TestCase):
+    """Les hooks Claude Code doivent appeler des commandes qui existent."""
+
+    SETTINGS = lib.ROOT / ".claude" / "settings.json"
+
+    def setUp(self) -> None:
+        if not self.SETTINGS.exists():
+            self.skipTest("pas de .claude/settings.json")
+        self.config = json.loads(self.SETTINGS.read_text(encoding="utf-8"))
+
+    def _commands(self) -> list[list[str]]:
+        found: list[list[str]] = []
+        for entries in self.config.get("hooks", {}).values():
+            for entry in entries:
+                for hook in entry.get("hooks", []):
+                    command = shlex.split(hook["command"].replace("${CLAUDE_PROJECT_DIR}", "."))
+                    self.assertEqual(command[0], "python3", command)
+                    self.assertTrue(command[1].endswith("scripts/coach.py"), command)
+                    found.append(command[2:])
+        return found
+
+    def test_every_hook_maps_to_a_real_subcommand(self) -> None:
+        import coach
+
+        parser = coach.build_parser()
+        commands = self._commands()
+        self.assertTrue(commands, "aucun hook configuré")
+        for arguments in commands:
+            with self.subTest(arguments=arguments):
+                parsed = parser.parse_args(arguments)
+                self.assertTrue(callable(parsed.func))
+
+    def test_session_lifecycle_is_covered(self) -> None:
+        events = set(self.config.get("hooks", {}))
+        self.assertLessEqual({"SessionStart", "SessionEnd", "UserPromptSubmit"}, events)
+
+    def test_session_end_saves_progress_and_has_room_to_run(self) -> None:
+        for entry in self.config["hooks"]["SessionEnd"]:
+            for hook in entry["hooks"]:
+                self.assertIn("--commit", hook["command"])
+                # Le budget par défaut de SessionEnd est de 1,5 s : trop court pour git.
+                self.assertGreaterEqual(hook.get("timeout", 0), 10)
 
 
 class RuntimeTests(unittest.TestCase):

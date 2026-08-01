@@ -37,7 +37,9 @@ git add progress/ && git commit -m "progress: séance du jour" && git push
 
 Le dernier pas compte : `progress/` contient la progression et les préférences d’Ella. **Une séance non commitée est une séance perdue** — indispensable en session cloud, où l’espace de travail disparaît à la fin. `record` propose un checkpoint tous les 5 items, au cas où la séance s’arrête sans prévenir.
 
-Ella n’a pas besoin d’annoncer qu’elle arrête : le coach détecte la fin (formule d’arrêt, relances sans réponse, changement de sujet). Une séance laissée ouverte et inactive plus de 20 minutes est clôturée d’office par `resume`, avec une fin fixée à son dernier item pour que la durée reste juste — et `resume` dit où reprendre.
+Ella n’a pas besoin d’annoncer qu’elle arrête : le coach détecte la fin (formule d’arrêt, relances sans réponse, changement de sujet). Une séance laissée ouverte et inactive plus de 20 minutes est clôturée d’office, avec une fin fixée à son dernier item pour que la durée reste juste — et `resume` dit où reprendre.
+
+Trois **hooks Claude Code** (`.claude/settings.json`) automatisent cet enchaînement : `coach.py resume` au démarrage d’une session, `session check` à chaque message d’Ella (silencieux s’il n’y a rien à signaler), et `session autoclose --commit` à la fermeture de la session, qui clôture la séance et enregistre `progress/` dans git.
 
 Séance complète, commande par commande et message par message : [`docs/EXEMPLE-SEANCE.md`](docs/EXEMPLE-SEANCE.md).
 
@@ -75,6 +77,7 @@ Ne le sont pas, et le script le refuse en proposant une contrepartie : supprimer
 | [`content/memento/citations.json`](content/memento/citations.json) | Index généré : ligne → page du livret |
 | [`exercises/`](exercises/) | Banque d’items par règle (règles 34–39 pour l’instant) |
 | [`progress/`](progress/) | État d’apprentissage, journal des séances et préférences d’Ella |
+| [`.claude/settings.json`](.claude/settings.json) | Hooks : reprise au démarrage, détection d’inactivité, clôture et sauvegarde |
 
 Régénérer l’extraction (seule commande à dépendance externe) :
 

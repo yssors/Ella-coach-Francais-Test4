@@ -12,7 +12,7 @@ Rappels non négociables :
 - Chaque réponse cite le mémento mot pour mot, avec la page :
   `> « … » — Mémento CO Veveyse (juin 2021), Règle NN, p. NN`
 - Aucune règle hors mémento ; si le mémento est muet, le dire.
-- Commencer par `python3 scripts/coach.py resume` : il dit où Ella s’est arrêtée et clôt d’office une séance restée ouverte (§6.3).
+- Commencer par `python3 scripts/coach.py resume` : il dit où Ella s’est arrêtée et clôt d’office une séance restée ouverte (§6.3). Dans Claude Code, des hooks (`.claude/settings.json`) le font au démarrage, à chaque message et à la fermeture ; sous Cursor, le lancer à la main.
 - Ouvrir le journal **avant** le premier item, puis écrire le **message d’encouragement d’ouverture** (2 à 3 phrases : un acquis concret rappelé, le programme du jour, l’objectif de **30 minutes minimum**) — chiffres fournis par `session start` (§6.0).
 - **Ne pas attendre qu’Ella annonce la fin** : formule d’arrêt, deux relances sans réponse ou changement de sujet durable ⇒ `session end`, récap, commit.
 - Le récap **commence par le mot de motivation** (2 à 4 phrases, ton enjoué : aujourd’hui, l’effet cumulé depuis le début, une raison concrète de revenir demain), les informations chiffrées viennent ensuite (§6.1).

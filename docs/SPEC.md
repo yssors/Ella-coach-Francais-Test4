@@ -250,6 +250,16 @@ Ce que le journal rend calculable, donc fiable :
 
 `coach.py resume` est le point d’entrée quand l’état est inconnu ; `session status` signale une inactivité de plus de 5 minutes et propose la clôture au-delà du seuil.
 
+**Automatisation par hooks (D25).** `.claude/settings.json` câble la détection sur les événements de Claude Code, pour qu’elle ne dépende pas de la discipline du coach :
+
+| Hook | Commande | Rôle |
+|------|----------|------|
+| `SessionStart` | `coach.py resume` | L’état d’Ella est injecté dans le contexte au démarrage (stdout d’un hook `SessionStart` est ajouté au contexte) |
+| `UserPromptSubmit` | `coach.py session check` | À chaque message, clôt d’office une séance devenue inactive ; **aucune sortie** s’il n’y a rien à signaler |
+| `SessionEnd` | `coach.py session autoclose --commit` | Clôture la séance en cours et enregistre `progress/` dans git ; `timeout` explicite, le budget par défaut de `SessionEnd` étant de 1,5 s |
+
+Limite structurelle assumée : **aucun hook ne se déclenche pendant le silence**. Tant qu’Ella n’écrit rien et que la session reste ouverte, aucun code ne tourne. D’où l’antidatage de la clôture au dernier item : le journal devient identique à ce qu’il aurait été si la fermeture avait eu lieu au bon moment. `scripts/test_coach.py` vérifie que chaque commande de hook correspond à une sous-commande réelle et que `SessionEnd` dispose d’un délai suffisant.
+
 **Persistance (D23) :** `progress/` fait partie du dépôt ; une séance doit être commitée pour exister. En session cloud l’espace de travail est éphémère, donc `session end` rappelle `git add progress/ && git commit && git push`, le contrat en fait la dernière étape obligatoire de la séance (§6.4 de `CLAUDE.md`), et `record` propose un checkpoint tous les 5 items — une séance abandonnée ne perd ainsi que ses derniers items.
 
 Leviers de motivation retenus pour le récap (§6.1 de `CLAUDE.md`) : progression visible et finie (X/59), séries et records personnels, erreur reformulée en acquis, point fort nommé précisément, objectif court laissé au choix d’Ella. Écartés : note sur 20, moyenne globale, comparaison entre élèves, éloge systématique.
@@ -295,6 +305,7 @@ Enfin, le silence n’est pas un accord : après **3 séances sans retour**, `se
 ```
 ella-coach-francais/
 ├── CLAUDE.md                 # contrat du coach (niveau, citations, ton, séance)
+├── .claude/settings.json     # hooks : reprise, détection d’inactivité, clôture + sauvegarde
 ├── .cursor/rules/            # miroir du contrat pour Cursor
 ├── README.md                 # démarrage exécutable
 ├── docs/
@@ -341,6 +352,7 @@ ella-coach-francais/
 | Couverture d’exercices | `scripts/coach.py doctor` | Règles couvertes, volume d’items, alerte si moins de 3 items N3 |
 | Installation | `scripts/coach.py doctor` | Version de Python, PDF, extraction, index, banque, progression inscriptible, séance restée ouverte |
 | Zéro dépendance | `scripts/test_coach.py` | Les modules de séance n’importent que la stdlib ; seul `extract_memento.py` dépend de `pymupdf` ; contenu extrait versionné |
+| Hooks | `scripts/test_coach.py` | Chaque commande de `.claude/settings.json` correspond à une sous-commande réelle ; cycle de vie couvert ; `SessionEnd` commite avec un délai suffisant |
 
 Commande de contrôle complète : `python3 scripts/validate_content.py && python3 scripts/test_coach.py`.
 

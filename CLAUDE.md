@@ -255,6 +255,18 @@ Cette commande est le point d’entrée quand on ne sait pas où on en est. Elle
 
 `session start` applique la même clôture automatique : ouvrir une nouvelle séance ne laisse jamais l’ancienne en suspens. `session status` signale une inactivité de plus de 5 minutes, et propose la clôture au-delà du seuil.
 
+**Automatisé par des hooks** (`.claude/settings.json`), pour que la détection ne repose pas sur la mémoire du coach :
+
+| Événement | Commande | Effet |
+|-----------|----------|-------|
+| `SessionStart` | `coach.py resume` | Au démarrage de Claude Code, l’état d’Ella est injecté dans le contexte : séance abandonnée close, dernière règle travaillée, suite à donner |
+| `UserPromptSubmit` | `coach.py session check` | À chaque message d’Ella, une séance devenue inactive est close d’office ; silence complet s’il n’y a rien à signaler |
+| `SessionEnd` | `coach.py session autoclose --commit` | À la fermeture de Claude Code, la séance en cours est clôturée et `progress/` est commité |
+
+Ces hooks rendent l’enchaînement automatique, mais **ne dispensent pas** d’appliquer le §6.3 : c’est le coach qui reconnaît une formule d’arrêt ou un décrochage en pleine conversation, bien avant qu’un seuil d’inactivité ne soit franchi.
+
+Ce qu’aucun hook ne peut faire : se déclencher pendant le silence. Tant qu’Ella n’écrit rien et que Claude Code reste ouvert, aucun code ne tourne. C’est pourquoi la clôture est **antidatée au dernier item** : le journal est identique à ce qu’il aurait été si la séance avait été fermée au bon moment.
+
 Une séance close d’office reste une vraie séance : elle compte dans le programme, et **son récap est dû**. Le livrer à la reprise (« la dernière fois tu avais fait 7 questions en 28 minutes… ») plutôt que de l’escamoter.
 
 ### 6.4 Conserver la progression

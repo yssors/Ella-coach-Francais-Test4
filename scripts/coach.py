@@ -21,6 +21,7 @@ from __future__ import annotations
 import argparse
 import importlib.util
 import json
+import subprocess
 import sys
 from pathlib import Path
 
@@ -430,13 +431,68 @@ def _print_recap(data: dict, prefs: dict | None = None, state: dict | None = Non
           f" {data['session']}\" && git push")
 
 
+def _git_save_progress(message: str, push: bool = False) -> str:
+    """Enregistre `progress/` dans git. Ne lève jamais : appelé depuis un hook."""
+
+    def run(*command: str) -> subprocess.CompletedProcess:
+        return subprocess.run(
+            command, cwd=lib.ROOT, capture_output=True, text=True, timeout=20, check=False
+        )
+
+    try:
+        if run("git", "rev-parse", "--is-inside-work-tree").returncode != 0:
+            return "hors dépôt git : progression laissée sur le disque"
+        if run("git", "add", "progress").returncode != 0:
+            return "git add impossible"
+        if not run("git", "diff", "--cached", "--name-only").stdout.strip():
+            return "aucun changement à enregistrer"
+        commit = run("git", "commit", "-m", message)
+        if commit.returncode != 0:
+            detail = (commit.stderr or commit.stdout).strip().splitlines()
+            return f"commit impossible : {detail[0] if detail else 'raison inconnue'}"
+        if not push:
+            return "progression enregistrée (commit local ; pousser pour la conserver ailleurs)"
+        pushed = run("git", "push")
+        if pushed.returncode != 0:
+            return "progression commitée, mais push impossible — la pousser à la main"
+        return "progression enregistrée et poussée"
+    except (OSError, subprocess.SubprocessError) as exc:
+        return f"enregistrement git impossible : {exc}"
+
+
 def cmd_session(args: argparse.Namespace) -> int:
-    index = lib.load_index()
     state = lib.load_progress(args.progress)
-
     prefs = lib.load_prefs(args.prefs)
-
     stale_after = lib.pref(prefs, "stale_after_minutes")
+
+    # `check` et `autoclose` servent de hooks Claude Code : pas d'index requis,
+    # et silence complet quand il n'y a rien à signaler.
+    if args.action == "check":
+        closed = lib.autoclose_stale(state, stale_after)
+        if closed is None:
+            return 0
+        lib.save_progress(state, args.progress)
+        print(f"[coach] Séance {closed['id']} clôturée d’office :"
+              f" {closed['idle_minutes_at_close']} min d’inactivité,"
+              f" {len(closed['items'])} questions, fin fixée au dernier item."
+              " Livrer son récap avant de reprendre :"
+              f" python3 scripts/coach.py session recap --id {closed['id']}")
+        return 0
+
+    if args.action == "autoclose":
+        session = lib.open_session(state)
+        if session is not None:
+            lib.end_session(state, stale_after)
+            lib.save_progress(state, args.progress)
+            print(f"[coach] Séance {session['id']} clôturée"
+                  f" ({len(session['items'])} questions,"
+                  f" fin {session.get('ended_by', 'auto')}).")
+        if args.commit:
+            label = session["id"] if session is not None else "hors séance"
+            print(f"[coach] {_git_save_progress(f'progress: séance {label}', push=args.push)}")
+        return 0
+
+    index = lib.load_index()
 
     if args.action == "start":
         # Ella n'a pas toujours dit qu'elle arrêtait : solder l'ancienne séance.
@@ -976,8 +1032,21 @@ def build_parser() -> argparse.ArgumentParser:
     p_report.add_argument("--json", action="store_true")
     p_report.set_defaults(func=cmd_report)
 
-    p_session = sub.add_parser("session", help="Journal de séance : start / status / end / recap")
-    p_session.add_argument("action", choices=("start", "status", "end", "recap"))
+    p_session = sub.add_parser(
+        "session",
+        help="Journal de séance : start / status / end / recap / check / autoclose",
+    )
+    p_session.add_argument(
+        "action", choices=("start", "status", "end", "recap", "check", "autoclose")
+    )
+    p_session.add_argument(
+        "--commit",
+        action="store_true",
+        help="autoclose : enregistrer progress/ dans git",
+    )
+    p_session.add_argument(
+        "--push", action="store_true", help="autoclose --commit : pousser aussi"
+    )
     p_session.add_argument("--theme", help="Thème annoncé à Ella (séance start)")
     p_session.add_argument("--section", choices=lib.SECTIONS)
     p_session.add_argument(

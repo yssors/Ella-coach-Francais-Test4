@@ -102,6 +102,98 @@ class CitationTests(unittest.TestCase):
         self.assertNotEqual(first, lib.sample_words(self.index, 8, seed=20260802))
 
 
+class PreferenceTests(unittest.TestCase):
+    """Ella doit pouvoir faire évoluer le système, dans des limites explicites."""
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.index = lib.load_index()
+
+    def setUp(self) -> None:
+        self.prefs = lib.blank_prefs()
+
+    def test_defaults_apply_when_nothing_was_asked(self) -> None:
+        values = lib.effective_prefs(self.prefs)
+        self.assertEqual(values["target_minutes"], lib.DEFAULT_TARGET_MINUTES)
+        self.assertEqual(values["tone"], "complice")
+        self.assertEqual(lib.customised(self.prefs), {})
+
+    def test_a_request_changes_the_setting_durably(self) -> None:
+        changes = lib.set_prefs(self.prefs, {"target_minutes": "20"})
+        self.assertEqual(changes["target_minutes"], {"avant": 30, "apres": 20})
+        self.assertEqual(lib.pref(self.prefs, "target_minutes"), 20)
+        self.assertEqual(lib.customised(self.prefs), {"target_minutes": 20})
+
+    def test_values_are_validated(self) -> None:
+        for key, raw in (
+            ("target_minutes", "200"),
+            ("target_minutes", "vite"),
+            ("tone", "sarcastique"),
+            ("emoji", "peut-être"),
+            ("preferred_types", "chanter"),
+        ):
+            with self.assertRaises(lib.CoachError, msg=f"{key}={raw}"):
+                lib.parse_pref_value(key, raw)
+
+    def test_contract_breaking_requests_are_refused_with_an_alternative(self) -> None:
+        for key in lib.NON_NEGOTIABLE:
+            with self.assertRaises(lib.CoachError) as caught:
+                lib.parse_pref_value(key, "non")
+            message = str(caught.exception)
+            self.assertIn("Non négociable", message)
+            self.assertIn("Contre-proposition", message)
+
+    def test_refused_request_leaves_every_setting_untouched(self) -> None:
+        with self.assertRaises(lib.CoachError):
+            lib.set_prefs(self.prefs, {"citation": "non", "target_minutes": "20"})
+        self.assertEqual(lib.customised(self.prefs), {})
+
+    def test_feedback_is_logged_verbatim(self) -> None:
+        changes = lib.set_prefs(self.prefs, {"tone": "enjoue"})
+        entry = lib.record_feedback(
+            self.prefs, "  j’aimerais que ce soit plus rigolo  ", changes, session="2026-08-01-1"
+        )
+        self.assertEqual(entry["quote"], "j’aimerais que ce soit plus rigolo")
+        self.assertEqual(entry["status"], "applique")
+        self.assertEqual(entry["session"], "2026-08-01-1")
+        self.assertEqual(self.prefs["history"][-1]["changes"], changes)
+        with self.assertRaises(lib.CoachError):
+            lib.record_feedback(self.prefs, "   ")
+
+    def test_unset_restores_the_default(self) -> None:
+        lib.set_prefs(self.prefs, {"items_per_session": "8"})
+        change = lib.unset_pref(self.prefs, "items_per_session")
+        self.assertEqual(change["apres"], lib.PREF_SPEC["items_per_session"]["default"])
+        self.assertEqual(lib.customised(self.prefs), {})
+        with self.assertRaises(lib.CoachError):
+            lib.unset_pref(self.prefs, "items_per_session")
+
+    def test_preferred_types_come_first_in_the_draw(self) -> None:
+        lib.set_prefs(self.prefs, {"preferred_types": "expliquer"})
+        items = lib.pick_items(self.index, "37", count=2, prefs=self.prefs)
+        self.assertEqual(items[0]["type"], "expliquer")
+
+    def test_avoided_types_are_dropped_when_enough_items_remain(self) -> None:
+        lib.set_prefs(self.prefs, {"avoid_types": "expliquer"})
+        items = lib.pick_items(self.index, "37", count=3, prefs=self.prefs)
+        self.assertNotIn("expliquer", {item["type"] for item in items})
+
+    def test_avoided_types_are_kept_when_the_bank_is_too_thin(self) -> None:
+        lib.set_prefs(self.prefs, {"avoid_types": "corriger,expliquer,transformer,completer"})
+        items = lib.pick_items(self.index, "37", count=4, prefs=self.prefs)
+        self.assertEqual(len(items), 4)  # mieux vaut la séance que la préférence
+
+    def test_feedback_is_solicited_after_three_silent_sessions(self) -> None:
+        state = lib.blank_state()
+        for _ in range(3):
+            lib.start_session(state)
+            lib.record_attempt(state, "39", True, True)
+            lib.end_session(state)
+        self.assertEqual(lib.sessions_since_feedback(state, self.prefs), 3)
+        lib.record_feedback(self.prefs, "tout va bien", status="note")
+        self.assertEqual(lib.sessions_since_feedback(state, self.prefs), 0)
+
+
 class BankTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:

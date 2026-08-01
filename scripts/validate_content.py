@@ -164,7 +164,7 @@ def check_index_and_full(problems: list[str]) -> None:
             problems.append(f"FULL.md : titre de la règle {i} manquant")
 
 
-ITEM_TYPES = {"choix", "completer", "corriger", "expliquer", "transformer", "dictee"}
+ITEM_TYPES = set(lib.ITEM_TYPES)
 ITEM_KEYS = ("id", "level", "type", "prompt", "answer", "rule_ids", "explanation", "cite")
 
 
@@ -253,6 +253,42 @@ def check_exercises(problems: list[str]) -> None:
             )
 
 
+def check_preferences(problems: list[str]) -> None:
+    """Un fichier de préférences édité à la main ne doit pas passer inaperçu."""
+    if not lib.PREFS_PATH.exists():
+        return
+    try:
+        prefs = json.loads(lib.PREFS_PATH.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        problems.append(f"progress/preferences.json : JSON invalide ({exc})")
+        return
+
+    for key, value in prefs.get("values", {}).items():
+        if key in lib.NON_NEGOTIABLE:
+            problems.append(
+                f"progress/preferences.json : « {key} » n’est pas réglable (CLAUDE.md §8.3)"
+            )
+            continue
+        spec = lib.PREF_SPEC.get(key)
+        if spec is None:
+            problems.append(f"progress/preferences.json : préférence inconnue « {key} »")
+            continue
+        raw = ",".join(value) if isinstance(value, list) else str(value)
+        if isinstance(value, bool):
+            raw = "oui" if value else "non"
+        try:
+            lib.parse_pref_value(key, raw)
+        except lib.CoachError as exc:
+            problems.append(f"progress/preferences.json : {exc}")
+
+    for entry in prefs.get("history", []):
+        missing = [field for field in ("at", "quote", "status") if not entry.get(field)]
+        if missing:
+            problems.append(
+                f"progress/preferences.json : retour incomplet, champs {', '.join(missing)}"
+            )
+
+
 def check_self_citations(problems: list[str]) -> None:
     """Les citations écrites dans les docs du repo doivent aussi être valides."""
     try:
@@ -273,6 +309,7 @@ def main() -> int:
     check_citation_index(problems, rule_paths)
     check_index_and_full(problems)
     check_exercises(problems)
+    check_preferences(problems)
     check_self_citations(problems)
 
     if problems:

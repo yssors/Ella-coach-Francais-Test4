@@ -84,8 +84,15 @@ def cmd_verify(args: argparse.Namespace) -> int:
 def cmd_plan(args: argparse.Namespace) -> int:
     index = lib.load_index()
     state = lib.load_progress(args.progress)
+    prefs = lib.load_prefs(args.prefs)
+    if args.items is None:
+        args.items = lib.pref(prefs, "items_per_session")
+    section = args.section
+    if section is None:
+        focus = lib.pref(prefs, "session_focus")
+        section = None if focus == "auto" else focus
     rows = lib.next_rules(
-        index, state, count=args.rules, section=args.section, covered_only=args.covered
+        index, state, count=args.rules, section=section, covered_only=args.covered
     )
     if not rows:
         print("Aucune règle à proposer.")
@@ -130,6 +137,10 @@ def cmd_plan(args: argparse.Namespace) -> int:
         print(f"# Stock disponible : {available} items sur {args.items} prévus —"
               f" ajouter une règle (--rules {args.rules + 1}) ou rédiger le complément.")
     print("# Rappel : items au niveau indiqué, justification exigée, citation obligatoire.")
+    custom = lib.customised(prefs)
+    if custom:
+        print("# Préférences d’Ella à appliquer : "
+              + " ; ".join(f"{key} = {_format_pref(value)}" for key, value in custom.items()))
     return 0
 
 
@@ -315,7 +326,7 @@ def _print_motivation_brief(data: dict) -> None:
     print("                  si l’objectif de durée n’est pas atteint, encourager sans culpabiliser.")
 
 
-def _print_recap(data: dict) -> None:
+def _print_recap(data: dict, prefs: dict | None = None, state: dict | None = None) -> None:
     _print_motivation_brief(data)
     print()
 
@@ -386,6 +397,15 @@ def _print_recap(data: dict) -> None:
     print(f"  objectif durée: {start['sessions_at_target']}/{start['sessions']} séances"
           f" à {data['target_minutes']} min ou plus")
 
+    if prefs is not None:
+        print()
+        _print_active_prefs(prefs)
+        if state is not None:
+            gap = lib.sessions_since_feedback(state, prefs)
+            if gap >= 3:
+                print(f"  à demander     : {gap} séances sans retour d’Ella — lui demander ce"
+                      " qu’elle voudrait changer, puis `coach.py feedback \"…\"`")
+
     print()
     print("# Ordre imposé du message à Ella (§6.1 de CLAUDE.md) :")
     print("#   1. le mot de motivation ci-dessus — il ouvre le message")
@@ -399,12 +419,17 @@ def cmd_session(args: argparse.Namespace) -> int:
     index = lib.load_index()
     state = lib.load_progress(args.progress)
 
+    prefs = lib.load_prefs(args.prefs)
+
     if args.action == "start":
-        brief = lib.opening_brief(
-            index, state, target_minutes=args.target, section=args.section
-        )
+        target = args.target if args.target is not None else lib.pref(prefs, "target_minutes")
+        section = args.section
+        if section is None:
+            focus = lib.pref(prefs, "session_focus")
+            section = None if focus == "auto" else focus
+        brief = lib.opening_brief(index, state, target_minutes=target, section=section)
         session = lib.start_session(
-            state, theme=args.theme, section=args.section, target_minutes=args.target
+            state, theme=args.theme, section=section, target_minutes=target
         )
         lib.save_progress(state, args.progress)
         if args.json:
@@ -412,10 +437,10 @@ def cmd_session(args: argparse.Namespace) -> int:
             return 0
 
         label = f" — {session['theme']}" if session["theme"] else ""
-        target = session["target_minutes"]
         print(f"Séance {session['id']} ouverte{label} ({session['started_at']}).")
         print()
         _print_opening_brief(brief)
+        _print_active_prefs(prefs)
         print()
         print("Exemple d’ouverture à reformuler :")
         print(f"  « C’est parti pour la séance d’aujourd’hui ! On s’encourage :"
@@ -452,14 +477,14 @@ def cmd_session(args: argparse.Namespace) -> int:
         if args.json:
             print(json.dumps(data, ensure_ascii=False, indent=2))
         else:
-            _print_recap(data)
+            _print_recap(data, prefs, state)
         return 0
 
     data = lib.session_recap(index, state, args.id)
     if args.json:
         print(json.dumps(data, ensure_ascii=False, indent=2))
     else:
-        _print_recap(data)
+        _print_recap(data, prefs, state)
     return 0
 
 
@@ -495,12 +520,24 @@ def cmd_program(args: argparse.Namespace) -> int:
 
 def cmd_items(args: argparse.Namespace) -> int:
     index = lib.load_index()
-    items = lib.pick_items(index, args.rule, level=args.level, count=args.count, seed=args.seed)
+    prefs = lib.load_prefs(args.prefs)
+    items = lib.pick_items(
+        index, args.rule, level=args.level, count=args.count, seed=args.seed, prefs=prefs
+    )
     if args.json:
         print(json.dumps(items, ensure_ascii=False, indent=2))
         return 0
 
     print(f"# {len(items)} item(s) niveau {args.level} — ne pas montrer les réponses à Ella")
+    values = lib.effective_prefs(prefs)
+    if values["preferred_types"]:
+        print(f"# Types privilégiés par Ella : {', '.join(values['preferred_types'])}")
+    clash = sorted({item["type"] for item in items} & set(values["avoid_types"]))
+    if clash:
+        print(f"# Types évités malgré tout présents ({', '.join(clash)}) : la banque n’en"
+              " contient pas assez d’autres à ce niveau")
+    if values["example_topics"]:
+        print(f"# Thèmes d’exemples appréciés : {', '.join(values['example_topics'])}")
     for position, item in enumerate(items, start=1):
         print()
         print(f"{position}. [{item['id']}] {item['type']} — règles {', '.join(item['rule_ids'])}")
@@ -510,6 +547,134 @@ def cmd_items(args: argparse.Namespace) -> int:
             print(f"   pièges     : {' ; '.join(item['traps'])}")
         print(f"   explication: {item['explanation']}")
         print(f"   {item['citation']}")
+    return 0
+
+
+def _format_pref(value) -> str:
+    if isinstance(value, bool):
+        return "oui" if value else "non"
+    if isinstance(value, list):
+        return ", ".join(value) if value else "—"
+    return str(value)
+
+
+def _print_active_prefs(prefs: dict, prefix: str = "  ") -> None:
+    """Ce que le LLM doit appliquer : uniquement ce qui s'écarte du défaut."""
+    custom = lib.customised(prefs)
+    if not custom:
+        print(f"{prefix}adaptations    : aucune (réglages par défaut)")
+        return
+    print(f"{prefix}adaptations    : demandées par Ella, à appliquer")
+    for key, value in custom.items():
+        print(f"{prefix}  - {lib.PREF_SPEC[key]['label']} : {_format_pref(value)}")
+
+
+def cmd_prefs(args: argparse.Namespace) -> int:
+    prefs = lib.load_prefs(args.prefs)
+
+    if args.action == "show":
+        values = lib.effective_prefs(prefs)
+        if args.json:
+            print(json.dumps({"values": values, "custom": lib.customised(prefs),
+                              "history": prefs.get("history", [])}, ensure_ascii=False, indent=2))
+            return 0
+        custom = lib.customised(prefs)
+        print(f"Préférences — {prefs.get('learner', 'Ella')} ({args.prefs})")
+        for key, spec in lib.PREF_SPEC.items():
+            mark = "*" if key in custom else " "
+            print(f" {mark} {key:<18} {_format_pref(values[key]):<22} {spec['label']}")
+        print("   (* = réglé par Ella ; les autres sont les valeurs par défaut)")
+        print()
+        print("Non négociable, quoi qu’il soit demandé :")
+        for key, (rule, alternative) in lib.NON_NEGOTIABLE.items():
+            print(f"  - {key} : {rule}")
+            print(f"      contre-proposition : {alternative}")
+        history = prefs.get("history", [])
+        if history:
+            print()
+            print(f"Derniers retours d’Ella ({len(history)} au total) :")
+            for entry in history[-3:]:
+                changes = ", ".join(
+                    f"{key} → {_format_pref(change['apres'])}"
+                    for key, change in entry["changes"].items()
+                ) or "aucun changement"
+                print(f"  - {entry['at'][:10]} [{entry['status']}] « {entry['quote']} » ({changes})")
+        print()
+        print("Changer un réglage : python3 scripts/coach.py feedback \"…\" --set target_minutes=20")
+        return 0
+
+    if args.action == "unset":
+        if not args.key:
+            print("ERREUR : préciser la préférence à réinitialiser", file=sys.stderr)
+            return 2
+        change = lib.unset_pref(prefs, args.key)
+        lib.save_prefs(prefs, args.prefs)
+        print(f"{args.key} : {_format_pref(change['avant'])} → "
+              f"{_format_pref(change['apres'])} (défaut rétabli)")
+        return 0
+
+    assignments = dict(pair.split("=", 1) for pair in args.set) if args.set else {}
+    if not assignments:
+        print("ERREUR : rien à régler. Exemple : prefs set --set tone=enjoue", file=sys.stderr)
+        return 2
+    changes = lib.set_prefs(prefs, assignments)
+    lib.save_prefs(prefs, args.prefs)
+    if not changes:
+        print("Aucun changement : ces réglages étaient déjà en place.")
+        return 0
+    for key, change in changes.items():
+        print(f"{key} : {_format_pref(change['avant'])} → {_format_pref(change['apres'])}")
+    print("Rappel : le dire à Ella et appliquer dès maintenant (CLAUDE.md §8).")
+    return 0
+
+
+def cmd_feedback(args: argparse.Namespace) -> int:
+    prefs = lib.load_prefs(args.prefs)
+    state = lib.load_progress(args.progress)
+    running = lib.open_session(state)
+    session_id = running["id"] if running else None
+
+    assignments: dict[str, str] = {}
+    for pair in args.set or []:
+        if "=" not in pair:
+            print(f"ERREUR : attendu clé=valeur (reçu : {pair!r})", file=sys.stderr)
+            return 2
+        key, value = pair.split("=", 1)
+        assignments[key.strip()] = value
+
+    try:
+        changes = lib.set_prefs(prefs, assignments) if assignments else {}
+    except lib.CoachError as exc:
+        # Demande contraire au contrat : refusée, mais consignée telle quelle.
+        lib.record_feedback(prefs, args.quote, changes=None, status="refuse", session=session_id)
+        lib.save_prefs(prefs, args.prefs)
+        print(f"Demande enregistrée comme refusée : « {args.quote} »")
+        print()
+        print(str(exc).split("\nEnregistre")[0])
+        if len(assignments) > 1:
+            print()
+            print("Aucun autre réglage de cette demande n’a été appliqué : rejouer la partie")
+            print("acceptable dans un `feedback` séparé.")
+        print()
+        print("À dire à Ella : reconnaître la demande, expliquer la raison en une phrase,")
+        print("puis proposer la contrepartie ci-dessus — sans transformer cela en reproche.")
+        return 0
+
+    status = "applique" if changes else "note"
+    lib.record_feedback(prefs, args.quote, changes=changes, status=status, session=session_id)
+    lib.save_prefs(prefs, args.prefs)
+
+    print(f"Retour enregistré : « {args.quote} »")
+    if session_id:
+        print(f"  séance         : {session_id}")
+    if changes:
+        for key, change in changes.items():
+            print(f"  {key} : {_format_pref(change['avant'])} → {_format_pref(change['apres'])}")
+        print("  À faire        : confirmer à Ella ce qui change, et l’appliquer dès maintenant.")
+    else:
+        print("  aucun réglage modifié — retour conservé pour la suite")
+        print("  À faire        : si la demande correspond à un réglage, la rejouer avec --set ;")
+        print("                   sinon en tenir compte dans la façon d’animer la séance.")
     return 0
 
 
@@ -568,6 +733,18 @@ def cmd_doctor(args: argparse.Namespace) -> int:
     if running:
         notes.append(f"séance {running['id']} encore ouverte — la clôturer avec : session end")
 
+    prefs = lib.load_prefs(args.prefs)
+    custom = lib.customised(prefs)
+    history = prefs.get("history", [])
+    print(f"  Préférences       : {len(custom)} réglage(s) demandé(s) par Ella,"
+          f" {len(history)} retour(s) enregistré(s)")
+    if custom:
+        print(f"    actives         : "
+              + " ; ".join(f"{key} = {_format_pref(value)}" for key, value in custom.items()))
+    gap = lib.sessions_since_feedback(state, prefs)
+    if sessions and gap >= 3:
+        notes.append(f"{gap} séances sans retour d’Ella — lui demander ce qu’elle voudrait changer")
+
     try:
         args.progress.parent.mkdir(parents=True, exist_ok=True)
         probe = args.progress.parent / ".write-probe"
@@ -600,7 +777,9 @@ def cmd_doctor(args: argparse.Namespace) -> int:
 
 def cmd_words(args: argparse.Namespace) -> int:
     index = lib.load_index()
-    words = lib.sample_words(index, args.count, args.seed, args.page)
+    prefs = lib.load_prefs(args.prefs)
+    count = args.count if args.count is not None else lib.pref(prefs, "dictation_words")
+    words = lib.sample_words(index, count, args.seed, args.page)
     ref = index["mots_a_savoir"]["ref"]
     for entry in words:
         print(lib.format_citation(entry["text"], ref, [entry["page"]]))
@@ -617,6 +796,12 @@ def build_parser() -> argparse.ArgumentParser:
         type=Path,
         default=lib.PROGRESS_PATH,
         help="Fichier de progression (défaut : progress/ella.json)",
+    )
+    parser.add_argument(
+        "--prefs",
+        type=Path,
+        default=lib.PREFS_PATH,
+        help="Fichier de préférences (défaut : progress/preferences.json)",
     )
     sub = parser.add_subparsers(dest="command", required=True)
 
@@ -643,7 +828,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_verify.set_defaults(func=cmd_verify, require=True)
 
     p_plan = sub.add_parser("plan", help="Composer une séance (règles, niveaux, nombre d’items)")
-    p_plan.add_argument("--items", type=int, default=14)
+    p_plan.add_argument("--items", type=int, help="Défaut : préférence items_per_session")
     p_plan.add_argument("--rules", type=int, default=2)
     p_plan.add_argument("--section", choices=lib.SECTIONS)
     p_plan.add_argument(
@@ -677,8 +862,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_session.add_argument(
         "--target",
         type=int,
-        default=lib.DEFAULT_TARGET_MINUTES,
-        help=f"Objectif de durée en minutes (défaut : {lib.DEFAULT_TARGET_MINUTES})",
+        help="Objectif de durée en minutes (défaut : préférence target_minutes)",
     )
     p_session.add_argument("--id", help="Identifiant de séance (recap ; défaut : la dernière)")
     p_session.add_argument("--json", action="store_true")
@@ -699,8 +883,22 @@ def build_parser() -> argparse.ArgumentParser:
     p_doctor = sub.add_parser("doctor", help="Vérifier l’installation et afficher les 1res commandes")
     p_doctor.set_defaults(func=cmd_doctor)
 
+    p_prefs = sub.add_parser("prefs", help="Préférences d’Ella : show / set / unset")
+    p_prefs.add_argument("action", choices=("show", "set", "unset"))
+    p_prefs.add_argument("key", nargs="?", help="Préférence à réinitialiser (unset)")
+    p_prefs.add_argument("--set", action="append", metavar="CLÉ=VALEUR")
+    p_prefs.add_argument("--json", action="store_true")
+    p_prefs.set_defaults(func=cmd_prefs)
+
+    p_feedback = sub.add_parser(
+        "feedback", help="Enregistrer un retour d’Ella, et le réglage qui en découle"
+    )
+    p_feedback.add_argument("quote", help="Ce qu’Ella a dit, mot pour mot")
+    p_feedback.add_argument("--set", action="append", metavar="CLÉ=VALEUR")
+    p_feedback.set_defaults(func=cmd_feedback)
+
     p_words = sub.add_parser("words", help="Tirage reproductible de mots à savoir (dictée)")
-    p_words.add_argument("--count", type=int, default=10)
+    p_words.add_argument("--count", type=int, help="Défaut : préférence dictation_words")
     p_words.add_argument("--seed", type=int, required=True, help="Graine (ex. date : 20260801)")
     p_words.add_argument("--page", type=int, help="Restreindre à une page du lexique (40–48)")
     p_words.set_defaults(func=cmd_words)

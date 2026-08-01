@@ -18,7 +18,10 @@ ROOT = Path(__file__).resolve().parents[1]
 MEMENTO_DIR = ROOT / "content" / "memento"
 CITATIONS_PATH = MEMENTO_DIR / "citations.json"
 PROGRESS_PATH = ROOT / "progress" / "ella.json"
+PREFS_PATH = ROOT / "progress" / "preferences.json"
 EXERCISES_DIR = ROOT / "exercises"
+
+ITEM_TYPES = ("choix", "completer", "corriger", "expliquer", "transformer", "dictee")
 
 CITATION_LABEL = "Mémento CO Veveyse (juin 2021)"
 
@@ -293,6 +296,283 @@ def rule_body(rule: dict) -> str:
 
 
 # --------------------------------------------------------------------------
+# Préférences : ce qu'Ella peut faire changer, et ce qui ne se négocie pas
+# --------------------------------------------------------------------------
+
+PREF_SPEC: dict[str, dict] = {
+    "target_minutes": {
+        "kind": "int",
+        "min": 10,
+        "max": 60,
+        "default": DEFAULT_TARGET_MINUTES,
+        "label": "Durée visée d’une séance (minutes)",
+    },
+    "items_per_session": {
+        "kind": "int",
+        "min": 6,
+        "max": 30,
+        "default": 14,
+        "label": "Nombre d’items par séance",
+    },
+    "tone": {
+        "kind": "choice",
+        "choices": ("sobre", "complice", "enjoue"),
+        "default": "complice",
+        "label": "Registre du coach",
+    },
+    "humour": {
+        "kind": "choice",
+        "choices": ("rare", "normal", "souvent"),
+        "default": "normal",
+        "label": "Fréquence des touches d’humour",
+    },
+    "emoji": {
+        "kind": "bool",
+        "default": False,
+        "label": "Emojis autorisés dans les messages",
+    },
+    "explanation_length": {
+        "kind": "choice",
+        "choices": ("courte", "detaillee"),
+        "default": "courte",
+        "label": "Longueur des explications",
+    },
+    "recap_length": {
+        "kind": "choice",
+        "choices": ("court", "detaille"),
+        "default": "court",
+        "label": "Longueur du récap de fin de séance",
+    },
+    "hint_after": {
+        "kind": "int",
+        "min": 1,
+        "max": 3,
+        "default": 1,
+        "label": "Indice après N tentatives (jamais avant la 1re)",
+    },
+    "preferred_types": {
+        "kind": "set",
+        "choices": ITEM_TYPES,
+        "default": [],
+        "label": "Types d’exercices à privilégier",
+    },
+    "avoid_types": {
+        "kind": "set",
+        "choices": ITEM_TYPES,
+        "default": [],
+        "label": "Types d’exercices à éviter",
+    },
+    "example_topics": {
+        "kind": "list",
+        "max_items": 5,
+        "default": [],
+        "label": "Thèmes des exemples (sport, musique, …)",
+    },
+    "session_focus": {
+        "kind": "choice",
+        "choices": ("auto",) + SECTIONS,
+        "default": "auto",
+        "label": "Bloc travaillé par défaut",
+    },
+    "dictation_words": {
+        "kind": "int",
+        "min": 5,
+        "max": 20,
+        "default": 10,
+        "label": "Nombre de mots par dictée",
+    },
+    "celebrate_streaks": {
+        "kind": "bool",
+        "default": True,
+        "label": "Mettre en avant séries et records",
+    },
+}
+
+# Demandes qui toucheraient au contrat : refusées, mais jamais sans contrepartie.
+NON_NEGOTIABLE: dict[str, tuple[str, str]] = {
+    "citation": (
+        "Chaque réponse cite le mémento avec son numéro de règle et sa page.",
+        "En revanche on peut raccourcir : une seule citation par item et des explications "
+        "courtes (explanation_length=courte).",
+    ),
+    "source": (
+        "Le mémento CO Veveyse est la seule autorité : pas de règle venue d’ailleurs.",
+        "Mais tu choisis les règles travaillées (session_focus, ou demande une règle précise).",
+    ),
+    "niveau": (
+        "Le niveau examen (N3) reste le niveau par défaut, c’est l’objectif de l’année.",
+        "Le niveau descend automatiquement quand une règle résiste, et remonte dès deux "
+        "réussites justifiées : tu peux aussi demander de commencer une règle précise en N2.",
+    ),
+    "reponse_immediate": (
+        "La réponse n’est jamais donnée avant que tu aies essayé.",
+        "Tu peux avoir un indice dès la première tentative (hint_after=1).",
+    ),
+    "note": (
+        "Pas de note sur 20 ni de moyenne générale.",
+        "Tu as le pourcentage de réussite par règle et les paliers (report, program).",
+    ),
+    "comparaison": (
+        "Aucune comparaison avec d’autres élèves.",
+        "Les comparaisons se font avec tes propres records : séries, meilleures séances.",
+    ),
+    "justification": (
+        "Une bonne réponse doit être justifiée pour compter comme acquise.",
+        "La justification peut être très courte : le test du mémento suffit.",
+    ),
+}
+
+
+def blank_prefs() -> dict:
+    return {"learner": "Ella", "updated_at": now_iso(), "values": {}, "history": []}
+
+
+def load_prefs(path: Path = PREFS_PATH) -> dict:
+    if not path.exists():
+        return blank_prefs()
+    prefs = json.loads(path.read_text(encoding="utf-8"))
+    prefs.setdefault("values", {})
+    prefs.setdefault("history", [])
+    return prefs
+
+
+def save_prefs(prefs: dict, path: Path = PREFS_PATH) -> None:
+    prefs["updated_at"] = now_iso()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(prefs, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def effective_prefs(prefs: dict) -> dict:
+    values = {key: spec["default"] for key, spec in PREF_SPEC.items()}
+    values.update({k: v for k, v in prefs.get("values", {}).items() if k in PREF_SPEC})
+    return values
+
+
+def pref(prefs: dict, key: str):
+    if key not in PREF_SPEC:
+        raise CoachError(f"Préférence inconnue : {key}")
+    return effective_prefs(prefs)[key]
+
+
+def parse_pref_value(key: str, raw: str):
+    """Valide une valeur venue de la ligne de commande."""
+    if key in NON_NEGOTIABLE:
+        rule, alternative = NON_NEGOTIABLE[key]
+        raise CoachError(
+            f"Non négociable — {rule}\nContre-proposition : {alternative}\n"
+            "Enregistre quand même la demande d’Ella : coach.py feedback \"…\""
+        )
+    spec = PREF_SPEC.get(key)
+    if spec is None:
+        raise CoachError(
+            f"Préférence inconnue : {key}. Ajustables : {', '.join(sorted(PREF_SPEC))}. "
+            f"Non négociables : {', '.join(sorted(NON_NEGOTIABLE))}."
+        )
+
+    text = raw.strip()
+    if spec["kind"] == "int":
+        if not re.fullmatch(r"-?\d+", text):
+            raise CoachError(f"{key} attend un nombre entier (reçu : {raw!r})")
+        value = int(text)
+        if not spec["min"] <= value <= spec["max"]:
+            raise CoachError(f"{key} doit être entre {spec['min']} et {spec['max']}")
+        return value
+    if spec["kind"] == "bool":
+        if text.lower() in {"oui", "true", "1", "vrai"}:
+            return True
+        if text.lower() in {"non", "false", "0", "faux"}:
+            return False
+        raise CoachError(f"{key} attend oui ou non (reçu : {raw!r})")
+    if spec["kind"] == "choice":
+        if text not in spec["choices"]:
+            raise CoachError(f"{key} attend : {', '.join(spec['choices'])}")
+        return text
+    if spec["kind"] == "set":
+        parts = [part.strip() for part in text.split(",") if part.strip()]
+        unknown = [part for part in parts if part not in spec["choices"]]
+        if unknown:
+            raise CoachError(
+                f"{key} : valeur(s) inconnue(s) {', '.join(unknown)}. "
+                f"Attendu parmi : {', '.join(spec['choices'])}"
+            )
+        return sorted(set(parts))
+    parts = [part.strip() for part in text.split(",") if part.strip()]
+    if len(parts) > spec.get("max_items", 5):
+        raise CoachError(f"{key} : {spec.get('max_items', 5)} entrées au maximum")
+    return parts
+
+
+def set_prefs(prefs: dict, assignments: dict[str, str]) -> dict[str, dict]:
+    """Applique des `clé=valeur`. Retourne {clé: {avant, après}}."""
+    changes: dict[str, dict] = {}
+    current = effective_prefs(prefs)
+    for key, raw in assignments.items():
+        value = parse_pref_value(key, raw)
+        if value == current[key]:
+            continue
+        prefs.setdefault("values", {})[key] = value
+        changes[key] = {"avant": current[key], "apres": value}
+    return changes
+
+
+def unset_pref(prefs: dict, key: str) -> dict:
+    if key not in PREF_SPEC:
+        raise CoachError(f"Préférence inconnue : {key}")
+    values = prefs.setdefault("values", {})
+    if key not in values:
+        raise CoachError(f"{key} est déjà au réglage par défaut ({PREF_SPEC[key]['default']})")
+    before = values.pop(key)
+    return {"avant": before, "apres": PREF_SPEC[key]["default"]}
+
+
+def record_feedback(
+    prefs: dict,
+    quote: str,
+    changes: dict | None = None,
+    status: str = "applique",
+    session: str | None = None,
+) -> dict:
+    """Journalise une demande d'Ella, mot pour mot, avec son effet."""
+    quote = quote.strip()
+    if not quote:
+        raise CoachError("Le retour d’Ella ne peut pas être vide : le citer mot pour mot")
+    entry = {
+        "at": now_iso(),
+        "session": session,
+        "quote": quote,
+        "status": status,
+        "changes": changes or {},
+    }
+    prefs.setdefault("history", []).append(entry)
+    return entry
+
+
+def customised(prefs: dict) -> dict:
+    """Seules les préférences qui s'écartent du réglage par défaut."""
+    values = prefs.get("values", {})
+    return {
+        key: values[key]
+        for key in PREF_SPEC
+        if key in values and values[key] != PREF_SPEC[key]["default"]
+    }
+
+
+def sessions_since_feedback(state: dict, prefs: dict) -> int:
+    sessions = [s for s in state.get("sessions", []) if s.get("items")]
+    history = prefs.get("history", [])
+    if not history:
+        return len(sessions)
+    last = parse_iso(history[-1]["at"])
+    if last is None:
+        return len(sessions)
+    return sum(
+        1
+        for session in sessions
+        if (parse_iso(session.get("ended_at")) or parse_iso(session.get("started_at")) or last) > last
+    )
+
+
+# --------------------------------------------------------------------------
 # Banque d'exercices
 # --------------------------------------------------------------------------
 
@@ -334,14 +614,28 @@ def bank_index() -> dict[str, dict[str, int]]:
     return counts
 
 
+def _take(pool: list[dict], count: int, seed: int | None) -> list[dict]:
+    if count <= 0:
+        return []
+    if seed is None:
+        return pool[:count]
+    return random.Random(seed).sample(pool, min(count, len(pool)))
+
+
 def pick_items(
     index: dict,
     rule_id: str | int,
     level: str = DEFAULT_LEVEL,
     count: int = 4,
     seed: int | None = None,
+    prefs: dict | None = None,
 ) -> list[dict]:
-    """Tirage reproductible d'items du bon niveau, citation attachée."""
+    """Tirage reproductible d'items du bon niveau, citation attachée.
+
+    Les préférences d'Ella orientent le tirage : les types qu'elle préfère
+    passent devant, ceux qu'elle évite ne sont écartés que s'il reste assez
+    d'items pour la séance.
+    """
     if level not in LEVELS:
         raise CoachError(f"Niveau inconnu : {level}. Attendu : {', '.join(LEVELS)}")
     bank = load_bank(rule_id)
@@ -355,7 +649,20 @@ def pick_items(
             f"{bank['ref']} : {count} items {level} demandés, {len(pool)} disponibles dans {bank['path']}"
         )
 
-    chosen = pool[:count] if seed is None else random.Random(seed).sample(pool, count)
+    if prefs is None:
+        chosen = _take(pool, count, seed)
+    else:
+        values = effective_prefs(prefs)
+        avoided = set(values["avoid_types"])
+        kept = [item for item in pool if item["type"] not in avoided]
+        if avoided and len(kept) >= count:
+            pool = kept
+        preferred = set(values["preferred_types"])
+        ahead = [item for item in pool if item["type"] in preferred]
+        behind = [item for item in pool if item["type"] not in preferred]
+        chosen = _take(ahead, count, seed)
+        chosen += _take(behind, count - len(chosen), seed)
+
     out = []
     for item in chosen:
         rule = get_rule(index, item["cite"]["rule"])

@@ -14,8 +14,27 @@ Contrat du coach : [`CLAUDE.md`](CLAUDE.md) — niveau examen par défaut, citat
 | [`content/memento/INDEX.md`](content/memento/INDEX.md) | Index des 59 règles |
 | [`content/memento/FULL.md`](content/memento/FULL.md) | Mémento complet en Markdown |
 | [`content/memento/rules/`](content/memento/rules/) | Une règle = un fichier Markdown |
+| [`content/memento/citations.json`](content/memento/citations.json) | Index généré : ligne → page du livret |
 
 Régénérer l’extraction : `pip install -r scripts/requirements.txt && python scripts/extract_memento.py`
+
+## Scripts — toutes les actions déterministes
+
+Le LLM rédige et explique ; **tout ce qui est calculable passe par un script** (voir [`CLAUDE.md`](CLAUDE.md) §7).
+
+| Commande | Rôle |
+|----------|------|
+| `python scripts/coach.py cite 39 --contains "devant un verbe"` | Citation littérale + page (jamais recopiée à la main) |
+| `python scripts/coach.py rule 7` | Règle avec ses lignes citables et leur page |
+| `python scripts/coach.py verify brouillon.md` | Vérifie qu’une réponse cite le mémento, littéralement et à la bonne page |
+| `python scripts/coach.py plan --items 8 --section homophones` | Compose une séance (règles, niveaux, nombre d’items) |
+| `python scripts/coach.py record 39 --incorrect` | Enregistre un item, calcule le niveau et la consigne |
+| `python scripts/coach.py next --count 3` | Règles à revoir en priorité |
+| `python scripts/coach.py report` | Chiffres du bilan de séance |
+| `python scripts/coach.py words --count 10 --seed 20260801` | Tirage reproductible de mots à savoir (dictée) |
+| `python scripts/extract_memento.py` | Régénère `content/memento/` depuis le PDF |
+| `python scripts/validate_content.py` | Contrôle 59 règles, index de citations, INDEX/FULL, lexique |
+| `python scripts/test_coach.py` | Tests de la logique déterministe |
 
 ## État actuel
 

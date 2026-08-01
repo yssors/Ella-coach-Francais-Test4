@@ -12,3 +12,9 @@ Rappels non négociables :
 - Chaque réponse cite le mémento mot pour mot, avec la page :
   `> « … » — Mémento CO Veveyse (juin 2021), Règle NN, p. NN`
 - Aucune règle hors mémento ; si le mémento est muet, le dire.
+- **Toute action déterministe passe par un script, jamais par le LLM** (CLAUDE.md §7) :
+  - citation + page : `python scripts/coach.py cite 39 --contains "…"`
+  - contrôle avant envoi : `python scripts/coach.py verify brouillon.md`
+  - séance / niveau / progression : `python scripts/coach.py plan|record|next|report`
+  - dictée : `python scripts/coach.py words --count 10 --seed <date>`
+  - contenu : `python scripts/extract_memento.py`, `python scripts/validate_content.py`

@@ -28,6 +28,7 @@ Un coach d’orthographe et de grammaire pour Ella (élève de Cycle d’Orienta
 | P5 | Traçabilité | Chaque item d’exercice référence `rule_id` + extrait / résumé issu du contenu structuré. |
 | P6 | Citation systématique | Chaque réponse du coach cite le mémento **mot pour mot entre guillemets**, avec numéro de règle et page (`booklet_pages`). |
 | P7 | Niveau examen | Difficulté calibrée 11e année par défaut, y compris sur les sujets réputés simples. |
+| P8 | Déterminisme scripté | Toute action calculable (citation, page, niveau, progression, priorisation, tirage) est exécutée par un script, jamais par le LLM. |
 
 ---
 
@@ -160,25 +161,44 @@ Le repo expose [`../CLAUDE.md`](../CLAUDE.md) (miroir Cursor : `.cursor/rules/el
 | Bilan | `Où en suis-je sur les accords ?` |
 | Parent | `Bilan parent de la semaine` |
 
-### 5.3 Suivi de progression
+### 5.3 Répartition LLM / script (P8, D12)
 
-Fichier local versionnable (gitignored optionnel pour données perso) :
+Le LLM n’est utilisé que pour ce qui demande du jugement. Tout le reste est du calcul, donc scripté et testable.
 
-`progress/ella.json` — schéma proposé :
+| Exécuté par script (`scripts/`) | Laissé au LLM |
+|---------------------------------|---------------|
+| Citation littérale + page (`coach.py cite`) | Rédaction des items au niveau visé |
+| Vérification d’une réponse (`coach.py verify`) | Jugement de la réponse d’Ella |
+| Composition de séance (`coach.py plan`) | Explication et reformulation pédagogique |
+| Niveau et progression (`coach.py record`, `next`, `report`) | Ton, moment d’une touche d’humour |
+| Tirage de mots pour dictée (`coach.py words`) | Formulation du bilan |
+| Extraction et validation du contenu (`extract_memento.py`, `validate_content.py`) | — |
+
+Conséquence sur le contenu : `content/memento/citations.json` (généré) associe **chaque ligne citable à sa page du livret**, ce qui rend la page d’une citation calculable au lieu d’être devinée — y compris pour les règles à cheval sur deux pages (6, 7, 8, 9, 10, 21).
+
+### 5.4 Suivi de progression
+
+Fichier local versionnable (gitignored optionnel pour données perso), **écrit uniquement par `coach.py record`** :
+
+`progress/ella.json` — schéma :
 
 ```json
 {
   "learner": "Ella",
+  "grade": "11e CO",
+  "default_level": "N3",
   "updated_at": "ISO-8601",
   "rules": {
-    "07": { "attempts": 12, "correct": 7, "streak": 2, "last_seen": "…" },
-    "39": { "attempts": 5, "correct": 5, "streak": 5, "last_seen": "…" }
+    "07": { "attempts": 12, "correct": 7, "streak": 2, "error_streak": 0,
+            "justified_streak": 1, "level": "N2", "last_seen": "…" }
   },
   "sessions": []
 }
 ```
 
-Priorisation : score de maîtrise = `correct/attempts` + récence + difficulté.
+`error_streak` et `justified_streak` portent la machine à états du §5.1 (descente / remontée de niveau) ; `level` est le niveau courant de la règle.
+
+Priorisation (`coach.py next`) : faiblesse (`1 - correct/attempts`) + pénalité de niveau + difficulté de la règle + récence.
 
 ---
 
@@ -195,28 +215,37 @@ ella-coach-francais/
 ├── content/
 │   ├── SOURCE.md             # lien + licence / usage du PDF
 │   ├── source/memento_2021.pdf
-│   └── memento/              # extraction Markdown LLM (INDEX, FULL, rules/)
+│   └── memento/              # extraction générée (INDEX, FULL, rules/, citations.json)
 ├── exercises/                # banques d’items par règle
-├── progress/                 # état apprenant (local)
-└── scripts/                  # validation schéma, stats
+├── progress/                 # état apprenant (écrit par script uniquement)
+└── scripts/
+    ├── extract_memento.py    # PDF → Markdown + index ligne/page
+    ├── coach.py              # CLI : cite, rule, verify, plan, record, next, report, words
+    ├── coach_lib.py          # logique déterministe partagée
+    ├── validate_content.py   # contrôles de conformité du contenu
+    └── test_coach.py         # tests de la logique déterministe
 ```
 
-**Stack MVP :** fichiers Markdown/YAML + JSON + instructions agent. Pas de backend obligatoire.
+**Stack MVP :** fichiers Markdown/JSON + CLI Python (stdlib ; `pymupdf` seulement pour l’extraction) + instructions agent. Pas de backend.
 
-**Évolution possible :** petite CLI (`coach start`, `coach quiz 07`) ou UI locale plus tard.
+**Évolution possible :** UI locale plus tard ; la CLI existe déjà pour les actions déterministes.
 
 ---
 
 ## 7. Conformité & qualité
 
-| Contrôle | Description |
-|----------|-------------|
-| Schéma YAML | Validation CI locale (`scripts/validate-content`) |
-| Couverture | Checklist 1–59 : chaque règle a au moins summary + 3 exercices |
-| Fidélité | Revue manuelle spot-check vs PDF pour règles critiques (6, 7, 14, 58…) |
-| Régression coach | Jeux de prompts « golden » : le coach doit citer la bonne règle |
-| Citation | Toute réponse contient une citation entre guillemets + règle + page, copiée-collée du contenu extrait |
-| Niveau | Échantillon d’items : ≥ 80 % en N3, chacun avec ≥ 2 `rule_ids` ou un distracteur explicite |
+| Contrôle | Automatisé par | Description |
+|----------|----------------|-------------|
+| Frontmatter + couverture 1–59 | `scripts/validate_content.py` | Champs obligatoires, id/slug/pages cohérents, 59 règles présentes |
+| Index de citations | `scripts/validate_content.py` | `citations.json` synchronisé avec les fichiers, pages croissantes et incluses dans `booklet_pages` |
+| INDEX / FULL / lexique | `scripts/validate_content.py` | Liens vivants, 59 titres dans `FULL.md`, mots à savoir en p. 40–48 |
+| Citation d’une réponse | `scripts/coach.py verify` | Texte littéral + page justes ; échoue si aucune citation |
+| Logique déterministe | `scripts/test_coach.py` | Machine à états des niveaux, priorisation, reproductibilité des tirages, citation vérifiable pour les 59 règles |
+| Fidélité au PDF | revue humaine | Spot-check vs PDF pour règles critiques (6, 7, 14, 58…) |
+| Couverture d’exercices | à venir | Chaque règle a ≥ 3 items, dont une majorité N3 |
+| Niveau | revue humaine | Échantillon d’items : ≥ 80 % en N3, chacun avec ≥ 2 `rule_ids` ou un distracteur explicite |
+
+Commande de contrôle complète : `python scripts/validate_content.py && python scripts/test_coach.py`.
 
 ---
 
@@ -228,6 +257,7 @@ ella-coach-francais/
 ### Phase 1 — Fondation contenu
 - [x] PDF local + extraction Markdown des règles 1–59 + mots à savoir + mnémotechniques.
 - [x] `CLAUDE.md` v1 (niveau 11e, citations obligatoires, protocole difficulté, ton).
+- [x] Outillage déterministe : index ligne→page, CLI `coach.py`, validation, tests.
 - [ ] 1 parcours démo (ex. homophones 34–37) au niveau N3.
 - [ ] Relecture spot-check fidélité vs PDF (règles critiques 6, 7, 14, 58…).
 
@@ -255,7 +285,7 @@ ella-coach-francais/
 | D7 | Génération d’exercices par LLM | Oui libre / Oui mais validés / Non | **Générés puis validés** contre `statements` |
 | D8 | Nom produit | Ella Coach / OrthoCoach / autre | **Ella Coach Français** (aligné README) |
 
-Tranchées (voir [`DECISIONS.md`](DECISIONS.md)) : **D5** niveau 11e en préparation d’examens · **D9** difficulté N3 par défaut · **D10** citation mot pour mot + page · **D11** ton sobre, patient en difficulté, humour ciblé.
+Tranchées (voir [`DECISIONS.md`](DECISIONS.md)) : **D5** niveau 11e en préparation d’examens · **D9** difficulté N3 par défaut · **D10** citation mot pour mot + page · **D11** ton sobre, patient en difficulté, humour ciblé · **D12** actions déterministes exécutées par script.
 
 ---
 
@@ -269,6 +299,7 @@ Le MVP est OK quand :
 4. La progression d’au moins 5 règles est enregistrée.
 5. Aucun exercice du pack MVP n’enseigne une règle absente du mémento.
 6. Les items du pack MVP sont au niveau N3 (examen 11e) sauf filets de sécurité explicitement marqués.
+7. Aucune action déterministe n’est faite à la main : `validate_content.py` et `test_coach.py` passent.
 
 ---
 
@@ -282,7 +313,8 @@ Le MVP est OK quand :
 | Ambiguïté mémento (ex. PP) | Décomposer en `statements` atomiques ; exercices unitaires |
 | Exercices trop faciles pour une 11e | N3 par défaut + leviers de calibrage (`CLAUDE.md` §3) ; contrôle qualité « ≥ 80 % N3 » |
 | Découragement face au niveau examen | Protocole de descente N3 → N2 → N1 annoncé, remontée dès 2 réussites, humour dans les passages ingrats |
-| Citation inventée ou page fausse | Citation copiée-collée du contenu extrait ; page issue du frontmatter `booklet_pages` |
+| Citation inventée ou page fausse | Citation produite par `coach.py cite` (page issue de `citations.json`) et contrôlée par `coach.py verify` |
+| Comptes de progression approximatifs | Progression et niveaux calculés par `coach.py record` ; fichier jamais édité à la main |
 
 ---
 

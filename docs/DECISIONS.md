@@ -15,8 +15,9 @@
 | D9 | Calibrage de difficulté | **Verrouillé** | **N3 (examen) par défaut, y compris sur les sujets simples ; N2/N1 seulement en réaction à une difficulté observée** | 2026-08-01 |
 | D10 | Citation de la source | **Verrouillé** | **Chaque réponse cite le mémento mot pour mot entre guillemets + numéro de règle + page** | 2026-08-01 |
 | D11 | Ton du coach | **Verrouillé** | **Sobre et direct par défaut ; patience et découpage en cas de difficulté ; humour ciblé sur les passages difficiles, jamais sur Ella** | 2026-08-01 |
+| D12 | Répartition LLM / script | **Verrouillé** | **Toute action déterministe est exécutée par un script (`scripts/coach.py`), jamais par le LLM : citation et page, niveau, progression, priorisation, tirage de mots, validation du contenu** | 2026-08-01 |
 
-Contrat d’exécution : [`../CLAUDE.md`](../CLAUDE.md) (§2 citations, §3 niveau, §4 difficulté, §5 ton).
+Contrat d’exécution : [`../CLAUDE.md`](../CLAUDE.md) (§2 citations, §3 niveau, §4 difficulté, §5 ton, §7 actions déterministes).
 
 Source pédagogique verrouillée :
 

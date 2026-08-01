@@ -1,0 +1,71 @@
+{
+  "rule": "35",
+  "ref": "Règle 35",
+  "title": "et / est",
+  "items": [
+    {
+      "id": "35-n3-01",
+      "level": "N3",
+      "type": "corriger",
+      "prompt": "Corrige : « Le film et sorti hier est mes amis, qui l’ont déjà vu, disent qu’il et trop long. »",
+      "answer": "Le film est sorti hier et mes amis, qui l’ont déjà vu, disent qu’il est trop long.",
+      "rule_ids": ["35", "06"],
+      "traps": ["trois formes à trancher", "accord du verbe avec l’antécédent de « qui »"],
+      "explanation": "« est sorti » et « est trop long » se remplacent par « était » ; « et » relie deux propositions. « qui l’ont déjà vu » s’accorde avec l’antécédent « mes amis ».",
+      "cite": { "rule": "35", "contains": "était" }
+    },
+    {
+      "id": "35-n3-02",
+      "level": "N3",
+      "type": "corriger",
+      "prompt": "Corrige : « Ses parents ont dit que s’est elle qui et venue les chercher est qu’elle et repartie aussitôt. »",
+      "answer": "Ses parents ont dit que c’est elle qui est venue les chercher et qu’elle est repartie aussitôt.",
+      "rule_ids": ["35", "36", "07"],
+      "traps": ["c’est / s’est", "participes passés avec être"],
+      "explanation": "« c’est » ne se conjugue pas ; « est venue » et « est repartie » se remplacent par « était » et s’accordent avec le sujet ; « et » relie les deux propositions.",
+      "cite": { "rule": "35", "contains": "était" }
+    },
+    {
+      "id": "35-n3-03",
+      "level": "N3",
+      "type": "transformer",
+      "prompt": "Réécris au pluriel, puis justifie chaque changement : « Mon voisin est artisan et il est fier de son métier. »",
+      "answer": "Mes voisins sont artisans et ils sont fiers de leur métier.",
+      "rule_ids": ["35", "13", "39"],
+      "traps": ["« et » ne change pas", "accord de l’adjectif", "son → leur"],
+      "explanation": "« est » devient « sont » ; « et » est une conjonction, il ne varie pas ; « fier » s’accorde au pluriel ; « son » devient « leur » devant le GN.",
+      "cite": { "rule": "35", "contains": "conjonction" }
+    },
+    {
+      "id": "35-n3-04",
+      "level": "N3",
+      "type": "expliquer",
+      "prompt": "Explique pourquoi on écrit « et » dans « Il achète du pain et du lait », puis donne une phrase de ton choix où « est » s’impose, avec sa justification.",
+      "answer": "« du pain était du lait » est impossible, donc « et » (conjonction). Exemple : « Elle est arrivée en retard. » → « elle était arrivée » fonctionne, donc « est ».",
+      "rule_ids": ["35"],
+      "traps": ["justification exigée", "produire un exemple personnel correct et le justifier"],
+      "explanation": "Le test du mémento est le remplacement par « était ».",
+      "cite": { "rule": "35", "contains": "conjonction" }
+    },
+    {
+      "id": "35-n2-01",
+      "level": "N2",
+      "type": "completer",
+      "prompt": "Complète : « Mon frère ___ parti tôt ___ il ___ rentré tard. »",
+      "answer": "Mon frère est parti tôt et il est rentré tard.",
+      "rule_ids": ["35"],
+      "explanation": "« était parti » et « était rentré » fonctionnent ; entre les deux, « et » relie les propositions.",
+      "cite": { "rule": "35", "contains": "était" }
+    },
+    {
+      "id": "35-n1-01",
+      "level": "N1",
+      "type": "choix",
+      "prompt": "Choisis la bonne forme : « Il (et / est) tombé. »",
+      "answer": "est",
+      "rule_ids": ["35"],
+      "explanation": "« Il était tombé » fonctionne, donc « est », le verbe.",
+      "cite": { "rule": "35", "contains": "était" }
+    }
+  ]
+}

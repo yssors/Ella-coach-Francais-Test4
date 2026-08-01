@@ -1,0 +1,71 @@
+{
+  "rule": "36",
+  "ref": "Règle 36",
+  "title": "ce / se – c’est / s’est",
+  "items": [
+    {
+      "id": "36-n3-01",
+      "level": "N3",
+      "type": "corriger",
+      "prompt": "Corrige : « S’est vrai que ce chat ce lave sans arrêt : il c’est même lavé deux fois ce matin. »",
+      "answer": "C’est vrai que ce chat se lave sans arrêt : il s’est même lavé deux fois ce matin.",
+      "rule_ids": ["36"],
+      "traps": ["quatre formes dans une phrase", "« ce matin » déjà correct"],
+      "explanation": "« se lave » et « s’est lavé » se conjuguent (je me lave, je me suis lavé) ; « c’est vrai », « ce chat » et « ce matin » ne se conjuguent pas.",
+      "cite": { "rule": "36", "contains": "Si je peux conjuguer" }
+    },
+    {
+      "id": "36-n3-02",
+      "level": "N3",
+      "type": "corriger",
+      "prompt": "Corrige : « Ses amies ce sont inscrites au cours, mais ce n’est pas encore sûr que s’est elles qui viendront. »",
+      "answer": "Ses amies se sont inscrites au cours, mais ce n’est pas encore sûr que c’est elles qui viendront.",
+      "rule_ids": ["36", "07"],
+      "traps": ["« ce n’est pas » déjà correct", "participe passé du verbe pronominal"],
+      "explanation": "« se sont inscrites » se conjugue (je me suis inscrite) et s’accorde avec le sujet ; « c’est elles » ne se conjugue pas.",
+      "cite": { "rule": "36", "contains": "Si je ne peux pas conjuguer" }
+    },
+    {
+      "id": "36-n3-03",
+      "level": "N3",
+      "type": "expliquer",
+      "prompt": "Dans « Ce garçon se demande ce qu’il doit faire », justifie chacune des trois formes ce / se avec le test du mémento.",
+      "answer": "« Ce garçon » : déterminant démonstratif, pas de conjugaison possible. « se demande » : verbe pronominal (je me demande). « ce qu’il doit faire » : pronom démonstratif, pas de conjugaison possible.",
+      "rule_ids": ["36"],
+      "traps": ["trois formes à justifier séparément", "distinguer déterminant et pronom démonstratif"],
+      "explanation": "Le test du mémento est la conjugaison : je me, tu te, il se.",
+      "cite": { "rule": "36", "contains": "Si je peux conjuguer" }
+    },
+    {
+      "id": "36-n3-04",
+      "level": "N3",
+      "type": "transformer",
+      "prompt": "Réécris à la 1re personne du singulier, puis explique ce que la transformation prouve : « Il s’est trompé et ce n’est pas grave. »",
+      "answer": "Je me suis trompé et ce n’est pas grave.",
+      "rule_ids": ["36"],
+      "traps": ["« ce n’est pas » ne se transforme pas"],
+      "explanation": "« s’est trompé » devient « me suis trompé » : la conjugaison est possible, donc « s’est ». « ce n’est pas » ne se conjugue pas et reste identique.",
+      "cite": { "rule": "36", "contains": "Si je peux conjuguer" }
+    },
+    {
+      "id": "36-n2-01",
+      "level": "N2",
+      "type": "completer",
+      "prompt": "Complète : « ___ soir, Léa ___ couche tôt. »",
+      "answer": "Ce soir, Léa se couche tôt.",
+      "rule_ids": ["36"],
+      "explanation": "« se couche » se conjugue (je me couche) ; « ce soir » ne se conjugue pas.",
+      "cite": { "rule": "36", "contains": "Si je peux conjuguer" }
+    },
+    {
+      "id": "36-n1-01",
+      "level": "N1",
+      "type": "choix",
+      "prompt": "Choisis la bonne forme : « (C’est / S’est) lui. »",
+      "answer": "C’est",
+      "rule_ids": ["36"],
+      "explanation": "On ne peut pas conjuguer, donc « c’est » (pronom démonstratif).",
+      "cite": { "rule": "36", "contains": "Si je ne peux pas conjuguer" }
+    }
+  ]
+}

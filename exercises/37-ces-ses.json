@@ -1,0 +1,71 @@
+{
+  "rule": "37",
+  "ref": "Règle 37",
+  "title": "ces / ses",
+  "items": [
+    {
+      "id": "37-n3-01",
+      "level": "N3",
+      "type": "completer",
+      "prompt": "Complète avec ces ou ses, puis justifie chaque choix : « ___ baskets (celles-ci) sont neuves, mais Malik préfère ___ vieilles baskets (les siennes) et il a rangé ___ affaires dans ___ casier (celui-ci). »",
+      "answer": "Ces baskets (celles-ci) sont neuves, mais Malik préfère ses vieilles baskets (les siennes) et il a rangé ses affaires dans ce casier (celui-ci).",
+      "rule_ids": ["37", "36"],
+      "traps": ["quatre déterminants à trancher", "« ce casier » relève de la règle 36"],
+      "explanation": "« ces » se remplace par ce, cet, cette (démonstratif) ; « ses » se remplace par son ou sa (possessif) ; devant un singulier, le démonstratif devient « ce casier ».",
+      "cite": { "rule": "37", "contains": "son ou sa" }
+    },
+    {
+      "id": "37-n3-02",
+      "level": "N3",
+      "type": "corriger",
+      "prompt": "Corrige : « Elle a mis ces gants (les siens) dans son sac et elle les a oublié là. »",
+      "answer": "Elle a mis ses gants (les siens) dans son sac et elle les a oubliés là.",
+      "rule_ids": ["37", "07", "38"],
+      "traps": ["CVD antéposé (les = les gants)", "« là » déjà correct"],
+      "explanation": "« ses gants » = les siens, donc possessif ; « les a oubliés » s’accorde avec le CVD placé avant ; « là » se remplace par ici.",
+      "cite": { "rule": "37", "contains": "son ou sa" }
+    },
+    {
+      "id": "37-n3-03",
+      "level": "N3",
+      "type": "expliquer",
+      "prompt": "Explique la différence de sens entre « Tu devrais prendre ces assiettes » et « Tu devrais prendre ses assiettes ».",
+      "answer": "« ces assiettes » = celles que l’on montre (déterminant démonstratif) ; « ses assiettes » = les siennes (déterminant possessif).",
+      "rule_ids": ["37"],
+      "traps": ["les deux phrases sont correctes : c’est le sens visé qui décide"],
+      "explanation": "Les deux phrases sont correctes : c’est le sens visé qui décide de l’orthographe.",
+      "cite": { "rule": "37", "contains": "nuances de sens" }
+    },
+    {
+      "id": "37-n3-04",
+      "level": "N3",
+      "type": "transformer",
+      "prompt": "Réécris au singulier, puis justifie : « Ces enfants sont sages. » et « Ses enfants sont sages. »",
+      "answer": "Cet enfant est sage. / Son enfant est sage.",
+      "rule_ids": ["37", "06"],
+      "traps": ["« cet » devant voyelle", "accord du verbe au singulier"],
+      "explanation": "Le démonstratif pluriel « ces » devient « cet » devant une voyelle ; le possessif « ses » devient « son ».",
+      "cite": { "rule": "37", "contains": "ce, cet, cette" }
+    },
+    {
+      "id": "37-n2-01",
+      "level": "N2",
+      "type": "completer",
+      "prompt": "Complète avec ces ou ses : « Zoé a oublié ___ clés (les siennes) sur ___ marches (celles-ci). »",
+      "answer": "Zoé a oublié ses clés sur ces marches.",
+      "rule_ids": ["37"],
+      "explanation": "« ses clés » = les siennes (son trousseau) ; « ces marches » = celles que l’on montre.",
+      "cite": { "rule": "37", "contains": "son ou sa" }
+    },
+    {
+      "id": "37-n1-01",
+      "level": "N1",
+      "type": "choix",
+      "prompt": "Choisis la bonne forme : « (Ces / Ses) enfants sont sages. » (Ce sont les siens.)",
+      "answer": "Ses",
+      "rule_ids": ["37"],
+      "explanation": "On peut remplacer par « son enfant », donc « ses » (possessif).",
+      "cite": { "rule": "37", "contains": "son ou sa" }
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "rule": "39",
+  "ref": "Règle 39",
+  "title": "leur / leurs",
+  "items": [
+    {
+      "id": "39-n3-01",
+      "level": "N3",
+      "type": "corriger",
+      "prompt": "Corrige : « Leurs parents leurs ont dit de ranger leur chambre et de rendre les leur. »",
+      "answer": "Leurs parents leur ont dit de ranger leur chambre et de rendre les leurs.",
+      "rule_ids": ["39"],
+      "traps": ["trois emplois différents de leur", "« les leurs », pronom possessif"],
+      "explanation": "« Leurs parents » : déterminant accordé au nom ; « leur ont dit » : devant un verbe, invariable ; « leur chambre » : déterminant au singulier ; « les leurs » : pronom possessif au pluriel.",
+      "cite": { "rule": "39", "contains": "devant un verbe" }
+    },
+    {
+      "id": "39-n3-02",
+      "level": "N3",
+      "type": "corriger",
+      "prompt": "Corrige : « Je leurs ai rendu les livres qu’ils m’avaient prêté. »",
+      "answer": "Je leur ai rendu les livres qu’ils m’avaient prêtés.",
+      "rule_ids": ["39", "07"],
+      "traps": ["« leur » devant un verbe", "CVD antéposé (qu’ = les livres)"],
+      "explanation": "« leur ai rendu » : « leur » précède le verbe, donc invariable ; « prêtés » s’accorde avec le CVD placé avant.",
+      "cite": { "rule": "39", "contains": "devant un verbe" }
+    },
+    {
+      "id": "39-n3-03",
+      "level": "N3",
+      "type": "expliquer",
+      "prompt": "Applique le test du mémento (mettre au singulier) à « Leurs amies leur ont apporté leurs cahiers », puis justifie les trois formes.",
+      "answer": "Au singulier : « Son amie lui a apporté son cahier. » — « leurs amies » et « leurs cahiers » sont des déterminants accordés au nom ; « leur ont apporté » précède le verbe, donc invariable.",
+      "rule_ids": ["39"],
+      "traps": ["appliquer le test du singulier", "trois emplois de leur dans une seule phrase"],
+      "explanation": "Le mémento demande de mettre la phrase au singulier pour savoir si « leur » s’accorde.",
+      "cite": { "rule": "39", "contains": "devant un GN" }
+    },
+    {
+      "id": "39-n3-04",
+      "level": "N3",
+      "type": "expliquer",
+      "prompt": "Explique pourquoi « leur » ne prend pas de s dans « Je leur donne à manger » mais en prend dans « Leurs amis vont arriver ».",
+      "answer": "Devant un verbe, « leur » est invariable ; devant un GN, c’est un déterminant qui s’accorde avec le nom.",
+      "rule_ids": ["39"],
+      "traps": ["justifier deux emplois opposés", "« leur » peut se mettre au pluriel mais n’a pas de féminin"],
+      "explanation": "Attention : « leur » peut se mettre au pluriel, mais n’a pas de forme féminine.",
+      "cite": { "rule": "39", "contains": "devant un verbe" }
+    },
+    {
+      "id": "39-n2-01",
+      "level": "N2",
+      "type": "completer",
+      "prompt": "Complète : « Ils ___ ont prêté ___ vélos. »",
+      "answer": "Ils leur ont prêté leurs vélos.",
+      "rule_ids": ["39"],
+      "explanation": "« leur ont prêté » précède le verbe (invariable) ; « leurs vélos » est un déterminant accordé au nom.",
+      "cite": { "rule": "39", "contains": "devant un GN" }
+    },
+    {
+      "id": "39-n1-01",
+      "level": "N1",
+      "type": "choix",
+      "prompt": "Choisis la bonne forme : « Je (leur / leurs) donne à manger. »",
+      "answer": "leur",
+      "rule_ids": ["39"],
+      "explanation": "« leur » est placé devant un verbe, donc invariable.",
+      "cite": { "rule": "39", "contains": "devant un verbe" }
+    }
+  ]
+}

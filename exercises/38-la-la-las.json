@@ -1,0 +1,70 @@
+{
+  "rule": "38",
+  "ref": "Règle 38",
+  "title": "la / l’a / l’as / là / las",
+  "items": [
+    {
+      "id": "38-n3-01",
+      "level": "N3",
+      "type": "corriger",
+      "prompt": "Corrige : « Marie ? Il la vu hier et il ne la pas reconnue tout de suite ; elle était la, devant la gare. »",
+      "answer": "Marie ? Il l’a vue hier et il ne l’a pas reconnue tout de suite ; elle était là, devant la gare.",
+      "rule_ids": ["38", "07"],
+      "traps": ["accord du participe passé avec l’ = Marie", "« la gare » déjà correct"],
+      "explanation": "« l’avait vue » fonctionne, donc « l’a » + accord avec le CVD placé avant ; « là » se remplace par ici ; « la gare » est un déterminant.",
+      "cite": { "rule": "38", "contains": "avait" }
+    },
+    {
+      "id": "38-n3-02",
+      "level": "N3",
+      "type": "corriger",
+      "prompt": "Corrige : « Ce jour la, tu la croisée devant la piscine, mais tu ne la pas saluée. »",
+      "answer": "Ce jour-là, tu l’as croisée devant la piscine, mais tu ne l’as pas saluée.",
+      "rule_ids": ["38", "07"],
+      "traps": ["trait d’union de « ce jour-là »", "2e personne : l’as et non l’a"],
+      "explanation": "« tu l’avais croisée » fonctionne, donc « l’as » ; « ce jour-là » prend un trait d’union ; les participes s’accordent avec le CVD placé avant.",
+      "cite": { "rule": "38", "contains": "Ne pas oublier le trait" }
+    },
+    {
+      "id": "38-n3-03",
+      "level": "N3",
+      "type": "expliquer",
+      "prompt": "Justifie chacune des trois formes dans « Il l’a posée là, sur la table ».",
+      "answer": "« l’a posée » : « l’avait posée » fonctionne, donc l’a, avec accord du participe passé avec le CVD placé avant ; « là » : remplaçable par ici ; « la table » : déterminant, « l’avait table » est impossible.",
+      "rule_ids": ["38", "07"],
+      "explanation": "Les trois tests du mémento : l’avait / ici / ni l’un ni l’autre.",
+      "cite": { "rule": "38", "contains": "ici" }
+    },
+    {
+      "id": "38-n3-04",
+      "level": "N3",
+      "type": "transformer",
+      "prompt": "Mets à la 2e personne du singulier, puis explique ce qui change : « Il l’a bue. »",
+      "answer": "Tu l’as bue.",
+      "rule_ids": ["38", "07"],
+      "traps": ["l’a → l’as", "le participe passé ne change pas"],
+      "explanation": "« l’avais bue » fonctionne à la 2e personne, donc « l’as » ; le participe reste accordé avec le CVD placé avant.",
+      "cite": { "rule": "38", "contains": "avait" }
+    },
+    {
+      "id": "38-n2-01",
+      "level": "N2",
+      "type": "completer",
+      "prompt": "Complète avec la, l’a ou là : « Reste ___ ! Il ___ appelée. »",
+      "answer": "Reste là ! Il l’a appelée.",
+      "rule_ids": ["38"],
+      "explanation": "« Reste ici » fonctionne → « là » ; « il l’avait appelée » fonctionne → « l’a ».",
+      "cite": { "rule": "38", "contains": "ici" }
+    },
+    {
+      "id": "38-n1-01",
+      "level": "N1",
+      "type": "choix",
+      "prompt": "Choisis la bonne forme : « Il (la / l’a) mangé. » (Il l’avait mangé.)",
+      "answer": "l’a",
+      "rule_ids": ["38"],
+      "explanation": "« l’avait mangé » fonctionne, donc « l’a ».",
+      "cite": { "rule": "38", "contains": "avait" }
+    }
+  ]
+}

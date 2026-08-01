@@ -1,0 +1,71 @@
+{
+  "rule": "34",
+  "ref": "Règle 34",
+  "title": "a / à",
+  "items": [
+    {
+      "id": "34-n3-01",
+      "level": "N3",
+      "type": "corriger",
+      "prompt": "Corrige les erreurs : « La lettre qu’elle a écrit a sa cousine, elle l’a envoyé a Paris. »",
+      "answer": "La lettre qu’elle a écrite à sa cousine, elle l’a envoyée à Paris.",
+      "rule_ids": ["34", "38", "07"],
+      "traps": ["CVD antéposé (qu’ = la lettre)", "l’a vs la", "deux « à » prépositions"],
+      "explanation": "« a écrite » et « a envoyée » s’accordent avec le CVD placé avant (la lettre) ; « à sa cousine » et « à Paris » ne se remplacent pas par « avait ».",
+      "cite": { "rule": "34", "contains": "avait" }
+    },
+    {
+      "id": "34-n3-02",
+      "level": "N3",
+      "type": "corriger",
+      "prompt": "Corrige : « Ce livre-là, ils ont du mal a le lire a haute voix, et on a l’impression qu’ils on peur. »",
+      "answer": "Ce livre-là, ils ont du mal à le lire à haute voix, et on a l’impression qu’ils ont peur.",
+      "rule_ids": ["34", "45"],
+      "traps": ["« Ce livre-là » déjà correct", "on / ont dans la même phrase"],
+      "explanation": "« à le lire » et « à haute voix » : « avait » est impossible. « on a » = verbe avoir avec le pronom on ; « ils ont peur » = verbe avoir au pluriel.",
+      "cite": { "rule": "34", "contains": "préposition" }
+    },
+    {
+      "id": "34-n3-03",
+      "level": "N3",
+      "type": "transformer",
+      "prompt": "Mets au pluriel, puis justifie chaque changement : « Elle a réussi à convaincre son frère de venir à la fête. »",
+      "answer": "Elles ont réussi à convaincre leur frère de venir à la fête.",
+      "rule_ids": ["34", "45", "39"],
+      "traps": ["« à » ne change pas", "son → leur"],
+      "explanation": "« a » devient « ont » (verbe avoir) ; « son » devient « leur » (déterminant possessif, plusieurs possesseurs) ; les deux « à » restent, ce ne sont pas des verbes.",
+      "cite": { "rule": "34", "contains": "avait" }
+    },
+    {
+      "id": "34-n3-04",
+      "level": "N3",
+      "type": "expliquer",
+      "prompt": "Dans « Elle a l’habitude d’aller à la piscine à midi », justifie l’orthographe des trois formes a / à avec le test du mémento.",
+      "answer": "« a » = verbe avoir (elle avait l’habitude) ; « à la piscine » et « à midi » = prépositions, le test « avait » est impossible.",
+      "rule_ids": ["34"],
+      "traps": ["trois formes à justifier une par une", "la réponse seule ne suffit pas"],
+      "explanation": "Le test du mémento est le remplacement par « avait » : s’il fonctionne, c’est le verbe ; sinon, c’est la préposition.",
+      "cite": { "rule": "34", "contains": "avait" }
+    },
+    {
+      "id": "34-n2-01",
+      "level": "N2",
+      "type": "completer",
+      "prompt": "Complète : « Elle ___ promis de venir ___ dix heures. »",
+      "answer": "Elle a promis de venir à dix heures.",
+      "rule_ids": ["34"],
+      "explanation": "« elle avait promis » fonctionne → « a » ; « avait dix heures » est impossible → « à ».",
+      "cite": { "rule": "34", "contains": "avait" }
+    },
+    {
+      "id": "34-n1-01",
+      "level": "N1",
+      "type": "choix",
+      "prompt": "Choisis la bonne forme : « Il (a / à) faim. »",
+      "answer": "a",
+      "rule_ids": ["34"],
+      "explanation": "« Il avait faim » fonctionne, donc « a », le verbe.",
+      "cite": { "rule": "34", "contains": "avait" }
+    }
+  ]
+}

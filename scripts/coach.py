@@ -174,6 +174,117 @@ def cmd_report(args: argparse.Namespace) -> int:
     return 0
 
 
+def _print_recap(data: dict) -> None:
+    accuracy = "—" if data["accuracy"] is None else f"{data['accuracy']:.0%}"
+    print(f"Récap — séance {data['session']}" + (f" ({data['theme']})" if data["theme"] else ""))
+    print(f"  durée         : {lib.format_duration(data['elapsed_seconds'])}"
+          f" (temps actif {lib.format_duration(data['active_seconds'])})")
+    print(f"  questions     : {data['items']} — {data['correct']} justes ({accuracy}),"
+          f" {data['justified']} justifiées")
+
+    if data["topics"]:
+        print("  sujets        :")
+        for topic in data["topics"]:
+            before = "—" if topic["mastery_before"] is None else f"{topic['mastery_before']:.0%}"
+            after = "—" if topic["mastery_after"] is None else f"{topic['mastery_after']:.0%}"
+            print(f"    - {topic['ref']} — {topic['title']}")
+            print(f"      {topic['items']} questions, {lib.format_duration(topic['seconds'])},"
+                  f" réussite {before} → {after}, niveau {topic['level_before']} → {topic['level_after']}")
+
+    print("  progrès       :")
+    for topic in data["promoted"]:
+        print(f"    - {topic['ref']} : niveau {topic['level_before']} → {topic['level_after']}")
+    for topic in data["improved"]:
+        if topic in data["promoted"]:
+            continue
+        print(f"    - {topic['ref']} : réussite {topic['mastery_before']:.0%} → {topic['mastery_after']:.0%}")
+    if data["discovered"]:
+        refs = ", ".join(topic["ref"] for topic in data["discovered"])
+        print(f"    - règles abordées pour la première fois : {refs}")
+    if data["best_justified_run"] >= 2:
+        record = " (record personnel)" if data["is_personal_best"] else ""
+        print(f"    - meilleure série : {data['best_justified_run']} réponses justifiées d’affilée{record}")
+    if not any((data["promoted"], data["improved"], data["discovered"])) and data["best_justified_run"] < 2:
+        print("    - séance de consolidation : pas de progrès chiffré, notions retravaillées")
+
+    plural = "règle" if data["rules_at_n3"] == 1 else "règles"
+    print(f"  jalon         : {data['rules_at_n3']} {plural} au niveau examen sur 59"
+          + (f" (prochain palier : {data['next_rules_milestone']})" if data["next_rules_milestone"] else ""))
+    print(f"  total         : {data['total_items']} questions depuis le début"
+          + (f" (prochain palier : {data['next_items_milestone']})" if data["next_items_milestone"] else ""))
+    if data["day_streak"]:
+        print(f"  série de jours: {data['day_streak']}"
+              + (f" (prochain palier : {data['next_streak_milestone']})" if data["next_streak_milestone"] else ""))
+    if data["revisit"]:
+        refs = " · ".join(f"{topic['ref']} ({topic['level_after']})" for topic in data["revisit"])
+        print(f"  à consolider  : {refs}")
+    if data["next_focus"]:
+        focus = " · ".join(f"{row['ref']} ({row['level']})" for row in data["next_focus"])
+        print(f"  prochaine fois: {focus}")
+    print()
+    print("# Reformuler pour Ella sans changer les chiffres : durée, nombre de questions,")
+    print("# sujets, progrès, un point fort nommé, un objectif pour la prochaine séance.")
+
+
+def cmd_session(args: argparse.Namespace) -> int:
+    index = lib.load_index()
+    state = lib.load_progress(args.progress)
+
+    if args.action == "start":
+        session = lib.start_session(state, theme=args.theme, section=args.section)
+        lib.save_progress(state, args.progress)
+        label = f" — {session['theme']}" if session["theme"] else ""
+        print(f"Séance {session['id']} ouverte{label} ({session['started_at']}).")
+        print("Chaque item enregistré avec `coach.py record` y sera rattaché.")
+        print("Clôture et récap : python scripts/coach.py session end")
+        return 0
+
+    if args.action == "end":
+        session = lib.end_session(state)
+        data = lib.session_recap(index, state, session["id"])
+        lib.save_progress(state, args.progress)
+        if args.json:
+            print(json.dumps(data, ensure_ascii=False, indent=2))
+        else:
+            _print_recap(data)
+        return 0
+
+    data = lib.session_recap(index, state, args.id)
+    if args.json:
+        print(json.dumps(data, ensure_ascii=False, indent=2))
+    else:
+        _print_recap(data)
+    return 0
+
+
+def cmd_program(args: argparse.Namespace) -> int:
+    index = lib.load_index()
+    state = lib.load_progress(args.progress)
+    data = lib.program_view(index, state)
+    if args.json:
+        print(json.dumps(data, ensure_ascii=False, indent=2))
+        return 0
+
+    print(f"Programme — {data['learner']} ({data['grade']})")
+    if not data["sessions"]:
+        print("  aucune séance enregistrée pour l’instant")
+        return 0
+    print(f"  séances       : {data['sessions']} (de {data['first_session']} à {data['last_session']})")
+    print(f"  temps cumulé  : {lib.format_duration(data['total_seconds'])}"
+          f" — {data['total_items']} questions")
+    print(f"  couverture    : {data['rules_seen']}/{data['rules_total']} règles vues,"
+          f" {data['rules_solid']} au niveau examen")
+    print("  par bloc      :")
+    for row in data["by_section"]:
+        print(f"    - {row['label']:<18} {row['seen']}/{row['total']} vues,"
+              f" {row['solid']} au niveau examen")
+    if data["day_streak"]:
+        print(f"  série de jours: {data['day_streak']}")
+    focus = " · ".join(f"{row['ref']} ({row['level']})" for row in data["next_focus"])
+    print(f"  à travailler  : {focus}")
+    return 0
+
+
 def cmd_words(args: argparse.Namespace) -> int:
     index = lib.load_index()
     words = lib.sample_words(index, args.count, args.seed, args.page)
@@ -240,6 +351,18 @@ def build_parser() -> argparse.ArgumentParser:
     p_report = sub.add_parser("report", help="Chiffres du bilan de fin de séance")
     p_report.add_argument("--json", action="store_true")
     p_report.set_defaults(func=cmd_report)
+
+    p_session = sub.add_parser("session", help="Journal de séance : start / end / recap")
+    p_session.add_argument("action", choices=("start", "end", "recap"))
+    p_session.add_argument("--theme", help="Thème annoncé à Ella (séance start)")
+    p_session.add_argument("--section", choices=lib.SECTIONS)
+    p_session.add_argument("--id", help="Identifiant de séance (recap ; défaut : la dernière)")
+    p_session.add_argument("--json", action="store_true")
+    p_session.set_defaults(func=cmd_session)
+
+    p_program = sub.add_parser("program", help="Vue longitudinale : couverture des 59 règles")
+    p_program.add_argument("--json", action="store_true")
+    p_program.set_defaults(func=cmd_program)
 
     p_words = sub.add_parser("words", help="Tirage reproductible de mots à savoir (dictée)")
     p_words.add_argument("--count", type=int, default=10)

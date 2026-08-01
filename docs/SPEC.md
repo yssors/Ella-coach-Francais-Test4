@@ -171,6 +171,8 @@ Le LLM n’est utilisé que pour ce qui demande du jugement. Tout le reste est d
 | Vérification d’une réponse (`coach.py verify`) | Jugement de la réponse d’Ella |
 | Composition de séance (`coach.py plan`) | Explication et reformulation pédagogique |
 | Niveau et progression (`coach.py record`, `next`, `report`) | Ton, moment d’une touche d’humour |
+| Journal de séance et chiffres du récap (`coach.py session`) | Formulation du récap à Ella |
+| Vue programme (`coach.py program`) | Choix du prochain thème avec Ella |
 | Tirage de mots pour dictée (`coach.py words`) | Formulation du bilan |
 | Extraction et validation du contenu (`extract_memento.py`, `validate_content.py`) | — |
 
@@ -178,7 +180,7 @@ Conséquence sur le contenu : `content/memento/citations.json` (généré) assoc
 
 ### 5.4 Suivi de progression
 
-Fichier local versionnable (gitignored optionnel pour données perso), **écrit uniquement par `coach.py record`** :
+Fichier local versionnable (gitignored optionnel pour données perso), **écrit uniquement par les scripts** :
 
 `progress/ella.json` — schéma :
 
@@ -192,13 +194,46 @@ Fichier local versionnable (gitignored optionnel pour données perso), **écrit 
     "07": { "attempts": 12, "correct": 7, "streak": 2, "error_streak": 0,
             "justified_streak": 1, "level": "N2", "last_seen": "…" }
   },
-  "sessions": []
+  "sessions": [
+    {
+      "id": "2026-08-01-1",
+      "theme": "homophones",
+      "section": "homophones",
+      "started_at": "ISO-8601",
+      "ended_at": "ISO-8601",
+      "items": [
+        { "rule": "39", "correct": false, "justified": false, "at": "ISO-8601",
+          "level_before": "N3", "level_after": "N3" }
+      ]
+    }
+  ]
 }
 ```
 
 `error_streak` et `justified_streak` portent la machine à états du §5.1 (descente / remontée de niveau) ; `level` est le niveau courant de la règle.
 
 Priorisation (`coach.py next`) : faiblesse (`1 - correct/attempts`) + pénalité de niveau + difficulté de la règle + récence.
+
+### 5.5 Séances et programme longitudinal (D13, D14)
+
+Un item n’existe que dans une séance : `coach.py session start` ouvre le journal, `record` y rattache chaque item avec son horodatage et son niveau avant/après, `session end` clôture et sort les chiffres du récap.
+
+Ce que le journal rend calculable, donc fiable :
+
+| Donnée du récap | Calcul |
+|-----------------|--------|
+| Temps total | `ended_at - started_at` |
+| Temps par sujet | somme des intervalles entre items, attribués à la règle de l’item, **écarts > 5 min ignorés** (pause, pas du travail) |
+| Nombre de questions | items de la séance, dont justes et justifiées |
+| Sujets traités | règles distinctes de la séance, avec le nombre d’items et le temps |
+| Progrès | taux de réussite avant / après la séance par règle, changements de niveau, règles découvertes |
+| Séries | meilleure suite de réponses justifiées, record personnel, jours consécutifs travaillés |
+| Jalons | règles au niveau examen sur 59, paliers de questions, paliers de série |
+| Objectif suivant | `next_rules` (deux propositions à soumettre au choix d’Ella) |
+
+`coach.py program` agrège les séances : nombre de séances, temps cumulé, couverture des 59 règles bloc par bloc, règles au niveau examen. C’est ce qui transforme des séances isolées en **programme de préparation d’examen** et sert de base au bilan parent.
+
+Leviers de motivation retenus pour le récap (§6.1 de `CLAUDE.md`) : progression visible et finie (X/59), séries et records personnels, erreur reformulée en acquis, point fort nommé précisément, objectif court laissé au choix d’Ella. Écartés : note sur 20, moyenne globale, comparaison entre élèves, éloge systématique.
 
 ---
 
@@ -241,6 +276,7 @@ ella-coach-francais/
 | INDEX / FULL / lexique | `scripts/validate_content.py` | Liens vivants, 59 titres dans `FULL.md`, mots à savoir en p. 40–48 |
 | Citation d’une réponse | `scripts/coach.py verify` | Texte littéral + page justes ; échoue si aucune citation |
 | Logique déterministe | `scripts/test_coach.py` | Machine à états des niveaux, priorisation, reproductibilité des tirages, citation vérifiable pour les 59 règles |
+| Journal et récap | `scripts/test_coach.py` | Rattachement des items à la séance, chiffres du récap, deltas entre séances, temps hors pauses, couverture du programme |
 | Fidélité au PDF | revue humaine | Spot-check vs PDF pour règles critiques (6, 7, 14, 58…) |
 | Couverture d’exercices | à venir | Chaque règle a ≥ 3 items, dont une majorité N3 |
 | Niveau | revue humaine | Échantillon d’items : ≥ 80 % en N3, chacun avec ≥ 2 `rule_ids` ou un distracteur explicite |
@@ -295,8 +331,8 @@ Le MVP est OK quand :
 
 1. Au moins **un bloc complet** de règles structurées (ex. Homophones 34–46) est dans `content/`.
 2. `CLAUDE.md` force la citation des règles du mémento (guillemets + règle + page).
-3. Une séance type (15 min) fonctionne de bout en bout avec feedback traçable.
-4. La progression d’au moins 5 règles est enregistrée.
+3. Une séance type (15 min) fonctionne de bout en bout avec feedback traçable et se clôt par le récap du §6.1.
+4. La progression d’au moins 5 règles est enregistrée, et les séances sont journalisées (`coach.py program` renvoie une couverture non vide).
 5. Aucun exercice du pack MVP n’enseigne une règle absente du mémento.
 6. Les items du pack MVP sont au niveau N3 (examen 11e) sauf filets de sécurité explicitement marqués.
 7. Aucune action déterministe n’est faite à la main : `validate_content.py` et `test_coach.py` passent.
@@ -309,7 +345,8 @@ Le MVP est OK quand :
 |--------|------------|
 | LLM « invente » une règle | Contenu structuré + interdiction explicite dans CLAUDE.md + cite `rule_id` |
 | Extraction PDF bruyante | Relecture humaine règle par règle ; champs `source.pages` |
-| Surcharge / démotivation | Séances courtes, streak, choix du thème par Ella |
+| Surcharge / démotivation | Séances courtes, récap avec progrès visibles et jalons /59, choix du thème par Ella |
+| Récap flatteur ou approximatif | Chiffres issus de `coach.py session end` uniquement ; ni note globale ni éloge générique |
 | Ambiguïté mémento (ex. PP) | Décomposer en `statements` atomiques ; exercices unitaires |
 | Exercices trop faciles pour une 11e | N3 par défaut + leviers de calibrage (`CLAUDE.md` §3) ; contrôle qualité « ≥ 80 % N3 » |
 | Découragement face au niveau examen | Protocole de descente N3 → N2 → N1 annoncé, remontée dès 2 réussites, humour dans les passages ingrats |

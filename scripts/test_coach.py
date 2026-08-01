@@ -119,5 +119,98 @@ class ProgressTests(unittest.TestCase):
         self.assertAlmostEqual(data["accuracy"], 0.5)
 
 
+class SessionTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.index = lib.load_index()
+
+    def setUp(self) -> None:
+        self.state = lib.blank_state()
+
+    def test_items_attach_to_the_open_session(self) -> None:
+        session = lib.start_session(self.state, theme="homophones", section="homophones")
+        lib.record_attempt(self.state, "39", True, True)
+        lib.record_attempt(self.state, "39", False, False)
+        self.assertEqual(len(session["items"]), 2)
+        self.assertEqual(session["items"][0]["rule"], "39")
+
+    def test_no_second_session_while_one_is_open(self) -> None:
+        lib.start_session(self.state)
+        with self.assertRaises(lib.CoachError):
+            lib.start_session(self.state)
+
+    def test_end_requires_an_open_session(self) -> None:
+        with self.assertRaises(lib.CoachError):
+            lib.end_session(self.state)
+
+    def test_recap_counts_questions_topics_and_progress(self) -> None:
+        lib.start_session(self.state, theme="homophones")
+        for _ in range(3):
+            lib.record_attempt(self.state, "39", True, True)
+        lib.record_attempt(self.state, "36", False, False)
+        lib.end_session(self.state)
+
+        recap = lib.session_recap(self.index, self.state)
+        self.assertEqual(recap["items"], 4)
+        self.assertEqual(recap["correct"], 3)
+        self.assertEqual([t["rule"] for t in recap["topics"]], ["36", "39"])
+        self.assertEqual(recap["best_justified_run"], 3)
+        self.assertEqual({t["rule"] for t in recap["discovered"]}, {"36", "39"})
+        self.assertIn("36", {t["rule"] for t in recap["revisit"]})
+
+    def test_recap_shows_mastery_delta_on_a_second_session(self) -> None:
+        lib.start_session(self.state)
+        lib.record_attempt(self.state, "39", False, False)
+        lib.record_attempt(self.state, "39", True, True)
+        lib.end_session(self.state)
+
+        lib.start_session(self.state)
+        lib.record_attempt(self.state, "39", True, True)
+        lib.record_attempt(self.state, "39", True, True)
+        lib.end_session(self.state)
+
+        topic = lib.session_recap(self.index, self.state)["topics"][0]
+        self.assertAlmostEqual(topic["mastery_before"], 0.5)
+        self.assertAlmostEqual(topic["mastery_after"], 0.75)
+        self.assertIn("39", {t["rule"] for t in lib.session_recap(self.index, self.state)["improved"]})
+
+    def test_time_attribution_ignores_long_pauses(self) -> None:
+        lib.start_session(self.state)
+        session = lib.open_session(self.state)
+        session["started_at"] = "2026-08-01T10:00:00+00:00"
+        session["items"] = [
+            {"rule": "39", "correct": True, "justified": True, "at": "2026-08-01T10:02:00+00:00",
+             "level_before": "N3", "level_after": "N3"},
+            # 40 min later: a pause, capped at MAX_ITEM_GAP_S.
+            {"rule": "39", "correct": True, "justified": True, "at": "2026-08-01T10:42:00+00:00",
+             "level_before": "N3", "level_after": "N3"},
+        ]
+        per_rule, active = lib._item_seconds(session)
+        self.assertEqual(per_rule["39"], 120 + lib.MAX_ITEM_GAP_S)
+        self.assertEqual(active, 120 + lib.MAX_ITEM_GAP_S)
+
+    def test_program_tracks_coverage_of_the_59_rules(self) -> None:
+        lib.start_session(self.state)
+        for _ in range(5):
+            lib.record_attempt(self.state, "39", True, True)
+        lib.record_attempt(self.state, "07", False, False)
+        lib.end_session(self.state)
+
+        program = lib.program_view(self.index, self.state)
+        self.assertEqual(program["sessions"], 1)
+        self.assertEqual(program["rules_seen"], 2)
+        self.assertEqual(program["rules_solid"], 1)
+        self.assertEqual(program["rules_total"], 59)
+        by_section = {row["section"]: row for row in program["by_section"]}
+        self.assertEqual(by_section["homophones"]["seen"], 1)
+        self.assertEqual(by_section["accords"]["seen"], 1)
+        self.assertEqual(sum(row["total"] for row in program["by_section"]), 59)
+
+    def test_duration_formatting(self) -> None:
+        self.assertEqual(lib.format_duration(45), "45 s")
+        self.assertEqual(lib.format_duration(15 * 60), "15 min")
+        self.assertEqual(lib.format_duration(75 * 60), "1 h 15")
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

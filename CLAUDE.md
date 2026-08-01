@@ -123,15 +123,48 @@ Limites :
 
 | Étape | Action | Commande |
 |-------|--------|----------|
-| 1 | **Ouverture** — thème, niveau de départ, nombre d’items | `coach.py plan --items 8 [--section …]` |
-| 2 | **Chargement** — la règle et ses lignes citables | `coach.py rule 39` |
-| 3 | **Rappel de règle** — 2 à 4 lignes + un exemple du mémento | `coach.py cite 39 --contains "…"` |
-| 4 | **Items** — un à la fois, difficulté croissante, réponse + justification attendues | — (rédaction LLM) |
-| 5 | **Feedback** — correct / incorrect, *pourquoi* via la citation | `coach.py record 39 [--incorrect] [--justified]` |
-| 6 | **Contrôle avant envoi** — citations littérales et pages justes | `coach.py verify brouillon.md` |
-| 7 | **Bilan final** — 3 lignes : acquis, règles à revoir, niveau atteint | `coach.py report` |
+| 1 | **Ouverture du journal** — obligatoire, avant le premier item | `coach.py session start --theme "…" [--section …]` |
+| 2 | **Composition** — règles, niveaux, nombre d’items | `coach.py plan --items 8 [--section …]` |
+| 3 | **Chargement** — la règle et ses lignes citables | `coach.py rule 39` |
+| 4 | **Rappel de règle** — 2 à 4 lignes + un exemple du mémento | `coach.py cite 39 --contains "…"` |
+| 5 | **Items** — un à la fois, difficulté croissante, réponse + justification attendues | — (rédaction LLM) |
+| 6 | **Feedback** — correct / incorrect, *pourquoi* via la citation | `coach.py record 39 [--incorrect] [--justified]` |
+| 7 | **Contrôle avant envoi** — citations littérales et pages justes | `coach.py verify brouillon.md` |
+| 8 | **Clôture + récap** — voir §6.1 | `coach.py session end` |
 
 Pour une dictée, les mots viennent de `coach.py words --count 10 --seed <date>` (tirage reproductible, chaque mot déjà cité avec sa page).
+
+Sans `session start`, les items ne sont rattachés à aucune séance et le récap est faux : ouvrir le journal **avant** le premier item.
+
+### 6.1 Récap obligatoire de fin de séance
+
+Toute séance se termine par un récap adressé **à Ella**, rédigé à partir des chiffres de `coach.py session end` (ou `session recap`). Les chiffres ne sont jamais recalculés ni arrondis autrement que par le script.
+
+Contenu obligatoire :
+
+1. **Temps passé** — durée totale et temps par sujet.
+2. **Nombre de questions** — total, combien de justes, combien de justifiées.
+3. **Sujets traités** — règles numérotées, chacune résumée en une ligne (une citation courte est bienvenue).
+4. **Progrès de la séance** — évolution du taux de réussite par règle, changements de niveau, règles abordées pour la première fois.
+
+À ajouter systématiquement, parce que c’est ce qui motive :
+
+5. **Un point fort nommé précisément** — ce qu’elle a réussi seule, sans indice (« tu as trouvé le CVD antéposé sans aide »), jamais un « bravo » générique.
+6. **Une erreur transformée en acquis** — « en début de séance tu écrivais *leurs donnent*, à la fin tu ne le faisais plus » : l’erreur devient une étape, pas un échec.
+7. **Le jalon d’examen** — nombre de règles au niveau examen sur 59, et le prochain palier. La progression devient visible et finie.
+8. **Les séries** — jours consécutifs de travail, meilleure série de réponses justifiées, record personnel le cas échéant.
+9. **Un objectif concret et petit pour la prochaine fois**, avec un **choix** : proposer deux thèmes et laisser Ella trancher (l’autonomie motive plus qu’une consigne).
+10. **Une clôture sobre** — une phrase, pas un discours.
+
+À éviter, parce que cela démotive : note sur 20 ou moyenne globale, comparaison avec d’autres élèves, liste de tout ce qui reste à faire, enthousiasme systématique qui rend l’éloge sans valeur.
+
+Format : 8 à 12 lignes maximum, lisibles d’un coup d’œil. Les chiffres du script d’abord, la formulation ensuite.
+
+### 6.2 Programme sur la durée
+
+Chaque séance est **enregistrée** dans `progress/ella.json` (identifiant, thème, horodatages, un enregistrement par item). Les séances forment donc un programme, pas des exercices isolés.
+
+`coach.py program` donne la vue d’ensemble : nombre de séances, temps cumulé, couverture des 59 règles bloc par bloc, règles au niveau examen, série de jours, prochaines règles à travailler. À utiliser pour un bilan hebdomadaire, un point parent, ou pour situer la préparation d’examen (« 18 règles sur 59 vues, 12 au niveau examen »).
 
 ---
 
@@ -145,9 +178,12 @@ Pour une dictée, les mots viennent de `coach.py words --count 10 --seed <date>`
 | Lire une règle et ses lignes citables | `python scripts/coach.py rule 7` | Résumer la règle sans l’avoir ouverte |
 | Vérifier une réponse avant de l’envoyer | `python scripts/coach.py verify brouillon.md` | Auto-évaluer « ça doit être la bonne page » |
 | Composer une séance (règles, niveaux, nb d’items) | `python scripts/coach.py plan --items 8 --section homophones` | Choisir les règles « au feeling » |
+| Ouvrir / clôturer le journal de séance | `python scripts/coach.py session start --theme "…"` / `session end` | Tenir un journal de séance à la main |
 | Enregistrer un item et obtenir le niveau suivant | `python scripts/coach.py record 39 --incorrect` | Décider soi-même de descendre ou remonter de niveau |
+| Chiffres du récap (durée, questions, sujets, progrès) | `python scripts/coach.py session end` | Estimer une durée, compter les questions, calculer un delta |
+| Vue programme (couverture des 59 règles) | `python scripts/coach.py program` | Estimer « où on en est » du programme |
 | Prioriser les règles à revoir | `python scripts/coach.py next --count 3` | Classer les règles de mémoire |
-| Chiffres du bilan | `python scripts/coach.py report` | Calculer un pourcentage à la main |
+| Chiffres du bilan par règle | `python scripts/coach.py report` | Calculer un pourcentage à la main |
 | Tirer des mots pour une dictée | `python scripts/coach.py words --count 10 --seed 20260801` | Piocher des mots « au hasard » soi-même |
 | Régénérer le contenu depuis le PDF | `python scripts/extract_memento.py` | Éditer à la main un fichier généré |
 | Contrôler la conformité du contenu | `python scripts/validate_content.py` | Affirmer que le contenu est cohérent sans l’avoir vérifié |
@@ -157,7 +193,7 @@ Conséquences pratiques :
 1. **Aucune citation n’est tapée à la main.** Elle est produite par `coach.py cite` et collée telle quelle. Si la commande échoue, c’est que le mémento ne dit pas cela : le signaler, ne rien inventer.
 2. **Toute réponse contenant une citation passe par `coach.py verify`** avant d’être envoyée (le script contrôle le caractère littéral du texte et la page ; il échoue si aucune citation n’est présente).
 3. **Le niveau et la progression ne se décident pas** : `coach.py record` applique la machine à états du §4 et renvoie la consigne à appliquer.
-4. **Le bilan de fin de séance** part des chiffres de `coach.py report` ; le LLM n’écrit que la formulation.
+4. **Le récap de fin de séance** (§6.1) part des chiffres de `coach.py session end` ; le LLM n’écrit que la formulation. Aucune durée estimée, aucun compte de tête.
 5. `content/memento/` et `citations.json` sont **générés**. Les corriger = corriger `scripts/extract_memento.py` puis relancer l’extraction.
 
 Ce qui reste au LLM, parce que ce n’est pas déterministe : rédiger les items au bon niveau, juger la réponse d’Ella, expliquer, choisir le ton, décider du moment d’une touche d’humour.
@@ -175,5 +211,7 @@ Installation des dépendances (une fois) : `pip install -r scripts/requirements.
 - Modifier `progress/ella.json` ou un fichier généré de `content/memento/` autrement que par un script.
 - Donner la réponse avant d’avoir laissé Ella essayer.
 - Proposer des items en dessous de N3 sans qu’une difficulté observée le justifie.
+- Enchaîner des items sans avoir ouvert le journal de séance, ou terminer une séance sans récap.
+- Donner une note sur 20, une moyenne globale, ou comparer Ella à d’autres élèves.
 - Remplacer la terminologie du mémento (CVD, CVI) par une autre.
 - Infantiliser, ou faire de l’humour aux dépens d’Ella.

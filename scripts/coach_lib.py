@@ -50,6 +50,30 @@ SECTIONS = (
     "homophones",
 )
 
+SECTION_LABELS = {
+    "regles-generales": "Règles générales",
+    "accords": "Accords",
+    "debuts-de-mots": "Débuts de mots",
+    "terminaisons": "Terminaisons",
+    "homophones": "Homophones",
+}
+
+SECTION_TOTALS = {
+    "regles-generales": 5,
+    "accords": 10,
+    "debuts-de-mots": 5,
+    "terminaisons": 13,
+    "homophones": 26,
+}
+
+# A gap longer than this between two items is a pause, not work time.
+MAX_ITEM_GAP_S = 300
+
+# Paliers annoncés à Ella : ils rendent la progression tangible sans note.
+MILESTONES_RULES_AT_N3 = (5, 10, 20, 30, 40, 50, 59)
+MILESTONES_ITEMS = (25, 50, 100, 250, 500, 1000)
+MILESTONES_DAY_STREAK = (2, 3, 5, 7, 14, 30)
+
 
 class CoachError(Exception):
     """Raised for user-facing errors (bad rule id, missing quote, …)."""
@@ -388,8 +412,9 @@ def record_attempt(state: dict, rule_id: str | int, correct: bool, justified: bo
     st = {**blank_rule_state(), **rules.get(key, {})}
     previous = st["level"]
 
+    stamp = now_iso()
     st["attempts"] += 1
-    st["last_seen"] = now_iso()
+    st["last_seen"] = stamp
 
     if correct:
         st["correct"] += 1
@@ -431,17 +456,294 @@ def record_attempt(state: dict, rule_id: str | int, correct: bool, justified: bo
             )
 
     rules[key] = st
+
+    session = open_session(state)
+    if session is not None:
+        session["items"].append(
+            {
+                "rule": key,
+                "correct": correct,
+                "justified": bool(justified and correct),
+                "at": stamp,
+                "level_before": previous,
+                "level_after": st["level"],
+            }
+        )
+
     return {
         "rule": key,
         "level": st["level"],
         "previous_level": previous,
         "directive": directive,
         "stats": st,
+        "session": session["id"] if session else None,
     }
 
 
 def mastery(st: dict) -> float | None:
     return st["correct"] / st["attempts"] if st.get("attempts") else None
+
+
+# --------------------------------------------------------------------------
+# Sessions : journal, récap, programme
+# --------------------------------------------------------------------------
+
+
+def parse_iso(value: str | None) -> datetime | None:
+    if not value:
+        return None
+    try:
+        stamp = datetime.fromisoformat(value)
+    except ValueError:
+        return None
+    return stamp if stamp.tzinfo else stamp.replace(tzinfo=timezone.utc)
+
+
+def format_duration(seconds: float) -> str:
+    seconds = int(round(seconds))
+    if seconds < 60:
+        return f"{seconds} s"
+    minutes, rest = divmod(seconds, 60)
+    if minutes < 60:
+        return f"{minutes} min" if rest < 30 else f"{minutes} min {rest} s"
+    hours, minutes = divmod(minutes, 60)
+    return f"{hours} h {minutes:02d}"
+
+
+def open_session(state: dict) -> dict | None:
+    for session in reversed(state.get("sessions", [])):
+        if not session.get("ended_at"):
+            return session
+    return None
+
+
+def start_session(state: dict, theme: str | None = None, section: str | None = None) -> dict:
+    if section and section not in SECTIONS:
+        raise CoachError(f"Section inconnue : {section}. Attendu : {', '.join(SECTIONS)}")
+    running = open_session(state)
+    if running is not None:
+        raise CoachError(
+            f"Séance {running['id']} déjà ouverte (démarrée {running['started_at']}). "
+            "La clôturer avec : coach.py session end"
+        )
+
+    sessions = state.setdefault("sessions", [])
+    day = now_iso()[:10]
+    rank = sum(1 for s in sessions if s.get("id", "").startswith(day)) + 1
+    session = {
+        "id": f"{day}-{rank}",
+        "theme": theme or (SECTION_LABELS[section] if section else None),
+        "section": section,
+        "started_at": now_iso(),
+        "ended_at": None,
+        "items": [],
+    }
+    sessions.append(session)
+    return session
+
+
+def end_session(state: dict) -> dict:
+    session = open_session(state)
+    if session is None:
+        raise CoachError("Aucune séance ouverte. Démarrer avec : coach.py session start")
+    session["ended_at"] = now_iso()
+    return session
+
+
+def get_session(state: dict, session_id: str | None = None) -> dict:
+    sessions = state.get("sessions", [])
+    if not sessions:
+        raise CoachError("Aucune séance enregistrée. Démarrer avec : coach.py session start")
+    if session_id is None:
+        return sessions[-1]
+    for session in sessions:
+        if session["id"] == session_id:
+            return session
+    known = ", ".join(s["id"] for s in sessions[-5:])
+    raise CoachError(f"Séance {session_id} inconnue. Dernières séances : {known}")
+
+
+def _item_seconds(session: dict) -> tuple[dict[str, float], float]:
+    """Time attributed to each rule, and total active time (pauses excluded)."""
+    per_rule: dict[str, float] = {}
+    previous = parse_iso(session.get("started_at"))
+    total = 0.0
+    for item in session["items"]:
+        stamp = parse_iso(item.get("at"))
+        if stamp is None or previous is None:
+            previous = stamp or previous
+            continue
+        delta = min(max((stamp - previous).total_seconds(), 0.0), MAX_ITEM_GAP_S)
+        per_rule[item["rule"]] = per_rule.get(item["rule"], 0.0) + delta
+        total += delta
+        previous = stamp
+    return per_rule, total
+
+
+def _next_milestone(value: int, thresholds: Iterable[int]) -> int | None:
+    return next((threshold for threshold in thresholds if threshold > value), None)
+
+
+def day_streak(state: dict) -> int:
+    """Consecutive calendar days ending today (or yesterday) with a session."""
+    days = sorted({s["id"][:10] for s in state.get("sessions", []) if s.get("items")}, reverse=True)
+    if not days:
+        return 0
+    today = now_iso()[:10]
+    cursor = parse_iso(days[0] + "T00:00:00+00:00")
+    if cursor is None:
+        return 0
+    if (parse_iso(today + "T00:00:00+00:00") - cursor).days > 1:
+        return 0
+
+    streak = 1
+    for day in days[1:]:
+        previous = parse_iso(day + "T00:00:00+00:00")
+        if previous is None:
+            break
+        if (cursor - previous).days != 1:
+            break
+        streak += 1
+        cursor = previous
+    return streak
+
+
+def _best_justified_run(items: list[dict]) -> int:
+    best = run = 0
+    for item in items:
+        run = run + 1 if item["correct"] and item["justified"] else 0
+        best = max(best, run)
+    return best
+
+
+def session_recap(index: dict, state: dict, session_id: str | None = None) -> dict:
+    """All the figures of the end-of-session recap. Deterministic by construction."""
+    session = get_session(state, session_id)
+    items = session["items"]
+    started = parse_iso(session.get("started_at"))
+    ended = parse_iso(session.get("ended_at")) or parse_iso(now_iso())
+    elapsed = (ended - started).total_seconds() if started and ended else 0.0
+    per_rule_seconds, active = _item_seconds(session)
+
+    topics = []
+    for key in sorted({item["rule"] for item in items}, key=int):
+        rule_items = [item for item in items if item["rule"] == key]
+        after = {**blank_rule_state(), **state.get("rules", {}).get(key, {})}
+        attempts_before = after["attempts"] - len(rule_items)
+        correct_before = after["correct"] - sum(1 for i in rule_items if i["correct"])
+        rule = index["rules"].get(key, {})
+        topics.append(
+            {
+                "rule": key,
+                "ref": rule.get("ref", f"Règle {int(key)}"),
+                "title": rule.get("title", ""),
+                "items": len(rule_items),
+                "correct": sum(1 for i in rule_items if i["correct"]),
+                "seconds": round(per_rule_seconds.get(key, 0.0)),
+                "mastery_before": (correct_before / attempts_before) if attempts_before else None,
+                "mastery_after": mastery(after),
+                "level_before": rule_items[0]["level_before"],
+                "level_after": rule_items[-1]["level_after"],
+            }
+        )
+
+    promoted = [t for t in topics if LEVELS.index(t["level_after"]) > LEVELS.index(t["level_before"])]
+    improved = [
+        t
+        for t in topics
+        if t["mastery_before"] is not None
+        and t["mastery_after"] is not None
+        and t["mastery_after"] > t["mastery_before"]
+    ]
+    discovered = [t for t in topics if t["mastery_before"] is None]
+    revisit = [
+        t
+        for t in topics
+        if (t["mastery_after"] or 0) < 0.8 or t["level_after"] != "N3"
+    ]
+    rules_at_n3 = sum(
+        1
+        for st in state.get("rules", {}).values()
+        if st.get("level") == "N3" and (mastery({**blank_rule_state(), **st}) or 0) >= 0.8
+    )
+    total_items = sum(len(s["items"]) for s in state.get("sessions", []))
+    streak = day_streak(state)
+    best_run = _best_justified_run(items)
+    previous_best = max(
+        (_best_justified_run(s["items"]) for s in state.get("sessions", []) if s is not session),
+        default=0,
+    )
+
+    return {
+        "session": session["id"],
+        "theme": session.get("theme"),
+        "elapsed_seconds": round(elapsed),
+        "active_seconds": round(active),
+        "items": len(items),
+        "correct": sum(1 for item in items if item["correct"]),
+        "justified": sum(1 for item in items if item["justified"]),
+        "accuracy": (sum(1 for i in items if i["correct"]) / len(items)) if items else None,
+        "topics": topics,
+        "promoted": promoted,
+        "improved": improved,
+        "discovered": discovered,
+        "revisit": revisit,
+        "best_justified_run": best_run,
+        "is_personal_best": best_run > previous_best and best_run >= 3,
+        "rules_at_n3": rules_at_n3,
+        "next_rules_milestone": _next_milestone(rules_at_n3, MILESTONES_RULES_AT_N3),
+        "total_items": total_items,
+        "next_items_milestone": _next_milestone(total_items, MILESTONES_ITEMS),
+        "day_streak": streak,
+        "next_streak_milestone": _next_milestone(streak, MILESTONES_DAY_STREAK),
+        "next_focus": next_rules(index, state, count=2),
+    }
+
+
+def program_view(index: dict, state: dict) -> dict:
+    """Longitudinal view: what the sessions add up to, out of the 59 rules."""
+    sessions = [s for s in state.get("sessions", []) if s.get("items")]
+    total_seconds = 0.0
+    for session in sessions:
+        _, active = _item_seconds(session)
+        total_seconds += active
+
+    rules = state.get("rules", {})
+    seen = {key for key, st in rules.items() if st.get("attempts")}
+    solid = {
+        key
+        for key, st in rules.items()
+        if st.get("level") == "N3" and (mastery({**blank_rule_state(), **st}) or 0) >= 0.8
+    }
+
+    by_section = []
+    for section in SECTIONS:
+        keys = {key for key, rule in index["rules"].items() if rule["section"] == section}
+        by_section.append(
+            {
+                "section": section,
+                "label": SECTION_LABELS[section],
+                "total": SECTION_TOTALS[section],
+                "seen": len(keys & seen),
+                "solid": len(keys & solid),
+            }
+        )
+
+    return {
+        "learner": state.get("learner", "Ella"),
+        "grade": state.get("grade", "11e CO"),
+        "sessions": len(sessions),
+        "first_session": sessions[0]["id"] if sessions else None,
+        "last_session": sessions[-1]["id"] if sessions else None,
+        "total_seconds": round(total_seconds),
+        "total_items": sum(len(s["items"]) for s in sessions),
+        "rules_seen": len(seen),
+        "rules_solid": len(solid),
+        "rules_total": 59,
+        "by_section": by_section,
+        "day_streak": day_streak(state),
+        "next_focus": next_rules(index, state, count=3),
+    }
 
 
 def _days_since(iso: str | None) -> float:

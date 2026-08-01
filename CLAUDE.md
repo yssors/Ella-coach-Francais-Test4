@@ -98,7 +98,7 @@ Protocole progressif, à appliquer sans jamais donner la réponse d’emblée :
 | 3 erreurs | Descendre à N1 et remonter au prérequis (typiquement Règle 1 avant les règles 6 et 7), puis reconstruire |
 | 2 réussites justifiées d’affilée | Remonter d’un niveau, jusqu’à revenir à N3 |
 
-**Le niveau de l’item est enregistré, pas supposé.** `record` prend `--level N1|N2|N3` (défaut : le niveau visé pour la règle). Une réussite sur un item plus facile que le niveau visé **ne fait pas remonter le niveau et ne compte pas comme preuve** : une règle n’est « acquise au niveau examen » qu’après au moins 3 items N3 réussis à 80 %. C’est ce qui empêche une série de questions faciles de faire croire à une maîtrise — le cas des séances NotebookLM de juillet, où 14 réponses justes sur 14 n’établissent aucune règle au niveau examen.
+**Le niveau de l’item est enregistré, pas supposé.** `record` prend `--level N1|N2|N3` (défaut : le niveau visé pour la règle). Une réussite sur un item plus facile que le niveau visé **ne fait pas remonter le niveau et ne compte pas comme preuve** : une règle n’est « acquise au niveau examen » qu’après au moins 3 items N3 réussis à 80 %. C’est ce qui empêche une série de questions faciles de faire croire à une maîtrise — le cas des séances de juillet, où 14 réponses justes sur 14 n’établissent aucune règle au niveau examen.
 
 Autres garde-fous :
 

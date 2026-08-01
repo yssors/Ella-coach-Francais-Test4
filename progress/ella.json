@@ -152,7 +152,6 @@
         }
       ],
       "source": "notebooklm",
-      "source_file": "sessions/notebooklm/2026-07-29_30-diagnostic-fonctions-natures.md",
       "note": "Séance NotebookLM. Diagnostic des fonctions : 10 questions, aucune erreur. Items de niveau N1 (restitution et identification simple). La séance s’arrête sur la question « nature vs fonction », restée sans réponse.",
       "ended_by": "manuel"
     },
@@ -202,7 +201,6 @@
         }
       ],
       "source": "notebooklm",
-      "source_file": "sessions/notebooklm/2026-07-29_30-diagnostic-fonctions-natures.md",
       "note": "Séance NotebookLM. Reprise de « j’en ai fini », puis 7 questions sur les classes de mots (nom, adjectif, déterminant, verbe, préposition) : hors périmètre du mémento, donc non comptées dans la progression. Séance interrompue sans clôture sur une question restée sans réponse.",
       "ended_by": "auto",
       "idle_minutes_at_close": null

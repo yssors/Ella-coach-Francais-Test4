@@ -26,6 +26,8 @@ Un coach d’orthographe et de grammaire pour Ella (élève de Cycle d’Orienta
 | P3 | Pédagogie active | Le coach ne donne pas la réponse d’abord : question guidée → rappel de règle → correction. |
 | P4 | Français suisse scolaire | Terminologie du mémento (CVD, CVI, etc.) préservée. |
 | P5 | Traçabilité | Chaque item d’exercice référence `rule_id` + extrait / résumé issu du contenu structuré. |
+| P6 | Citation systématique | Chaque réponse du coach cite le mémento **mot pour mot entre guillemets**, avec numéro de règle et page (`booklet_pages`). |
+| P7 | Niveau examen | Difficulté calibrée 11e année par défaut, y compris sur les sujets réputés simples. |
 
 ---
 
@@ -33,7 +35,7 @@ Un coach d’orthographe et de grammaire pour Ella (élève de Cycle d’Orienta
 
 ### 3.1 Personas
 
-- **Ella** — élève, utilise le coach pour s’entraîner (séances courtes, feedback clair, encouragement).
+- **Ella** — élève de **11e année CO en préparation d’examens** ; utilise le coach pour s’entraîner (séances courtes, feedback clair, niveau examen).
 - **Parent / tuteur** — configure le rythme, voit la progression, peut demander un bilan.
 
 ### 3.2 Scénarios prioritaires (MVP)
@@ -115,7 +117,17 @@ Types MVP :
 4. **Expliquer** (« quelle règle ? ») — mode coaching fort
 5. **Dictée courte** (mots à savoir + 1 règle)
 
-Chaque item : `prompt`, `answer(s)`, `rule_ids[]`, `explanation_key` (pointe vers `statements`).
+Chaque item : `prompt`, `answer(s)`, `rule_ids[]`, `explanation_key` (pointe vers `statements`), `level` (`N1` | `N2` | `N3`).
+
+#### Niveaux de difficulté (D9)
+
+| Niveau | Usage | Caractéristiques |
+|--------|-------|------------------|
+| N3 — Examen | **défaut** | 2–3 règles combinées, au moins un distracteur, justification exigée |
+| N2 — Application | après 2 erreurs consécutives sur la même règle | phrase complète, une règle dominante, sans indice |
+| N1 — Consolidation | après 3 erreurs, ou prérequis manquant | item isolé, une seule opération, exemple du mémento fourni |
+
+La banque d’exercices doit être majoritairement **N3** : un item N1/N2 n’existe que comme filet de sécurité, pas comme point d’entrée. Détail des leviers de calibrage : [`../CLAUDE.md`](../CLAUDE.md) §3.
 
 ---
 
@@ -123,25 +135,27 @@ Chaque item : `prompt`, `answer(s)`, `rule_ids[]`, `explanation_key` (pointe ver
 
 ### 5.1 Fichier d’instructions agent
 
-Le repo expose `CLAUDE.md` (et éventuellement `.cursor/rules/`) qui impose :
+Le repo expose [`../CLAUDE.md`](../CLAUDE.md) (miroir Cursor : `.cursor/rules/ella-coach.mdc`) qui impose :
 
-1. Charger / consulter `content/rules/` avant d’expliquer.
-2. Toujours nommer la règle (« Règle 39 — leur / leurs »).
-3. Dérouler le **loop pédagogique** :
-   - rappel bref de la règle (citations du contenu) ;
+1. Charger / consulter `content/memento/rules/` avant d’expliquer.
+2. Toujours nommer la règle (« Règle 39 — leur / leurs ») et la **citer mot pour mot avec sa page** :
+   `> « … » — Mémento CO Veveyse (juin 2021), Règle 39, p. 29`
+3. Calibrer les items au **niveau N3 (examen 11e)** par défaut, même sur un sujet simple.
+4. Dérouler le **loop pédagogique** :
+   - rappel bref de la règle (citation obligatoire) ;
    - 1 exemple du mémento ;
    - exercice(s) ;
-   - feedback : correct / incorrect + *pourquoi* via la règle ;
-   - si échec répété → redescendre au prérequis (ex. règle 1 avant 6/7).
-4. Ton : encourageant, clair, adolescent-friendly, sans infantiliser.
-5. En fin de séance : 3 lignes de bilan + règles à revoir.
+   - feedback : correct / incorrect + *pourquoi* via la citation ;
+   - 2 erreurs consécutives → N2 ; 3 erreurs → N1 + prérequis (ex. règle 1 avant 6/7) ; 2 réussites justifiées → remontée d’un niveau.
+5. Ton : sobre et direct par défaut ; patience et découpage en cas de difficulté ; humour ciblé sur les passages difficiles (jamais sur Ella).
+6. En fin de séance : 3 lignes de bilan + règles à revoir + niveau atteint.
 
 ### 5.2 Commandes / prompts utilisateur (conventions)
 
 | Intention | Exemple de prompt |
 |-----------|-------------------|
 | Démarrer | `Séance 15 min — homophones faibles` |
-| Cibler | `Règle 7, niveau moyen, 8 items` |
+| Cibler | `Règle 7, niveau examen, 8 items` |
 | Diagnostiquer | `Corrige ce texte selon le mémento : …` |
 | Bilan | `Où en suis-je sur les accords ?` |
 | Parent | `Bilan parent de la semaine` |
@@ -172,7 +186,8 @@ Priorisation : score de maîtrise = `correct/attempts` + récence + difficulté.
 
 ```
 ella-coach-francais/
-├── CLAUDE.md                 # contrat du coach pour Claude Code
+├── CLAUDE.md                 # contrat du coach (niveau, citations, ton)
+├── .cursor/rules/            # miroir du contrat pour Cursor
 ├── README.md
 ├── docs/
 │   ├── SPEC.md               # ce document
@@ -200,6 +215,8 @@ ella-coach-francais/
 | Couverture | Checklist 1–59 : chaque règle a au moins summary + 3 exercices |
 | Fidélité | Revue manuelle spot-check vs PDF pour règles critiques (6, 7, 14, 58…) |
 | Régression coach | Jeux de prompts « golden » : le coach doit citer la bonne règle |
+| Citation | Toute réponse contient une citation entre guillemets + règle + page, copiée-collée du contenu extrait |
+| Niveau | Échantillon d’items : ≥ 80 % en N3, chacun avec ≥ 2 `rule_ids` ou un distracteur explicite |
 
 ---
 
@@ -210,7 +227,8 @@ ella-coach-francais/
 
 ### Phase 1 — Fondation contenu
 - [x] PDF local + extraction Markdown des règles 1–59 + mots à savoir + mnémotechniques.
-- [ ] `CLAUDE.md` v1 + 1 parcours démo (ex. homophones 34–37).
+- [x] `CLAUDE.md` v1 (niveau 11e, citations obligatoires, protocole difficulté, ton).
+- [ ] 1 parcours démo (ex. homophones 34–37) au niveau N3.
 - [ ] Relecture spot-check fidélité vs PDF (règles critiques 6, 7, 14, 58…).
 
 ### Phase 2 — Coaching opérationnel
@@ -233,10 +251,11 @@ ella-coach-francais/
 | D2 | Interface MVP | Claude Code only / + petite CLI | **Claude Code only** d’abord |
 | D3 | Stockage progression | JSON local / Notion / rien | **JSON local** |
 | D4 | Langue UI/docs | FR uniquement | **FR** |
-| D5 | Niveau cible | 9e / 10e / 11e CO | **À confirmer** (âge / année d’Ella) |
 | D6 | Correction de textes libres | MVP ou Phase 3 | **Phase 3** (après contenu + quiz) |
 | D7 | Génération d’exercices par LLM | Oui libre / Oui mais validés / Non | **Générés puis validés** contre `statements` |
 | D8 | Nom produit | Ella Coach / OrthoCoach / autre | **Ella Coach Français** (aligné README) |
+
+Tranchées (voir [`DECISIONS.md`](DECISIONS.md)) : **D5** niveau 11e en préparation d’examens · **D9** difficulté N3 par défaut · **D10** citation mot pour mot + page · **D11** ton sobre, patient en difficulté, humour ciblé.
 
 ---
 
@@ -245,10 +264,11 @@ ella-coach-francais/
 Le MVP est OK quand :
 
 1. Au moins **un bloc complet** de règles structurées (ex. Homophones 34–46) est dans `content/`.
-2. `CLAUDE.md` force la citation des règles du mémento.
+2. `CLAUDE.md` force la citation des règles du mémento (guillemets + règle + page).
 3. Une séance type (15 min) fonctionne de bout en bout avec feedback traçable.
 4. La progression d’au moins 5 règles est enregistrée.
 5. Aucun exercice du pack MVP n’enseigne une règle absente du mémento.
+6. Les items du pack MVP sont au niveau N3 (examen 11e) sauf filets de sécurité explicitement marqués.
 
 ---
 
@@ -260,12 +280,15 @@ Le MVP est OK quand :
 | Extraction PDF bruyante | Relecture humaine règle par règle ; champs `source.pages` |
 | Surcharge / démotivation | Séances courtes, streak, choix du thème par Ella |
 | Ambiguïté mémento (ex. PP) | Décomposer en `statements` atomiques ; exercices unitaires |
+| Exercices trop faciles pour une 11e | N3 par défaut + leviers de calibrage (`CLAUDE.md` §3) ; contrôle qualité « ≥ 80 % N3 » |
+| Découragement face au niveau examen | Protocole de descente N3 → N2 → N1 annoncé, remontée dès 2 réussites, humour dans les passages ingrats |
+| Citation inventée ou page fausse | Citation copiée-collée du contenu extrait ; page issue du frontmatter `booklet_pages` |
 
 ---
 
 ## 12. Prochaine étape de collab
 
-Valider ou corriger les décisions **D1–D8**, puis :
+Valider ou corriger les décisions restées ouvertes (**D1–D4, D6–D8**), puis :
 
-1. figer `docs/DECISIONS.md` ;
-2. démarrer Phase 1 sur le bloc choisi (extraction structurée + `CLAUDE.md`).
+1. compléter `docs/DECISIONS.md` ;
+2. démarrer le parcours démo au niveau N3 sur le bloc choisi, en appliquant `CLAUDE.md`.

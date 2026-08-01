@@ -8,10 +8,15 @@
 | D2 | Interface MVP | Ouvert | Proposition : Claude Code only | — |
 | D3 | Stockage progression | Ouvert | Proposition : JSON local | — |
 | D4 | Langue | Ouvert | Proposition : FR | — |
-| D5 | Niveau / année CO d’Ella | Ouvert | À confirmer | — |
+| D5 | Niveau / année CO d’Ella | **Verrouillé** | **11e année, en préparation d’examens** | 2026-08-01 |
 | D6 | Diagnostic texte libre | Ouvert | Proposition : Phase 3 | — |
 | D7 | Génération d’exercices LLM | Ouvert | Proposition : générés puis validés | — |
 | D8 | Nom produit | Ouvert | Proposition : Ella Coach Français | — |
+| D9 | Calibrage de difficulté | **Verrouillé** | **N3 (examen) par défaut, y compris sur les sujets simples ; N2/N1 seulement en réaction à une difficulté observée** | 2026-08-01 |
+| D10 | Citation de la source | **Verrouillé** | **Chaque réponse cite le mémento mot pour mot entre guillemets + numéro de règle + page** | 2026-08-01 |
+| D11 | Ton du coach | **Verrouillé** | **Sobre et direct par défaut ; patience et découpage en cas de difficulté ; humour ciblé sur les passages difficiles, jamais sur Ella** | 2026-08-01 |
+
+Contrat d’exécution : [`../CLAUDE.md`](../CLAUDE.md) (§2 citations, §3 niveau, §4 difficulté, §5 ton).
 
 Source pédagogique verrouillée :
 

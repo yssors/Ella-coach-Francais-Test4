@@ -1,8 +1,10 @@
 # Ella Coach Français
 
-Coach d’orthographe et de grammaire pour Ella, fondé **strictement** sur le Mémento d’orthographe du CO de la Veveyse (2021).
+Coach d’orthographe et de grammaire pour Ella, **11e année du CO en préparation d’examens**, fondé **strictement** sur le Mémento d’orthographe du CO de la Veveyse (2021).
 
 Conçu pour être utilisé au quotidien avec **Claude Code**.
+
+Contrat du coach : [`CLAUDE.md`](CLAUDE.md) — niveau examen par défaut, citation du mémento (guillemets + règle + page) à chaque réponse, descente de niveau progressive en cas de difficulté.
 
 ## Contenu pédagogique (contexte LLM)
 
@@ -17,10 +19,12 @@ Régénérer l’extraction : `pip install -r scripts/requirements.txt && python
 
 ## État actuel
 
-Phase **spec + extraction mémento** — voir [`docs/SPEC.md`](docs/SPEC.md) et [`docs/DECISIONS.md`](docs/DECISIONS.md).
+Phase **spec + extraction mémento + contrat coach** — voir [`docs/SPEC.md`](docs/SPEC.md) et [`docs/DECISIONS.md`](docs/DECISIONS.md).
 
 ## Démarrage rapide (coaching)
 
-1. Ouvrir le repo dans Claude Code  
+1. Ouvrir le repo dans Claude Code (le contrat [`CLAUDE.md`](CLAUDE.md) s’applique automatiquement)  
 2. Pointer le coach vers `content/memento/` (règle ciblée ou `FULL.md`)  
 3. Demander une séance : `Séance 15 min — homophones`
+
+Les items sont calibrés **niveau examen 11e (N3)** par défaut, y compris sur les sujets réputés simples ; le coach ne descend en difficulté qu’en réaction à une difficulté observée, et remonte dès deux réussites justifiées.

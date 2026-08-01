@@ -440,9 +440,29 @@ def _print_recap(data: dict, prefs: dict | None = None, state: dict | None = Non
     print("#   4. jalon /59, séries, et l’objectif suivant au choix entre deux règles")
     print("# Les chiffres ne sont ni recalculés ni arrondis autrement que par le script.")
     print("#")
+    print("# Journal MD (progress/journal-seances.md) — passer récap + motivation :")
+    print("#   python3 scripts/coach.py session end --recap \"…\" --motivation tres")
+    print("#   (ou session journal --id … si la séance est déjà close)")
+    print("# Motivation : pas | peu | tres — jugement du coach, pas un calcul.")
+    print("#")
     print("# Puis conserver la progression, sinon la séance sera perdue (§6.4) :")
     print("#   git add progress/ && git commit -m \"progress: séance"
           f" {data['session']}\" && git push")
+
+
+def _write_journal_md(state: dict, index: dict | None = None) -> Path:
+    if index is None:
+        index = lib.load_index()
+    path = lib.write_sessions_journal(state, index)
+    return path
+
+
+def _apply_journal_args(session: dict, args: argparse.Namespace) -> None:
+    recap = getattr(args, "recap", None)
+    motivation = getattr(args, "motivation", None)
+    if recap is None and motivation is None:
+        return
+    lib.set_session_journal(session, recap=recap, motivation=motivation)
 
 
 def _git_save_progress(message: str, push: bool = False) -> str:
@@ -486,11 +506,16 @@ def cmd_session(args: argparse.Namespace) -> int:
         if closed is None:
             return 0
         lib.save_progress(state, args.progress)
+        journal_path = _write_journal_md(state)
         print(f"[coach] Séance {closed['id']} clôturée d’office :"
               f" {closed['idle_minutes_at_close']} min d’inactivité,"
               f" {len(closed['items'])} questions, fin fixée au dernier item."
               " Livrer son récap avant de reprendre :"
-              f" python3 scripts/coach.py session recap --id {closed['id']}")
+              f" python3 scripts/coach.py session recap --id {closed['id']}"
+              f" puis compléter le journal :"
+              f" python3 scripts/coach.py session journal --id {closed['id']}"
+              " --recap \"…\" --motivation peu")
+        print(f"[coach] Journal MD mis à jour : {journal_path.relative_to(lib.ROOT)}")
         return 0
 
     if args.action == "autoclose":
@@ -498,9 +523,14 @@ def cmd_session(args: argparse.Namespace) -> int:
         if session is not None:
             lib.end_session(state, stale_after)
             lib.save_progress(state, args.progress)
+            journal_path = _write_journal_md(state)
             print(f"[coach] Séance {session['id']} clôturée"
                   f" ({len(session['items'])} questions,"
                   f" fin {session.get('ended_by', 'auto')}).")
+            print(f"[coach] Journal MD mis à jour : {journal_path.relative_to(lib.ROOT)}")
+            print(f"[coach] Compléter récap/motivation :"
+                  f" python3 scripts/coach.py session journal --id {session['id']}"
+                  " --recap \"…\" --motivation peu")
         if args.commit:
             label = session["id"] if session is not None else "hors séance"
             print(f"[coach] {_git_save_progress(f'progress: séance {label}', push=args.push)}")
@@ -513,11 +543,15 @@ def cmd_session(args: argparse.Namespace) -> int:
         abandoned = lib.autoclose_stale(state, stale_after)
         if abandoned is not None:
             lib.save_progress(state, args.progress)
+            journal_path = _write_journal_md(state, index)
             print(f"Séance {abandoned['id']} clôturée d’office :"
                   f" inactive depuis {abandoned['idle_minutes_at_close']} min,"
                   " fin fixée à son dernier item.")
             print(f"  son récap reste disponible : python3 scripts/coach.py"
                   f" session recap --id {abandoned['id']}")
+            print(f"  journal MD : {journal_path.relative_to(lib.ROOT)}"
+                  f" — compléter avec session journal --id {abandoned['id']}"
+                  " --recap \"…\" --motivation …")
             print()
         target = args.target if args.target is not None else lib.pref(prefs, "target_minutes")
         section = args.section
@@ -545,7 +579,8 @@ def cmd_session(args: argparse.Namespace) -> int:
         print()
         print("Chaque item enregistré avec `coach.py record` y sera rattaché.")
         print("Où en est-on de l’objectif : python3 scripts/coach.py session status")
-        print("Clôture et récap : python3 scripts/coach.py session end")
+        print("Clôture et récap : python3 scripts/coach.py session end"
+              " --recap \"…\" --motivation tres")
         return 0
 
     if args.action == "status":
@@ -581,12 +616,44 @@ def cmd_session(args: argparse.Namespace) -> int:
                   f" {session['idle_minutes_at_close']} min d’inactivité,"
                   " la durée mesurée reste donc juste.")
             print()
+        _apply_journal_args(session, args)
         data = lib.session_recap(index, state, session["id"])
         lib.save_progress(state, args.progress)
+        journal_path = _write_journal_md(state, index)
         if args.json:
             print(json.dumps(data, ensure_ascii=False, indent=2))
         else:
             _print_recap(data, prefs, state)
+            print(f"# Journal MD : {journal_path.relative_to(lib.ROOT)}")
+            if not (session.get("journal") or {}).get("recap"):
+                print("# Récap/motivation manquants — compléter avec :")
+                print(f"#   python3 scripts/coach.py session journal --id {session['id']}"
+                      " --recap \"…\" --motivation tres")
+        return 0
+
+    if args.action == "journal":
+        session = lib.get_session(state, args.id)
+        _apply_journal_args(session, args)
+        if args.recap is None and args.motivation is None:
+            raise lib.CoachError("Indiquer --recap et/ou --motivation")
+        lib.save_progress(state, args.progress)
+        journal_path = _write_journal_md(state, index)
+        entry = session.get("journal") or {}
+        if args.json:
+            print(json.dumps(
+                {"session": session["id"], "journal": entry,
+                 "path": str(journal_path.relative_to(lib.ROOT))},
+                ensure_ascii=False,
+                indent=2,
+            ))
+            return 0
+        print(f"Journal de la séance {session['id']} mis à jour.")
+        if entry.get("recap"):
+            print(f"  récap         : {entry['recap']}")
+        if entry.get("motivation"):
+            print(f"  motivation    : {lib.MOTIVATION_LABELS[entry['motivation']]}")
+        print(f"  fichier       : {journal_path.relative_to(lib.ROOT)}")
+        print("# Conserver : git add progress/ && git commit && git push")
         return 0
 
     data = lib.session_recap(index, state, args.id)
@@ -602,8 +669,10 @@ def cmd_resume(args: argparse.Namespace) -> int:
     state = lib.load_progress(args.progress)
     prefs = lib.load_prefs(args.prefs)
     data = lib.resume(index, state, prefs)
+    journal_path = None
     if data["closed_automatically"]:
         lib.save_progress(state, args.progress)
+        journal_path = _write_journal_md(state, index)
     if args.json:
         print(json.dumps(data, ensure_ascii=False, indent=2))
         return 0
@@ -619,6 +688,11 @@ def cmd_resume(args: argparse.Namespace) -> int:
               f" {closed['items']} questions")
         print(f"  à faire        : livrer son récap — python3 scripts/coach.py"
               f" session recap --id {closed['id']}")
+        print(f"                   puis journal — python3 scripts/coach.py"
+              f" session journal --id {closed['id']}"
+              " --recap \"…\" --motivation peu")
+        if journal_path is not None:
+            print(f"  journal MD     : {journal_path.relative_to(lib.ROOT)}")
 
     running = data["open_session"]
     if running:
@@ -962,7 +1036,8 @@ def cmd_doctor(args: argparse.Namespace) -> int:
         print(f"  python3 scripts/coach.py items {int(covered[0])} --level N3 --count 4")
     print("  python3 scripts/coach.py record <règle> [--incorrect] [--justified]   # après chaque item")
     print("  python3 scripts/coach.py session status                               # à mi-séance")
-    print("  python3 scripts/coach.py session end                                  # récap")
+    print("  python3 scripts/coach.py session end --recap \"…\" --motivation tres  # récap + journal MD")
+    print("  python3 scripts/coach.py session journal --id … --recap \"…\" --motivation peu")
     return 0
 
 
@@ -1053,10 +1128,11 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_session = sub.add_parser(
         "session",
-        help="Journal de séance : start / status / end / recap / check / autoclose",
+        help="Journal de séance : start / status / end / journal / recap / check / autoclose",
     )
     p_session.add_argument(
-        "action", choices=("start", "status", "end", "recap", "check", "autoclose")
+        "action",
+        choices=("start", "status", "end", "journal", "recap", "check", "autoclose"),
     )
     p_session.add_argument(
         "--commit",
@@ -1073,7 +1149,18 @@ def build_parser() -> argparse.ArgumentParser:
         type=int,
         help="Objectif de durée en minutes (défaut : préférence target_minutes)",
     )
-    p_session.add_argument("--id", help="Identifiant de séance (recap ; défaut : la dernière)")
+    p_session.add_argument(
+        "--id",
+        help="Identifiant de séance (recap / journal ; défaut : la dernière)",
+    )
+    p_session.add_argument(
+        "--recap",
+        help="Résumé textuel de la séance (end / journal) — écrit dans journal-seances.md",
+    )
+    p_session.add_argument(
+        "--motivation",
+        help="Jugement du coach : pas | peu | tres (end / journal)",
+    )
     p_session.add_argument("--json", action="store_true")
     p_session.set_defaults(func=cmd_session)
 

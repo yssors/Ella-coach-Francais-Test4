@@ -173,7 +173,8 @@ Le LLM n’est utilisé que pour ce qui demande du jugement. Tout le reste est d
 | Vérification d’une réponse (`coach.py verify`) | Jugement de la réponse d’Ella |
 | Composition de séance (`coach.py plan`) | Explication et reformulation pédagogique |
 | Niveau et progression (`coach.py record`, `next`, `report`) | Ton, moment d’une touche d’humour |
-| Journal de séance, chiffres de l’ouverture et du récap (`coach.py session`) | Formulation de l’encouragement d’ouverture et du récap |
+| Journal de séance, chiffres de l’ouverture et du récap (`coach.py session`) | Formulation de l’encouragement d’ouverture et du récap ; jugement `--motivation` pour le journal MD |
+| Tableau `progress/journal-seances.md` (régénéré) | Texte `--recap` passé à `session end` / `session journal` |
 | Préférences et journal des retours (`coach.py feedback`, `prefs`) | Reformuler le souhait d’Ella et le traduire en réglage |
 | Vue programme (`coach.py program`) | Choix du prochain thème avec Ella |
 | Tirage de mots pour dictée (`coach.py words`) | Formulation du bilan |
@@ -208,19 +209,20 @@ Fichier local versionnable (gitignored optionnel pour données perso), **écrit 
       "items": [
         { "rule": "39", "correct": false, "justified": false, "at": "ISO-8601",
           "level_before": "N3", "level_after": "N3" }
-      ]
+      ],
+      "journal": { "recap": "…", "motivation": "tres" }
     }
   ]
 }
 ```
 
-`error_streak` et `justified_streak` portent la machine à états du §5.1 (descente / remontée de niveau) ; `level` est le niveau courant de la règle. `by_level` compte séparément les tentatives et réussites **par niveau d’item** (D26) : une règle n’est « acquise au niveau examen » qu’après au moins 3 items N3 réussis à 80 %, si bien qu’une série de questions faciles ne peut pas simuler une maîtrise. Chaque item du journal porte son `item_level` réel.
+`error_streak` et `justified_streak` portent la machine à états du §5.1 (descente / remontée de niveau) ; `level` est le niveau courant de la règle. `by_level` compte séparément les tentatives et réussites **par niveau d’item** (D26) : une règle n’est « acquise au niveau examen » qu’après au moins 3 items N3 réussis à 80 %, si bien qu’une série de questions faciles ne peut pas simuler une maîtrise. Chaque item du journal porte son `item_level` réel. Une séance close peut aussi porter `journal` (`recap`, `motivation`) pour le tableau Markdown parent.
 
 Priorisation (`coach.py next`) : faiblesse (`1 - correct/attempts`) + pénalité de niveau + difficulté de la règle + récence.
 
-### 5.5 Séances et programme longitudinal (D13, D14)
+### 5.5 Séances et programme longitudinal (D13, D14, D28)
 
-Un item n’existe que dans une séance : `coach.py session start` ouvre le journal, `record` y rattache chaque item avec son horodatage et son niveau avant/après, `session end` clôture et sort les chiffres du récap.
+Un item n’existe que dans une séance : `coach.py session start` ouvre le journal, `record` y rattache chaque item avec son horodatage et son niveau avant/après, `session end --recap --motivation` clôture, sort les chiffres du récap et régénère `progress/journal-seances.md` (D28).
 
 Ce que le journal rend calculable, donc fiable :
 
@@ -236,6 +238,8 @@ Ce que le journal rend calculable, donc fiable :
 | Objectif de durée | `target_minutes` de la séance (30 par défaut), atteint ou non, écart en minutes |
 | Depuis le début | séances, temps cumulé, questions, séances ayant atteint les 30 min, règles vues et au niveau examen sur 59, blocs entamés, réussite des séances précédentes et de la première séance |
 | Objectif suivant | `next_rules` (deux propositions à soumettre au choix d’Ella) |
+
+**Journal Markdown (D28).** `progress/journal-seances.md` est un tableau lisible (date, début, fin, durée, récap, analyse), **régénéré** depuis `sessions[]` à chaque clôture — jamais édité à la main. Mode hybride : le script calcule les colonnes factuelles et compose l’analyse (durée + règles travaillées + libellé) ; le coach fournit `--recap` et `--motivation pas|peu|tres`. Après autoclose sans texte : `session journal --id …` complète la ligne.
 
 `coach.py program` agrège les séances : nombre de séances, temps cumulé, couverture des 59 règles bloc par bloc, règles au niveau examen. C’est ce qui transforme des séances isolées en **programme de préparation d’examen** et sert de base au bilan parent.
 
@@ -317,7 +321,7 @@ ella-coach-francais/
 │   ├── source/memento_2021.pdf
 │   └── memento/              # extraction générée (INDEX, FULL, rules/, citations.json)
 ├── exercises/                # banque d’items par règle (34–39) + schéma
-├── progress/                 # état apprenant et journal des séances (écrit par script)
+├── progress/                 # état apprenant, journal JSON, journal-seances.md (écrit par script)
 └── scripts/
     ├── extract_memento.py    # PDF → Markdown + index ligne/page
     ├── coach.py              # CLI : doctor, cite, rule, items, verify, plan, session, record, next, report, program, words
@@ -347,7 +351,7 @@ ella-coach-francais/
 | Préférences | `scripts/validate_content.py` | Clés connues et réglables, valeurs dans les bornes, retours complets |
 | Citation d’une réponse | `scripts/coach.py verify` | Texte littéral + page justes ; échoue si aucune citation |
 | Logique déterministe | `scripts/test_coach.py` | Machine à états des niveaux, priorisation, reproductibilité des tirages, citation vérifiable pour les 59 règles |
-| Journal et récap | `scripts/test_coach.py` | Rattachement des items à la séance, chiffres du récap, deltas entre séances, temps hors pauses, couverture du programme |
+| Journal et récap | `scripts/test_coach.py` | Rattachement des items à la séance, chiffres du récap, deltas entre séances, temps hors pauses, couverture du programme, régénération de `journal-seances.md` |
 | Fidélité au PDF | revue humaine | Spot-check vs PDF pour règles critiques (6, 7, 14, 58…) |
 | Couverture d’exercices | `scripts/coach.py doctor` | Règles couvertes, volume d’items, alerte si moins de 3 items N3 |
 | Installation | `scripts/coach.py doctor` | Version de Python, PDF, extraction, index, banque, progression inscriptible, séance restée ouverte |
@@ -371,6 +375,7 @@ Commande de contrôle complète : `python3 scripts/validate_content.py && python
 ### Phase 2 — Coaching opérationnel
 - [x] Banque d’items pour le premier bloc (homophones 34–39, 36 items).
 - [x] Journal de séance, niveaux, récap et vue programme dans `progress/ella.json`.
+- [x] Journal Markdown parent (`progress/journal-seances.md`, D28).
 - [x] Séance de référence documentée + `coach.py doctor` pour la mise en route.
 - [ ] Étendre la banque aux homophones 40–46, puis aux accords 6–15.
 - [ ] Relecture spot-check fidélité vs PDF (règles critiques 6, 7, 14, 58…).
@@ -385,7 +390,7 @@ Commande de contrôle complète : `python3 scripts/validate_content.py && python
 
 ## 9. Décisions
 
-Toutes tranchées et consignées dans [`DECISIONS.md`](DECISIONS.md) : D1 premier bloc (homophones 34–39 outillés) · D2 Claude Code + CLI · D3 JSON local · D4 FR · D5 niveau 11e · D7 items rédigés puis validés mécaniquement · D8 nom produit · D9 difficulté N3 par défaut · D10 citation mot pour mot + page · D11 ton · D12 actions déterministes scriptées · D13 récap · D14 journalisation · D15 mot de motivation · D16 30 min · D17 ordre du récap · D18 encouragement d’ouverture · D19 format de la banque.
+Toutes tranchées et consignées dans [`DECISIONS.md`](DECISIONS.md) : D1 premier bloc (homophones 34–39 outillés) · D2 Claude Code + CLI · D3 JSON local · D4 FR · D5 niveau 11e · D7 items rédigés puis validés mécaniquement · D8 nom produit · D9 difficulté N3 par défaut · D10 citation mot pour mot + page · D11 ton · D12 actions déterministes scriptées · D13 récap · D14 journalisation · D15 mot de motivation · D16 30 min · D17 ordre du récap · D18 encouragement d’ouverture · D19 format de la banque · D28 journal Markdown des séances.
 
 Seule décision encore ouverte : **D6**, le diagnostic de texte libre, à reprendre une fois la banque d’items étendue.
 

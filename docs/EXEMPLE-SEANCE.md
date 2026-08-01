@@ -113,10 +113,12 @@ Le script vérifie que chaque citation est littérale et que la page est juste. 
 ## 6. Clôture et récap
 
 ```bash
-python3 scripts/coach.py session end
+python3 scripts/coach.py session end \
+  --recap "Leur devant verbe réglé ; la/l’a/là abordé ; 10/12 justes." \
+  --motivation tres
 ```
 
-Le script imprime d’abord le brief de motivation, puis les chiffres. Le coach écrit, **motivation en premier** :
+Le script imprime d’abord le brief de motivation, puis les chiffres, et régénère [`../progress/journal-seances.md`](../progress/journal-seances.md). Le coach écrit, **motivation en premier** :
 
 > Objectif de 30 minutes dépassé : 34 minutes au compteur, 12 questions, 10 justes. Le `leur` devant un verbe est réglé, et tu as rattrapé toute seule l’accord de `prêtés` — c’est exactement ce qui se joue à l’examen. En trois séances tu totalises 1 h 27 et 5 règles d’homophones sur les 59 du mémento : encore une règle solide et tu décroches le palier des 5 au niveau examen. Demain, 30 minutes sur `ces / ses` ou sur `on / ont`, à toi de choisir — et la série passe à 4 jours.
 >
@@ -142,6 +144,10 @@ Aucun message d’arrêt : elle ne répond plus après le huitième item. Le coa
 
 ```bash
 python3 scripts/coach.py session end
+# puis, une fois le message à Ella rédigé :
+python3 scripts/coach.py session journal --id 2026-08-01-1 \
+  --recap "Séance interrompue après 8 items sur leur/leurs." \
+  --motivation peu
 ```
 
 > Séance close à l’heure de son dernier item : 34 min d’inactivité, la durée mesurée reste donc juste.

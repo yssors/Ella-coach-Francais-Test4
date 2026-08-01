@@ -19,7 +19,16 @@ MEMENTO_DIR = ROOT / "content" / "memento"
 CITATIONS_PATH = MEMENTO_DIR / "citations.json"
 PROGRESS_PATH = ROOT / "progress" / "ella.json"
 PREFS_PATH = ROOT / "progress" / "preferences.json"
+JOURNAL_PATH = ROOT / "progress" / "journal-seances.md"
 EXERCISES_DIR = ROOT / "exercises"
+
+# Jugement du coach (LLM), enregistré puis intégré dans la colonne Analyse.
+MOTIVATION_KEYS = ("pas", "peu", "tres")
+MOTIVATION_LABELS = {
+    "pas": "pas motivée",
+    "peu": "peu motivée",
+    "tres": "très motivée",
+}
 
 ITEM_TYPES = ("choix", "completer", "corriger", "expliquer", "transformer", "dictee")
 
@@ -963,6 +972,146 @@ def format_duration(seconds: float) -> str:
         return f"{minutes} min" if rest < 30 else f"{minutes} min {rest} s"
     hours, minutes = divmod(minutes, 60)
     return f"{hours} h {minutes:02d}"
+
+
+def normalize_motivation(value: str) -> str:
+    """Accepte pas|peu|tres (accents et libellés longs tolérés)."""
+    raw = unicodedata.normalize("NFD", (value or "").strip().lower())
+    folded = "".join(ch for ch in raw if unicodedata.category(ch) != "Mn")
+    folded = folded.replace(" ", "").replace("_", "").replace("-", "")
+    aliases = {
+        "pas": "pas",
+        "pasmotivee": "pas",
+        "peu": "peu",
+        "peumotivee": "peu",
+        "tres": "tres",
+        "tresmotivee": "tres",
+    }
+    key = aliases.get(folded)
+    if key is None:
+        raise CoachError(
+            "Motivation invalide : attendu pas, peu ou tres"
+            f" (reçu « {value} »)"
+        )
+    return key
+
+
+def set_session_journal(
+    session: dict,
+    *,
+    recap: str | None = None,
+    motivation: str | None = None,
+) -> dict:
+    """Enregistre le texte LLM sur la séance (pour régénérer le MD)."""
+    if session.get("ended_at") is None:
+        raise CoachError(
+            f"Séance {session.get('id', '?')} encore ouverte —"
+            " la clôturer avant d’écrire le journal"
+        )
+    entry = dict(session.get("journal") or {})
+    if recap is not None:
+        entry["recap"] = recap.strip()
+    if motivation is not None:
+        entry["motivation"] = normalize_motivation(motivation)
+    if not entry:
+        raise CoachError("Indiquer au moins --recap ou --motivation")
+    session["journal"] = entry
+    return entry
+
+
+def _escape_md_cell(text: str) -> str:
+    return (text or "").replace("|", "\\|").replace("\n", " ").strip()
+
+
+def _format_clock(stamp: datetime | None) -> str:
+    if stamp is None:
+        return "—"
+    return stamp.strftime("%H:%M")
+
+
+def _session_elapsed_seconds(session: dict) -> float:
+    started = parse_iso(session.get("started_at"))
+    ended = parse_iso(session.get("ended_at"))
+    if started is None or ended is None:
+        return 0.0
+    return max(0.0, (ended - started).total_seconds())
+
+
+def build_session_analysis(session: dict, index: dict) -> str:
+    """Durée + éléments appris + motivation — composé par script."""
+    duration = format_duration(_session_elapsed_seconds(session))
+    rule_keys = sorted({item["rule"] for item in session.get("items", [])}, key=int)
+    if rule_keys:
+        nums = ", ".join(str(int(k)) for k in rule_keys)
+        titles = ", ".join(
+            (index.get("rules", {}).get(k, {}).get("title") or f"Règle {int(k)}")
+            for k in rule_keys
+        )
+        learned = f"Règles {nums} ({titles})"
+    else:
+        learned = "aucune règle"
+    motivation = (session.get("journal") or {}).get("motivation")
+    if motivation in MOTIVATION_LABELS:
+        mood = MOTIVATION_LABELS[motivation]
+    else:
+        mood = "motivation : à renseigner"
+    return f"{duration} ; {learned} ; {mood}"
+
+
+def session_journal_row(session: dict, index: dict) -> dict[str, str]:
+    started = parse_iso(session.get("started_at"))
+    ended = parse_iso(session.get("ended_at"))
+    journal = session.get("journal") or {}
+    recap = journal.get("recap") or "—"
+    return {
+        "date": started.strftime("%Y-%m-%d") if started else session.get("id", "—")[:10],
+        "debut": _format_clock(started),
+        "fin": _format_clock(ended),
+        "duree": format_duration(_session_elapsed_seconds(session)),
+        "recap": recap,
+        "analyse": build_session_analysis(session, index),
+    }
+
+
+def render_sessions_journal(state: dict, index: dict) -> str:
+    """Markdown du journal — régénéré entièrement depuis les séances closes."""
+    lines = [
+        "# Journal des séances — Ella",
+        "",
+        "> Fichier généré par `coach.py` à chaque clôture. Ne pas éditer à la main.",
+        "",
+        "| Date | Début | Fin | Durée | Récap | Analyse |",
+        "|------|-------|-----|-------|-------|---------|",
+    ]
+    closed = [s for s in state.get("sessions", []) if s.get("ended_at")]
+    closed.sort(key=lambda s: (s.get("started_at") or "", s.get("id") or ""))
+    if not closed:
+        lines.append("| — | — | — | — | Aucune séance close pour l’instant. | — |")
+    else:
+        for session in closed:
+            row = session_journal_row(session, index)
+            lines.append(
+                "| {date} | {debut} | {fin} | {duree} | {recap} | {analyse} |".format(
+                    date=_escape_md_cell(row["date"]),
+                    debut=_escape_md_cell(row["debut"]),
+                    fin=_escape_md_cell(row["fin"]),
+                    duree=_escape_md_cell(row["duree"]),
+                    recap=_escape_md_cell(row["recap"]),
+                    analyse=_escape_md_cell(row["analyse"]),
+                )
+            )
+    lines.append("")
+    return "\n".join(lines)
+
+
+def write_sessions_journal(
+    state: dict,
+    index: dict,
+    path: Path = JOURNAL_PATH,
+) -> Path:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(render_sessions_journal(state, index), encoding="utf-8")
+    return path
 
 
 def open_session(state: dict) -> dict | None:

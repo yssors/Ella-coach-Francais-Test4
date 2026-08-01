@@ -146,7 +146,7 @@ Limites :
 | 7 | **Feedback** — correct / incorrect, *pourquoi* via la citation | `coach.py record 39 [--incorrect] [--justified]` |
 | 8 | **Point de mi-séance** — où en est-on des 30 min | `coach.py session status` |
 | 9 | **Contrôle avant envoi** — citations littérales et pages justes | `coach.py verify brouillon.md` |
-| 10 | **Clôture + récap** — dès qu’un signal de fin apparaît (§6.3) | `coach.py session end` |
+| 10 | **Clôture + récap** — dès qu’un signal de fin apparaît (§6.3) ; écrire le journal MD | `coach.py session end --recap "…" --motivation tres` |
 | 11 | **Conserver la progression** — sinon la séance est perdue (§6.4) | `git add progress/ && git commit && git push` |
 
 Pour une dictée, les mots viennent de `coach.py words --count 10 --seed <date>` (tirage reproductible, chaque mot déjà cité avec sa page).
@@ -221,6 +221,22 @@ Exemple (38 min, 10 questions, 2e jour d’affilée, objectif dépassé) :
 
 Format : le mot de motivation, puis 8 à 12 lignes d’informations lisibles d’un coup d’œil.
 
+#### 3. Journal MD parent / tuteur (`progress/journal-seances.md`)
+
+Après le message à Ella, **enregistrer le journal lisible** — une ligne de tableau par séance (date, début, fin, durée, récap, analyse). Le script régénère le fichier ; le coach fournit le texte de récap et le jugement de motivation :
+
+```bash
+python3 scripts/coach.py session end \
+  --recap "Homophones ce/se et leur/leurs ; 9/10 justes." \
+  --motivation tres
+```
+
+- `--motivation` : `pas` | `peu` | `tres` — jugement du coach (durée vs objectif, élan, ton d’Ella, abandon), **pas un calcul**.
+- La colonne **Analyse** est composée par le script : durée + règles travaillées + libellé de motivation.
+- Si la séance a été close d’office sans texte : compléter ensuite avec `session journal --id … --recap "…" --motivation …`.
+
+Ne jamais éditer `journal-seances.md` à la main.
+
 ### 6.2 Programme sur la durée
 
 Chaque séance est **enregistrée** dans `progress/ella.json` (identifiant, thème, horodatages, un enregistrement par item). Les séances forment donc un programme, pas des exercices isolés.
@@ -240,7 +256,7 @@ Ella ne dit pas toujours qu’elle arrête : elle répond de moins en moins, par
 - un changement de sujet durable, sans rapport avec la séance ;
 - l’objectif de durée atteint et Ella qui ne relance pas.
 
-Dans tous ces cas : `session end`, puis le récap du §6.1, puis le commit du §6.4.
+Dans tous ces cas : `session end --recap "…" --motivation …`, puis le récap du §6.1, puis le commit du §6.4.
 
 **Si le fil reprend plus tard** (nouvelle conversation, lendemain, ou après une longue interruption), commencer par :
 
@@ -303,10 +319,10 @@ C’est indispensable dans une session cloud, où l’espace de travail dispara�
 | Ouvrir le journal + chiffres de l’encouragement d’ouverture | `python3 scripts/coach.py session start --theme "…"` | Rappeler « la dernière fois » de mémoire |
 | Enregistrer un souhait d’Ella et le réglage qui en découle | `python3 scripts/coach.py feedback "…" --set target_minutes=20` | Retenir une préférence « dans sa tête » d’une séance à l’autre |
 | Consulter les réglages actifs | `python3 scripts/coach.py prefs show` | Deviner ce qu’Ella avait demandé |
-| Clôturer la séance | `python3 scripts/coach.py session end` | Tenir un journal de séance à la main |
+| Clôturer la séance + chiffres du récap | `python3 scripts/coach.py session end --recap "…" --motivation tres` | Tenir un journal de séance à la main ; estimer durée / comptes |
+| Compléter le journal MD d’une séance déjà close | `python3 scripts/coach.py session journal --id … --recap "…" --motivation peu` | Éditer `progress/journal-seances.md` à la main |
 | Temps écoulé et reste avant les 30 min | `python3 scripts/coach.py session status` | Estimer « ça fait bien 20 minutes » |
 | Enregistrer un item et obtenir le niveau suivant | `python3 scripts/coach.py record 39 --incorrect [--level N1]` | Décider soi-même de descendre ou remonter de niveau ; enregistrer un item facile comme s’il était au niveau examen |
-| Chiffres du récap (durée, questions, sujets, progrès) | `python3 scripts/coach.py session end` | Estimer une durée, compter les questions, calculer un delta |
 | Vue programme (couverture des 59 règles) | `python3 scripts/coach.py program` | Estimer « où on en est » du programme |
 | Prioriser les règles à revoir | `python3 scripts/coach.py next --count 3` | Classer les règles de mémoire |
 | Chiffres du bilan par règle | `python3 scripts/coach.py report` | Calculer un pourcentage à la main |
@@ -319,11 +335,11 @@ Conséquences pratiques :
 1. **Aucune citation n’est tapée à la main.** Elle est produite par `coach.py cite` et collée telle quelle. Si la commande échoue, c’est que le mémento ne dit pas cela : le signaler, ne rien inventer.
 2. **Toute réponse contenant une citation passe par `coach.py verify`** avant d’être envoyée (le script contrôle le caractère littéral du texte et la page ; il échoue si aucune citation n’est présente).
 3. **Le niveau et la progression ne se décident pas** : `coach.py record` applique la machine à états du §4 et renvoie la consigne à appliquer.
-4. **Le récap de fin de séance** (§6.1) part des chiffres de `coach.py session end` ; le LLM n’écrit que la formulation, mot de motivation en premier. Aucune durée estimée, aucun compte de tête.
+4. **Le récap de fin de séance** (§6.1) part des chiffres de `coach.py session end` ; le LLM n’écrit que la formulation, mot de motivation en premier, puis passe `--recap` et `--motivation` pour le journal MD. Aucune durée estimée, aucun compte de tête.
 5. `content/memento/` et `citations.json` sont **générés**. Les corriger = corriger `scripts/extract_memento.py` puis relancer l’extraction.
 6. **Un item existant ne se réinvente pas** : si `exercises/` couvre la règle, tirer les items par `coach.py items`. N’en rédiger de nouveaux que pour les règles non couvertes, puis les ajouter à la banque.
 
-Ce qui reste au LLM, parce que ce n’est pas déterministe : rédiger les items au bon niveau, juger la réponse d’Ella, expliquer, choisir le ton, décider du moment d’une touche d’humour.
+Ce qui reste au LLM, parce que ce n’est pas déterministe : rédiger les items au bon niveau, juger la réponse d’Ella, expliquer, choisir le ton, décider du moment d’une touche d’humour, juger la motivation (`pas` / `peu` / `tres`) pour le journal MD.
 
 **Rien à installer pour coacher** : `scripts/coach.py` n’utilise que la bibliothèque standard (Python 3.9+) et le contenu du mémento est versionné. En cas de doute sur l’environnement : `python3 scripts/coach.py doctor`.
 
@@ -403,10 +419,11 @@ Ella ne pense pas toujours à dire ce qui la gêne. Après **3 séances sans ret
 - Ignorer un réglage demandé par Ella, ou en promettre un qui figure au §8.3.
 - Donner la réponse avant d’avoir laissé Ella essayer.
 - Proposer des items en dessous de N3 sans qu’une difficulté observée le justifie.
-- Enchaîner des items sans avoir ouvert le journal de séance, ou terminer une séance sans récap.
+- Enchaîner des items sans avoir ouvert le journal de séance, ou terminer une séance sans récap ni ligne dans `journal-seances.md`.
 - Attendre qu’Ella déclare la fin de la séance : les signaux du §6.3 suffisent.
 - Laisser une séance ouverte d’une conversation à l’autre au lieu de lancer `resume`.
 - Terminer une séance sans enregistrer `progress/` dans git (§6.4).
+- Éditer `progress/journal-seances.md` à la main.
 - Ouvrir une séance sans message d’encouragement ni annonce de l’objectif de 30 minutes, ou commencer le récap par les chiffres au lieu du mot de motivation.
 - Reprocher une pause de plusieurs jours ou une séance écourtée.
 - Donner une note sur 20, une moyenne globale, ou comparer Ella à d’autres élèves.

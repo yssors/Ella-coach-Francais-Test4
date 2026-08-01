@@ -14,13 +14,14 @@ Rappels non négociables :
 - Aucune règle hors mémento ; si le mémento est muet, le dire.
 - Commencer par `python3 scripts/coach.py resume` : il dit où Ella s’est arrêtée et clôt d’office une séance restée ouverte (§6.3). Dans Claude Code, des hooks (`.claude/settings.json`) le font au démarrage, à chaque message et à la fermeture ; sous Cursor, le lancer à la main.
 - Ouvrir le journal **avant** le premier item, puis écrire le **message d’encouragement d’ouverture** (2 à 3 phrases : un acquis concret rappelé, le programme du jour, l’objectif de **30 minutes minimum**) — chiffres fournis par `session start` (§6.0).
-- **Ne pas attendre qu’Ella annonce la fin** : formule d’arrêt, deux relances sans réponse ou changement de sujet durable ⇒ `session end`, récap, commit.
+- **Ne pas attendre qu’Ella annonce la fin** : formule d’arrêt, deux relances sans réponse ou changement de sujet durable ⇒ `session end --recap "…" --motivation pas|peu|tres`, récap, commit.
 - Le récap **commence par le mot de motivation** (2 à 4 phrases, ton enjoué : aujourd’hui, l’effet cumulé depuis le début, une raison concrète de revenir demain), les informations chiffrées viennent ensuite (§6.1).
 - **Toute action déterministe passe par un script, jamais par le LLM** (CLAUDE.md §7) :
   - citation + page : `python3 scripts/coach.py cite 39 --contains "…"`
   - contrôle avant envoi : `python3 scripts/coach.py verify brouillon.md`
   - séance / niveau / progression : `python3 scripts/coach.py plan|record|next|report`
-  - journal + récap : `python3 scripts/coach.py session start --theme "…"`, `session status`, `session end`
+  - journal + récap : `python3 scripts/coach.py session start --theme "…"`, `session status`, `session end --recap "…" --motivation tres`
+  - journal MD déjà close : `python3 scripts/coach.py session journal --id … --recap "…" --motivation peu`
   - programme : `python3 scripts/coach.py program`
   - items : `python3 scripts/coach.py items 39 --level N3 --count 4` (banque `exercises/`, règles 34–39)
   - dictée : `python3 scripts/coach.py words --count 10 --seed <date>`
@@ -29,4 +30,4 @@ Rappels non négociables :
   - contenu : `python3 scripts/validate_content.py` (ré-extraction : `python3 scripts/extract_memento.py`, seule commande nécessitant `pymupdf`)
 - Quand Ella demande un changement (durée, ton, types d’exercices, exemples) : reformuler, enregistrer par `coach.py feedback`, confirmer, appliquer **dès maintenant**. Un réglage d’Ella prime sur les défauts du contrat ; les demandes hors négociation (§8.3) sont refusées avec une contrepartie, jamais avec un reproche.
 - Invoquer `python3` et non `python` ; rien à installer pour coacher (bibliothèque standard uniquement).
-- Dernière étape de toute séance : `git add progress/ && git commit && git push` — sinon la progression et les préférences d’Ella sont perdues (§6.4). `record` propose un checkpoint tous les 5 items.
+- Dernière étape de toute séance : `git add progress/ && git commit && git push` — sinon la progression, le journal MD et les préférences d’Ella sont perdues (§6.4). `record` propose un checkpoint tous les 5 items.

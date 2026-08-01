@@ -685,5 +685,89 @@ class SessionTests(unittest.TestCase):
         self.assertEqual(lib.format_duration(75 * 60), "1 h 15")
 
 
+class JournalMarkdownTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.index = lib.load_index()
+
+    def setUp(self) -> None:
+        self.state = lib.blank_state()
+
+    def _closed_session(self) -> dict:
+        lib.start_session(self.state, theme="homophones")
+        session = lib.open_session(self.state)
+        session["started_at"] = "2026-08-01T16:00:00+00:00"
+        lib.record_attempt(self.state, "36", True, True)
+        lib.record_attempt(self.state, "39", True, True)
+        session["items"][0]["at"] = "2026-08-01T16:10:00+00:00"
+        session["items"][1]["at"] = "2026-08-01T16:20:00+00:00"
+        lib.end_session(self.state)
+        session["ended_at"] = "2026-08-01T16:38:00+00:00"
+        return session
+
+    def test_analysis_marks_motivation_as_pending_without_journal(self) -> None:
+        session = self._closed_session()
+        analysis = lib.build_session_analysis(session, self.index)
+        self.assertIn("38 min", analysis)
+        self.assertIn("Règles 36, 39", analysis)
+        self.assertIn("motivation : à renseigner", analysis)
+
+    def test_analysis_embeds_motivation_label(self) -> None:
+        session = self._closed_session()
+        lib.set_session_journal(session, recap="Bon travail sur ce/se.", motivation="tres")
+        analysis = lib.build_session_analysis(session, self.index)
+        self.assertIn("très motivée", analysis)
+        self.assertNotIn("à renseigner", analysis)
+
+    def test_invalid_motivation_is_rejected(self) -> None:
+        session = self._closed_session()
+        with self.assertRaises(lib.CoachError):
+            lib.set_session_journal(session, motivation="super")
+
+    def test_journal_escapes_pipes_in_recap(self) -> None:
+        session = self._closed_session()
+        lib.set_session_journal(session, recap="A | B", motivation="peu")
+        md = lib.render_sessions_journal(self.state, self.index)
+        self.assertIn("A \\| B", md)
+        self.assertIn("peu motivée", md)
+
+    def test_journal_regeneration_is_idempotent(self) -> None:
+        session = self._closed_session()
+        lib.set_session_journal(session, recap="Premier passage", motivation="pas")
+        first = lib.render_sessions_journal(self.state, self.index)
+        second = lib.render_sessions_journal(self.state, self.index)
+        self.assertEqual(first, second)
+        self.assertEqual(first.count("| 2026-08-01 |"), 1)
+
+    def test_journal_update_fills_recap_after_autoclose(self) -> None:
+        session = self._closed_session()
+        md_pending = lib.render_sessions_journal(self.state, self.index)
+        self.assertIn("| — |", md_pending)
+        self.assertIn("motivation : à renseigner", md_pending)
+
+        lib.set_session_journal(
+            session,
+            recap="Reprise après abandon",
+            motivation="peu",
+        )
+        md = lib.render_sessions_journal(self.state, self.index)
+        self.assertIn("Reprise après abandon", md)
+        self.assertIn("peu motivée", md)
+        self.assertNotIn("motivation : à renseigner", md)
+
+    def test_write_sessions_journal_creates_file(self) -> None:
+        import tempfile
+
+        session = self._closed_session()
+        lib.set_session_journal(session, recap="Écriture fichier", motivation="tres")
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "journal-seances.md"
+            written = lib.write_sessions_journal(self.state, self.index, path)
+            self.assertTrue(written.exists())
+            text = written.read_text(encoding="utf-8")
+            self.assertTrue(text.startswith("# Journal des séances — Ella"))
+            self.assertIn("Écriture fichier", text)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

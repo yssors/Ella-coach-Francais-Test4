@@ -3,7 +3,9 @@
 `ella.json` porte deux choses :
 
 - `rules` — état par règle : tentatives, réussites, séries, niveau courant.
-- `sessions` — **journal des séances** : identifiant, thème, horodatages, objectif de durée, et un enregistrement par item (règle, juste/faux, justifié, heure, niveau avant/après). C’est ce journal qui rend le récap calculable : temps par sujet, nombre de questions, progrès de la séance.
+- `sessions` — **journal des séances** : identifiant, thème, horodatages, objectif de durée, et un enregistrement par item (règle, juste/faux, justifié, heure, niveau avant/après). C’est ce journal qui rend le récap calculable : temps par sujet, nombre de questions, progrès de la séance. Chaque séance close peut aussi porter `journal` (`recap`, `motivation`) pour le tableau lisible.
+
+`journal-seances.md` — **tableau Markdown** (date, début, fin, durée, récap, analyse), régénéré par script à chaque clôture. Ne pas l’éditer à la main.
 
 `preferences.json` porte la **personnalisation demandée par Ella** :
 
@@ -15,7 +17,8 @@
 ```bash
 python3 scripts/coach.py session start --theme "homophones"   # ouvre le journal
 python3 scripts/coach.py record 39 --incorrect                # enregistre un item, calcule le niveau
-python3 scripts/coach.py session end                          # clôture + chiffres du récap
+python3 scripts/coach.py session end --recap "…" --motivation tres  # clôture + chiffres + journal MD
+python3 scripts/coach.py session journal --id … --recap "…" --motivation peu  # compléter après autoclose
 python3 scripts/coach.py program                              # couverture des 59 règles
 python3 scripts/coach.py next --count 3                       # règles à revoir en priorité
 python3 scripts/coach.py report                               # chiffres du bilan par règle

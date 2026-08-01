@@ -151,7 +151,13 @@ def cmd_record(args: argparse.Namespace) -> int:
     prefs = lib.load_prefs(args.prefs)
     rule = lib.get_rule(index, args.rule)
     correct = not args.incorrect
-    result = lib.record_attempt(state, args.rule, correct, justified=args.justified and correct)
+    result = lib.record_attempt(
+        state,
+        args.rule,
+        correct,
+        justified=args.justified and correct,
+        item_level=args.level,
+    )
     if not args.dry_run:
         lib.save_progress(state, args.progress)
 
@@ -161,7 +167,10 @@ def cmd_record(args: argparse.Namespace) -> int:
         verdict += " (justifié)"
     print(f"{rule['ref']} — {rule['title']}")
     print(f"  résultat   : {verdict}")
-    print(f"  cumul      : {st['correct']}/{st['attempts']} — série {st['streak']}, erreurs {st['error_streak']}")
+    n3 = st["by_level"]["N3"]
+    print(f"  item        : niveau {result['item_level']}")
+    print(f"  cumul      : {st['correct']}/{st['attempts']} — série {st['streak']},"
+          f" erreurs {st['error_streak']} ; dont N3 : {n3['correct']}/{n3['attempts']}")
     if result["level"] != result["previous_level"]:
         print(f"  niveau     : {result['previous_level']} → {lib.LEVEL_LABELS[result['level']]}")
     else:
@@ -344,6 +353,11 @@ def _print_recap(data: dict, prefs: dict | None = None, state: dict | None = Non
 
     accuracy = "—" if data["accuracy"] is None else f"{data['accuracy']:.0%}"
     print(f"Récap — séance {data['session']}" + (f" ({data['theme']})" if data["theme"] else ""))
+    if data.get("source"):
+        print(f"  provenance    : {data['source']}"
+              + (" — séance close d’office" if data["ended_by"] == "auto" else ""))
+    if data.get("note"):
+        print(f"  contexte      : {data['note']}")
     goal = "atteint" if data["target_reached"] else "non atteint"
     print(f"  durée         : {lib.format_duration(data['elapsed_seconds'])}"
           f" (temps actif {lib.format_duration(data['active_seconds'])})"
@@ -1017,6 +1031,11 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_record = sub.add_parser("record", help="Enregistrer un item et calculer le niveau suivant")
     p_record.add_argument("rule")
+    p_record.add_argument(
+        "--level",
+        choices=lib.LEVELS,
+        help="Niveau réel de l’item (défaut : le niveau visé pour la règle)",
+    )
     p_record.add_argument("--incorrect", action="store_true", help="Réponse fausse")
     p_record.add_argument("--justified", action="store_true", help="Réponse justifiée par la règle")
     p_record.add_argument("--dry-run", action="store_true")

@@ -350,6 +350,46 @@ class ProgressTests(unittest.TestCase):
             result = self.record(correct=True, justified=True)
         self.assertEqual(result["level"], "N3")
 
+    def test_easy_items_never_prove_exam_level(self) -> None:
+        for _ in range(6):
+            result = lib.record_attempt(self.state, "01", True, True, item_level="N1")
+        st = result["stats"]
+        self.assertEqual(st["by_level"]["N1"], {"attempts": 6, "correct": 6})
+        self.assertEqual(st["by_level"]["N3"], {"attempts": 0, "correct": 0})
+        self.assertEqual(lib.mastery(st), 1.0)
+        self.assertFalse(lib.is_solid(st), "6 items N1 réussis ne valent pas le niveau examen")
+        self.assertIn("ne prouve rien", result["directive"])
+        report = lib.report(self.index, self.state)
+        self.assertEqual(report["solid"], [])
+        self.assertEqual([row["rule"] for row in report["weakest"]], ["01"])
+
+    def test_easy_items_do_not_promote_a_lowered_rule(self) -> None:
+        for _ in range(3):
+            self.record(correct=False)  # descend en N1
+        self.assertEqual(self.state["rules"]["39"]["level"], "N1")
+        # Réussir en N1 quand la règle est visée en N1 fait bien remonter.
+        lib.record_attempt(self.state, "39", True, True, item_level="N1")
+        result = lib.record_attempt(self.state, "39", True, True, item_level="N1")
+        self.assertEqual(result["level"], "N2")
+        # Mais une fois en N2, des items N1 ne comptent plus.
+        for _ in range(4):
+            result = lib.record_attempt(self.state, "39", True, True, item_level="N1")
+        self.assertEqual(result["level"], "N2")
+
+    def test_solid_requires_three_exam_items_at_eighty_percent(self) -> None:
+        for _ in range(2):
+            result = lib.record_attempt(self.state, "39", True, True, item_level="N3")
+        self.assertFalse(lib.is_solid(result["stats"]), "2 items N3 : pas encore concluant")
+        result = lib.record_attempt(self.state, "39", True, True, item_level="N3")
+        self.assertTrue(lib.is_solid(result["stats"]))
+        result = lib.record_attempt(self.state, "39", False, False, item_level="N3")
+        self.assertEqual(lib.mastery_at(result["stats"], "N3"), 0.75)
+        self.assertFalse(lib.is_solid(result["stats"]))
+
+    def test_unknown_item_level_is_refused(self) -> None:
+        with self.assertRaises(lib.CoachError):
+            lib.record_attempt(self.state, "39", True, True, item_level="N9")
+
     def test_weak_rules_come_first(self) -> None:
         self.record(correct=False, rule="39")
         self.record(correct=False, rule="39")

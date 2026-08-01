@@ -782,6 +782,9 @@ def blank_rule_state() -> dict:
         "justified_streak": 0,
         "level": DEFAULT_LEVEL,
         "last_seen": None,
+        # Réussir des items faciles ne prouve rien du niveau examen : on compte
+        # séparément ce qui a été réussi à chaque niveau.
+        "by_level": {level: {"attempts": 0, "correct": 0} for level in LEVELS},
     }
 
 
@@ -810,26 +813,71 @@ def _level_up(level: str) -> str:
     return LEVELS[idx]
 
 
-def record_attempt(state: dict, rule_id: str | int, correct: bool, justified: bool) -> dict:
+def mastery_at(st: dict, level: str) -> float | None:
+    counts = st.get("by_level", {}).get(level)
+    if not counts or not counts["attempts"]:
+        return None
+    return counts["correct"] / counts["attempts"]
+
+
+def is_solid(st: dict) -> bool:
+    """Acquis *au niveau examen* : exige des réussites sur des items N3.
+
+    Sans cette condition, une série de questions faciles suffirait à déclarer une
+    règle maîtrisée — ce qui fausserait les jalons et le programme.
+    """
+    if st.get("level") != "N3":
+        return False
+    counts = st.get("by_level", {}).get("N3", {})
+    if counts.get("attempts", 0) < 3:
+        return False
+    return (mastery_at(st, "N3") or 0) >= 0.8
+
+
+def record_attempt(
+    state: dict,
+    rule_id: str | int,
+    correct: bool,
+    justified: bool,
+    item_level: str | None = None,
+) -> dict:
     """Apply one item result. Returns {level, previous_level, directive, stats}."""
     key = rule_key(rule_id)
     rules = state.setdefault("rules", {})
     st = {**blank_rule_state(), **rules.get(key, {})}
+    st.setdefault("by_level", {level: {"attempts": 0, "correct": 0} for level in LEVELS})
     previous = st["level"]
+
+    if item_level is None:
+        item_level = st["level"]
+    if item_level not in LEVELS:
+        raise CoachError(f"Niveau d’item inconnu : {item_level}. Attendu : {', '.join(LEVELS)}")
 
     stamp = now_iso()
     st["attempts"] += 1
     st["last_seen"] = stamp
+    counts = st["by_level"].setdefault(item_level, {"attempts": 0, "correct": 0})
+    counts["attempts"] += 1
+
+    below_target = LEVELS.index(item_level) < LEVELS.index(st["level"])
 
     if correct:
         st["correct"] += 1
         st["streak"] += 1
         st["error_streak"] = 0
-        st["justified_streak"] = st["justified_streak"] + 1 if justified else 0
+        counts["correct"] += 1
+        counts_toward_promotion = justified and not below_target
+        st["justified_streak"] = st["justified_streak"] + 1 if counts_toward_promotion else 0
         if not justified:
             directive = (
                 "Réponse juste mais non justifiée : demande la règle et le test de "
                 "vérification avant de valider. Le niveau ne remonte pas."
+            )
+        elif below_target:
+            directive = (
+                f"Juste, mais l’item était en {item_level} alors que la règle est visée en "
+                f"{st['level']} : cela ne prouve rien du niveau examen et ne fait pas monter "
+                f"le compteur. Repasse en {st['level']}."
             )
         elif st["justified_streak"] >= 2 and st["level"] != "N3":
             st["level"] = _level_up(st["level"])
@@ -870,6 +918,7 @@ def record_attempt(state: dict, rule_id: str | int, correct: bool, justified: bo
                 "correct": correct,
                 "justified": bool(justified and correct),
                 "at": stamp,
+                "item_level": item_level,
                 "level_before": previous,
                 "level_after": st["level"],
             }
@@ -878,6 +927,7 @@ def record_attempt(state: dict, rule_id: str | int, correct: bool, justified: bo
     return {
         "rule": key,
         "level": st["level"],
+        "item_level": item_level,
         "previous_level": previous,
         "directive": directive,
         "stats": st,
@@ -998,7 +1048,7 @@ def opening_brief(
         for key in last["rules"]:
             st = {**blank_rule_state(), **state.get("rules", {}).get(key, {})}
             score = mastery(st)
-            if (score or 0) < 0.8 or st["level"] != "N3":
+            if not is_solid(st):
                 carry_over.append(
                     {
                         "rule": key,
@@ -1215,12 +1265,12 @@ def session_recap(index: dict, state: dict, session_id: str | None = None) -> di
     revisit = [
         t
         for t in topics
-        if (t["mastery_after"] or 0) < 0.8 or t["level_after"] != "N3"
+        if not is_solid({**blank_rule_state(), **state.get("rules", {}).get(t["rule"], {})})
     ]
     rules_at_n3 = sum(
         1
         for st in state.get("rules", {}).values()
-        if st.get("level") == "N3" and (mastery({**blank_rule_state(), **st}) or 0) >= 0.8
+        if is_solid({**blank_rule_state(), **st})
     )
     total_items = sum(len(s["items"]) for s in state.get("sessions", []))
     streak = day_streak(state)
@@ -1262,6 +1312,9 @@ def session_recap(index: dict, state: dict, session_id: str | None = None) -> di
     return {
         "session": session["id"],
         "theme": session.get("theme"),
+        "note": session.get("note"),
+        "source": session.get("source"),
+        "ended_by": session.get("ended_by", "manuel"),
         "elapsed_seconds": round(elapsed),
         "active_seconds": round(active),
         "target_minutes": target_minutes,
@@ -1353,7 +1406,7 @@ def resume(index: dict, state: dict, prefs: dict | None = None) -> dict:
             "level": st["level"],
             "mastery": mastery(st),
             "items_on_that_rule": sum(1 for item in last["items"] if item["rule"] == key),
-            "finished": (mastery(st) or 0) >= 0.8 and st["level"] == "N3",
+            "finished": is_solid(st),
         }
 
     return {
@@ -1384,9 +1437,7 @@ def program_view(index: dict, state: dict) -> dict:
     rules = state.get("rules", {})
     seen = {key for key, st in rules.items() if st.get("attempts")}
     solid = {
-        key
-        for key, st in rules.items()
-        if st.get("level") == "N3" and (mastery({**blank_rule_state(), **st}) or 0) >= 0.8
+        key for key, st in rules.items() if is_solid({**blank_rule_state(), **st})
     }
 
     by_section = []
@@ -1495,15 +1546,17 @@ def report(index: dict, state: dict) -> dict:
             "level": st.get("level", DEFAULT_LEVEL),
             "attempts": st.get("attempts", 0),
             "mastery": mastery({**blank_rule_state(), **st}),
+            "mastery_n3": mastery_at({**blank_rule_state(), **st}, "N3"),
+            "solid": is_solid({**blank_rule_state(), **st}),
         }
         for key, st in sorted(rules.items())
         if st.get("attempts")
     ]
     weak = sorted(
-        (r for r in seen if (r["mastery"] or 0.0) < 0.8 or r["level"] != "N3"),
+        (r for r in seen if not r["solid"]),
         key=lambda r: (r["mastery"] or 0.0, int(r["rule"])),
     )[:3]
-    solid = [r for r in seen if (r["mastery"] or 0.0) >= 0.8 and r["level"] == "N3"]
+    solid = [r for r in seen if r["solid"]]
     levels = [r["level"] for r in seen] or [DEFAULT_LEVEL]
     reached = LEVELS[min(LEVELS.index(lvl) for lvl in levels)]
     return {

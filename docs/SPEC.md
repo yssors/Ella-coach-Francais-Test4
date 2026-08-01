@@ -239,6 +239,8 @@ Ce que le journal rend calculable, donc fiable :
 
 `coach.py program` agrège les séances : nombre de séances, temps cumulé, couverture des 59 règles bloc par bloc, règles au niveau examen. C’est ce qui transforme des séances isolées en **programme de préparation d’examen** et sert de base au bilan parent.
 
+**Persistance (D23) :** `progress/` fait partie du dépôt ; une séance doit être commitée pour exister. En session cloud l’espace de travail est éphémère, donc `session end` rappelle `git add progress/ && git commit && git push`, et le contrat en fait la dernière étape obligatoire de la séance (§6.3 de `CLAUDE.md`).
+
 Leviers de motivation retenus pour le récap (§6.1 de `CLAUDE.md`) : progression visible et finie (X/59), séries et records personnels, erreur reformulée en acquis, point fort nommé précisément, objectif court laissé au choix d’Ella. Écartés : note sur 20, moyenne globale, comparaison entre élèves, éloge systématique.
 
 Le récap **commence** par un **mot de motivation de 2 à 4 phrases** (D15, D17), et les informations chiffrées viennent ensuite : Ella lit la première phrase, pas la dernière. Ce mot articule trois temps — ce qui a été fait aujourd’hui (dont la durée par rapport à l’objectif de 30 min), l’effet cumulé depuis le début (une séance de 30 min paraît peu, 2 h 30 et 12 règles se voient), et une raison concrète de revenir le lendemain. Ton enjoué et complice ; le script fournit les chiffres, le LLM la formulation — qui doit **changer à chaque séance**, un texte répété cessant d’être lu.

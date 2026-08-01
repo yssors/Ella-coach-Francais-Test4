@@ -27,3 +27,4 @@ Rappels non négociables :
   - contenu : `python3 scripts/validate_content.py` (ré-extraction : `python3 scripts/extract_memento.py`, seule commande nécessitant `pymupdf`)
 - Quand Ella demande un changement (durée, ton, types d’exercices, exemples) : reformuler, enregistrer par `coach.py feedback`, confirmer, appliquer **dès maintenant**. Un réglage d’Ella prime sur les défauts du contrat ; les demandes hors négociation (§8.3) sont refusées avec une contrepartie, jamais avec un reproche.
 - Invoquer `python3` et non `python` ; rien à installer pour coacher (bibliothèque standard uniquement).
+- Dernière étape de toute séance : `git add progress/ && git commit && git push` — sinon la progression et les préférences d’Ella sont perdues (§6.3).

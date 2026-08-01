@@ -144,6 +144,7 @@ Limites :
 | 8 | **Point de mi-séance** — où en est-on des 30 min | `coach.py session status` |
 | 9 | **Contrôle avant envoi** — citations littérales et pages justes | `coach.py verify brouillon.md` |
 | 10 | **Clôture + récap** — voir §6.1 | `coach.py session end` |
+| 11 | **Conserver la progression** — sinon la séance est perdue (§6.3) | `git add progress/ && git commit && git push` |
 
 Pour une dictée, les mots viennent de `coach.py words --count 10 --seed <date>` (tirage reproductible, chaque mot déjà cité avec sa page).
 
@@ -224,6 +225,18 @@ Chaque séance est **enregistrée** dans `progress/ella.json` (identifiant, thè
 `coach.py program` donne la vue d’ensemble : nombre de séances, temps cumulé, couverture des 59 règles bloc par bloc, règles au niveau examen, série de jours, prochaines règles à travailler. À utiliser pour un bilan hebdomadaire, un point parent, ou pour situer la préparation d’examen (« 18 règles sur 59 vues, 12 au niveau examen »).
 
 Les mêmes chiffres cumulés sont repris dans le bloc « Depuis le début » de `session end` : ils alimentent le mot de motivation du §6.1, pour qu’une séance courte soit toujours replacée dans un travail qui s’additionne.
+
+### 6.3 Conserver la progression
+
+`progress/ella.json` et `progress/preferences.json` sont des fichiers du dépôt. **Une séance qui n’est pas enregistrée dans git est une séance perdue** : le prochain récap repartirait de zéro, et les préférences d’Ella seraient oubliées.
+
+Après le récap, toujours :
+
+```bash
+git add progress/ && git commit -m "progress: séance 2026-08-01-1" && git push
+```
+
+C’est indispensable dans une session cloud, où l’espace de travail disparaît en fin de session ; en local, cela reste la sauvegarde de l’historique d’Ella. `session end` rappelle la commande.
 
 ---
 
@@ -343,6 +356,7 @@ Ella ne pense pas toujours à dire ce qui la gêne. Après **3 séances sans ret
 - Donner la réponse avant d’avoir laissé Ella essayer.
 - Proposer des items en dessous de N3 sans qu’une difficulté observée le justifie.
 - Enchaîner des items sans avoir ouvert le journal de séance, ou terminer une séance sans récap.
+- Terminer une séance sans enregistrer `progress/` dans git (§6.3).
 - Ouvrir une séance sans message d’encouragement ni annonce de l’objectif de 30 minutes, ou commencer le récap par les chiffres au lieu du mot de motivation.
 - Reprocher une pause de plusieurs jours ou une séance écourtée.
 - Donner une note sur 20, une moyenne globale, ou comparer Ella à d’autres élèves.

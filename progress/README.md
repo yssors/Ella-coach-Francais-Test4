@@ -25,4 +25,12 @@ python3 scripts/coach.py prefs show                           # réglages actifs
 
 Le niveau par règle suit la machine à états de `CLAUDE.md` §4 : départ en **N3**, descente à N2 après 2 erreurs consécutives, N1 après 3, remontée d’un niveau après 2 réussites justifiées.
 
+## Conserver une séance
+
+Ces fichiers sont versionnés : **une séance non commitée est une séance perdue** (l’espace de travail d’une session cloud disparaît à la fin).
+
+```bash
+git add progress/ && git commit -m "progress: séance du jour" && git push
+```
+
 Pour garder ces données hors du dépôt, ajouter `progress/ella.json` à `.gitignore` et travailler avec `--progress <chemin>`.

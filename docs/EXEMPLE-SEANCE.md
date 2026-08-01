@@ -133,6 +133,14 @@ Le script imprime d’abord le brief de motivation, puis les chiffres. Le coach 
 > - 3 jours consécutifs
 > - à revoir la prochaine fois : Règle 38 (80 %)
 
+## 7. Conserver la séance
+
+```bash
+git add progress/ && git commit -m "progress: séance 2026-08-01-1" && git push
+```
+
+Sans cela, la progression et les préférences d’Ella disparaissent : le prochain récap repartirait de zéro.
+
 ---
 
 ## Ce que le coach n’a pas fait à la main

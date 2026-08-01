@@ -31,7 +31,10 @@ python3 scripts/coach.py items 39 --level N3 --count 4
 python3 scripts/coach.py record 39 --justified        # après chaque item
 python3 scripts/coach.py session status               # à mi-séance
 python3 scripts/coach.py session end                  # récap
+git add progress/ && git commit -m "progress: séance du jour" && git push
 ```
+
+Le dernier pas compte : `progress/` contient la progression et les préférences d’Ella. **Une séance non commitée est une séance perdue** — indispensable en session cloud, où l’espace de travail disparaît à la fin.
 
 Séance complète, commande par commande et message par message : [`docs/EXEMPLE-SEANCE.md`](docs/EXEMPLE-SEANCE.md).
 

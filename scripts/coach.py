@@ -413,6 +413,10 @@ def _print_recap(data: dict, prefs: dict | None = None, state: dict | None = Non
     print("#   3. un point fort nommé précisément, une erreur devenue acquis")
     print("#   4. jalon /59, séries, et l’objectif suivant au choix entre deux règles")
     print("# Les chiffres ne sont ni recalculés ni arrondis autrement que par le script.")
+    print("#")
+    print("# Puis conserver la progression, sinon la séance sera perdue (§6.3) :")
+    print("#   git add progress/ && git commit -m \"progress: séance"
+          f" {data['session']}\" && git push")
 
 
 def cmd_session(args: argparse.Namespace) -> int:

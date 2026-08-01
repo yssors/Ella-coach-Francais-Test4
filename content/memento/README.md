@@ -9,14 +9,18 @@
 | `rules/NN-*.md` | Une règle = un fichier (contexte ciblé) |
 | `mots-a-savoir.md` | Lexique |
 | `mnemoniques.md` | Trucs mnémotechniques |
+| `citations.json` | Index généré : ligne → page du livret (citations scriptées) |
 | `../source/memento_2021.pdf` | PDF original (autorité) |
 
 ## Régénération
 
 ```bash
-pip install pymupdf
+pip install -r scripts/requirements.txt
 python scripts/extract_memento.py
 ```
 
-Ne pas éditer manuellement le fond des règles sans relecture vs PDF :
-toute correction de fond doit rester fidèle au mémento.
+Fichiers **générés** : ne pas les éditer à la main. Toute correction de fond
+passe par le script ou par une relecture vs PDF, et doit rester fidèle au mémento.
+
+Les citations ne se recopient pas à la main : utiliser
+`python scripts/coach.py cite <règle> --contains "<texte>"`.

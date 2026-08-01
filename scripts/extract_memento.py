@@ -7,10 +7,12 @@ Output layout:
   content/memento/rules/NN-slug.md
   content/memento/mots-a-savoir.md
   content/memento/mnemoniques.md
+  content/memento/citations.json   # line -> booklet page, for scripted citations
 """
 
 from __future__ import annotations
 
+import json
 import re
 import unicodedata
 from pathlib import Path
@@ -21,6 +23,8 @@ ROOT = Path(__file__).resolve().parents[1]
 PDF_PATH = ROOT / "content" / "source" / "memento_2021.pdf"
 OUT_DIR = ROOT / "content" / "memento"
 RULES_DIR = OUT_DIR / "rules"
+
+CITATION_LABEL = "Mémento CO Veveyse (juin 2021)"
 
 # (id, title, slug, section, booklet_page_start)
 RULE_META: list[tuple[int, str, str, str, int]] = [
@@ -274,8 +278,8 @@ memento_ref: "Règle {rule_id}"
 """
 
 
-def extract_mots_a_savoir(pages: dict[int, str]) -> str:
-    words: list[str] = []
+def extract_mots_a_savoir(pages: dict[int, str]) -> tuple[str, list[tuple[str, int]]]:
+    words: list[tuple[str, int]] = []
     for p in range(40, 49):
         text = pages.get(p, "")
         text = re.sub(r"(?i)^Mots à savoir\s*", "", text).strip()
@@ -285,18 +289,18 @@ def extract_mots_a_savoir(pages: dict[int, str]) -> str:
                 continue
             if w.startswith("Trucs"):
                 break
-            words.append(w)
+            words.append((w, p))
     # Deduplicate while preserving order
     seen: set[str] = set()
-    ordered: list[str] = []
-    for w in words:
+    ordered: list[tuple[str, int]] = []
+    for w, page in words:
         key = w.casefold()
         if key in seen:
             continue
         seen.add(key)
-        ordered.append(w)
-    lines = "\n".join(f"- {w}" for w in ordered)
-    return f"""---
+        ordered.append((w, page))
+    lines = "\n".join(f"- {w}" for w, _ in ordered)
+    md = f"""---
 id: mots-a-savoir
 title: "Mots à savoir"
 source_pdf: content/source/memento_2021.pdf
@@ -312,6 +316,7 @@ booklet_pages: [40, 41, 42, 43, 44, 45, 46, 47, 48]
 
 {lines}
 """
+    return md, ordered
 
 
 def extract_mnemoniques(pages: dict[int, str]) -> str:
@@ -331,6 +336,103 @@ booklet_pages: [49]
 
 {text}
 """
+
+
+def _flat(text: str) -> str:
+    return re.sub(r"\s+", " ", normalize(text)).strip()
+
+
+def page_of_line(
+    line: str,
+    candidates: list[int],
+    pages: dict[int, str],
+    prefer: int | None = None,
+) -> int | None:
+    """Find which booklet page a rendered Markdown line comes from.
+
+    Lines are extracted verbatim from the PDF, so a whitespace-insensitive
+    containment test is enough. ``tidy_body`` merges a few wrapped lines, hence
+    the relaxed second pass. Short lines can appear on both pages of a
+    two-page rule (``s’accorde avec le sujet.``), so the page of the previous
+    line wins ties — the text is read sequentially.
+    """
+    key = _flat(line)
+    if not key:
+        return None
+    ordered = candidates if prefer is None else [prefer] + [p for p in candidates if p != prefer]
+    variants = [key, key.lstrip("- ").rstrip(" ?").strip()]
+    for variant in variants:
+        if len(variant) < 3:
+            continue
+        for page in ordered:
+            if variant in _flat(pages.get(page, "")):
+                return page
+    return None
+
+
+def body_line_pages(md: str, candidates: list[int], pages: dict[int, str]) -> list[dict]:
+    """Map each non-empty body line of a rendered file to its booklet page.
+
+    Returns ``[{"n": <1-based line number in the file>, "page": int,
+    "text": str}]``. Unresolved lines inherit the previous resolved page so
+    every citable line always carries a page.
+    """
+    lines = md.splitlines()
+    try:
+        start = next(i for i, line in enumerate(lines) if line.startswith("> Source :")) + 1
+    except StopIteration:
+        start = 0
+    current = candidates[0] if candidates else None
+    out: list[dict] = []
+    for offset, line in enumerate(lines[start:], start=start):
+        if not line.strip():
+            continue
+        page = page_of_line(line, candidates, pages, prefer=current)
+        if page is not None:
+            current = page
+        if current is None:
+            continue
+        out.append({"n": offset + 1, "page": current, "text": line.strip()})
+    return out
+
+
+def build_citation_index(
+    rules: list[dict],
+    mots: list[tuple[str, int]],
+    mnemo_lines: list[dict],
+) -> str:
+    index = {
+        "generated_by": "scripts/extract_memento.py",
+        "source": {
+            "title": "Mémento d’orthographe — CO de la Veveyse",
+            "date": "juin 2021",
+            "citation_label": CITATION_LABEL,
+            "pdf": "content/source/memento_2021.pdf",
+        },
+        "rules": {
+            f"{r['id']:02d}": {
+                "ref": f"Règle {r['id']}",
+                "title": r["title"],
+                "file": r["file"],
+                "section": r["section"],
+                "pages": r["pages"],
+                "lines": r["lines"],
+            }
+            for r in rules
+        },
+        "mots_a_savoir": {
+            "ref": "Mots à savoir",
+            "file": "mots-a-savoir.md",
+            "entries": [{"text": w, "page": p} for w, p in mots],
+        },
+        "mnemoniques": {
+            "ref": "Trucs mnémotechniques",
+            "file": "mnemoniques.md",
+            "pages": [49],
+            "lines": mnemo_lines,
+        },
+    }
+    return json.dumps(index, ensure_ascii=False, indent=1) + "\n"
 
 
 def write_index(rule_files: list[tuple[int, str, str]]) -> str:
@@ -394,6 +496,8 @@ def main() -> None:
         "",
     ]
 
+    citation_rules: list[dict] = []
+
     for rule_id, title, slug, section, page_start in RULE_META:
         pages_found, body = split[rule_id]
         if not pages_found:
@@ -404,8 +508,18 @@ def main() -> None:
         rule_files.append((rule_id, slug, rel))
         full_parts.append(md)
         full_parts.append("\n---\n")
+        citation_rules.append(
+            {
+                "id": rule_id,
+                "title": title,
+                "section": section,
+                "file": rel,
+                "pages": pages_found,
+                "lines": body_line_pages(md, pages_found, pages),
+            }
+        )
 
-    mots = extract_mots_a_savoir(pages)
+    mots, mots_pages = extract_mots_a_savoir(pages)
     (OUT_DIR / "mots-a-savoir.md").write_text(mots, encoding="utf-8")
     full_parts.append(mots)
     full_parts.append("\n---\n")
@@ -413,6 +527,11 @@ def main() -> None:
     mnemo = extract_mnemoniques(pages)
     (OUT_DIR / "mnemoniques.md").write_text(mnemo, encoding="utf-8")
     full_parts.append(mnemo)
+
+    (OUT_DIR / "citations.json").write_text(
+        build_citation_index(citation_rules, mots_pages, body_line_pages(mnemo, [49], pages)),
+        encoding="utf-8",
+    )
 
     index = write_index(rule_files)
     (OUT_DIR / "INDEX.md").write_text(index, encoding="utf-8")
@@ -431,17 +550,21 @@ def main() -> None:
 | `rules/NN-*.md` | Une règle = un fichier (contexte ciblé) |
 | `mots-a-savoir.md` | Lexique |
 | `mnemoniques.md` | Trucs mnémotechniques |
+| `citations.json` | Index généré : ligne → page du livret (citations scriptées) |
 | `../source/memento_2021.pdf` | PDF original (autorité) |
 
 ## Régénération
 
 ```bash
-pip install pymupdf
+pip install -r scripts/requirements.txt
 python scripts/extract_memento.py
 ```
 
-Ne pas éditer manuellement le fond des règles sans relecture vs PDF :
-toute correction de fond doit rester fidèle au mémento.
+Fichiers **générés** : ne pas les éditer à la main. Toute correction de fond
+passe par le script ou par une relecture vs PDF, et doit rester fidèle au mémento.
+
+Les citations ne se recopient pas à la main : utiliser
+`python scripts/coach.py cite <règle> --contains "<texte>"`.
 """,
         encoding="utf-8",
     )

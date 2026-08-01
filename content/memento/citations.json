@@ -1,0 +1,9895 @@
+{
+ "generated_by": "scripts/extract_memento.py",
+ "source": {
+  "title": "Mémento d’orthographe — CO de la Veveyse",
+  "date": "juin 2021",
+  "citation_label": "Mémento CO Veveyse (juin 2021)",
+  "pdf": "content/source/memento_2021.pdf"
+ },
+ "rules": {
+  "01": {
+   "ref": "Règle 1",
+   "title": "Comment trouver le sujet et le complément d’un verbe ?",
+   "file": "rules/01-sujet-complements.md",
+   "section": "regles-generales",
+   "pages": [
+    5
+   ],
+   "lines": [
+    {
+     "n": 16,
+     "page": 5,
+     "text": "a) Comment trouver le sujet ?"
+    },
+    {
+     "n": 17,
+     "page": 5,
+     "text": "- Pour trouver le sujet, je pose la question:"
+    },
+    {
+     "n": 18,
+     "page": 5,
+     "text": "« qui est-ce qui + verbe ? » ou « qu’est-ce qui + verbe ? »."
+    },
+    {
+     "n": 19,
+     "page": 5,
+     "text": "- Je peux remplacer le sujet par les pronoms: il / elle / ils / elles."
+    },
+    {
+     "n": 20,
+     "page": 5,
+     "text": "Les élèves apprécient les leçons d’orthographe."
+    },
+    {
+     "n": 21,
+     "page": 5,
+     "text": "(Qui est-ce qui apprécie les leçons d’orthographe ?"
+    },
+    {
+     "n": 22,
+     "page": 5,
+     "text": "les élèves)"
+    },
+    {
+     "n": 23,
+     "page": 5,
+     "text": "(Ils apprécient les leçons d’orthographe.)"
+    },
+    {
+     "n": 24,
+     "page": 5,
+     "text": "b) Comment trouver le CVD ?"
+    },
+    {
+     "n": 25,
+     "page": 5,
+     "text": "- Une fois que j’ai trouvé le sujet du verbe, je pose la question:"
+    },
+    {
+     "n": 26,
+     "page": 5,
+     "text": "« sujet + verbe + qui ? / quoi ? »"
+    },
+    {
+     "n": 27,
+     "page": 5,
+     "text": "- Je peux remplacer le CVD par les pronoms: le / la / les."
+    },
+    {
+     "n": 28,
+     "page": 5,
+     "text": "Les élèves apprécient les leçons d’orthographe."
+    },
+    {
+     "n": 29,
+     "page": 5,
+     "text": "(Les élèves apprécient quoi ?"
+    },
+    {
+     "n": 30,
+     "page": 5,
+     "text": "les leçons d’orthographe)"
+    },
+    {
+     "n": 31,
+     "page": 5,
+     "text": "(Les élèves les apprécient.)"
+    },
+    {
+     "n": 32,
+     "page": 5,
+     "text": "c) Comment trouver le CVI ?"
+    },
+    {
+     "n": 33,
+     "page": 5,
+     "text": "- Une fois que j’ai trouvé le sujet du verbe, je pose la question:"
+    },
+    {
+     "n": 34,
+     "page": 5,
+     "text": "« sujet + verbe + à qui ? / à quoi ? / de qui ? / de quoi ? »"
+    },
+    {
+     "n": 35,
+     "page": 5,
+     "text": "- Je peux remplacer le CVI par les pronoms: lui / leur / en."
+    },
+    {
+     "n": 36,
+     "page": 5,
+     "text": "Les élèves répondent au maître."
+    },
+    {
+     "n": 37,
+     "page": 5,
+     "text": "(Les élèves répondent à qui ?"
+    },
+    {
+     "n": 38,
+     "page": 5,
+     "text": "au maître)"
+    },
+    {
+     "n": 39,
+     "page": 5,
+     "text": "(Les élèves lui répondent.)"
+    }
+   ]
+  },
+  "02": {
+   "ref": "Règle 2",
+   "title": "Coupure des mots",
+   "file": "rules/02-coupure-des-mots.md",
+   "section": "regles-generales",
+   "pages": [
+    6
+   ],
+   "lines": [
+    {
+     "n": 16,
+     "page": 6,
+     "text": "On utilise le trait d'union à la fin d'une ligne pour couper un mot. On doit couper les"
+    },
+    {
+     "n": 17,
+     "page": 6,
+     "text": "mots par syllabes."
+    },
+    {
+     "n": 18,
+     "page": 6,
+     "text": "Séparation des mots en syllabes"
+    },
+    {
+     "n": 19,
+     "page": 6,
+     "text": "- Une consonne"
+    },
+    {
+     "n": 20,
+     "page": 6,
+     "text": "On coupe avant la consonne: de-mi / re-tour / re-ve-nir"
+    },
+    {
+     "n": 21,
+     "page": 6,
+     "text": "- Deux consonnes semblables"
+    },
+    {
+     "n": 22,
+     "page": 6,
+     "text": "On les partage: ef-fet / ar-rêt / al-léger"
+    },
+    {
+     "n": 23,
+     "page": 6,
+     "text": "- Deux consonnes différentes"
+    },
+    {
+     "n": 24,
+     "page": 6,
+     "text": "On les partage: as-pect / ab-sence / res-pect"
+    },
+    {
+     "n": 25,
+     "page": 6,
+     "text": "Si la deuxième consonne est un l ou un r, on ne coupe pas entre les deux"
+    },
+    {
+     "n": 26,
+     "page": 6,
+     "text": "consonnes."
+    },
+    {
+     "n": 27,
+     "page": 6,
+     "text": "Si les deux lettres équivalent à un seul son (ch / ph / th / gn), on ne coupe"
+    },
+    {
+     "n": 28,
+     "page": 6,
+     "text": "pas entre les deux consonnes:"
+    },
+    {
+     "n": 29,
+     "page": 6,
+     "text": "é-lé-phant / é-chan-ge / mon-ta-gne"
+    },
+    {
+     "n": 30,
+     "page": 6,
+     "text": "- Trois consonnes différentes"
+    },
+    {
+     "n": 31,
+     "page": 6,
+     "text": "On les partage après la deuxième consonne: comp-ter / obs-tiné"
+    },
+    {
+     "n": 32,
+     "page": 6,
+     "text": "Sauf quand on a ph, ch, th, gn: mar-cher / as-phy-xie"
+    },
+    {
+     "n": 33,
+     "page": 6,
+     "text": "Et lorsque la troisième lettre est r ou l: ar-bre / ap-plau-dir"
+    },
+    {
+     "n": 34,
+     "page": 6,
+     "text": "- Apostrophe"
+    },
+    {
+     "n": 35,
+     "page": 6,
+     "text": "On ne coupe pas le mot directement après l’apostrophe."
+    },
+    {
+     "n": 36,
+     "page": 6,
+     "text": "l’a-vion (correct) / l’- avion (incorrect)"
+    }
+   ]
+  },
+  "03": {
+   "ref": "Règle 3",
+   "title": "Les accents",
+   "file": "rules/03-les-accents.md",
+   "section": "regles-generales",
+   "pages": [
+    7
+   ],
+   "lines": [
+    {
+     "n": 16,
+     "page": 7,
+     "text": "- Il n’y a pas d’accent si le e est suivi de deux consonnes semblables ou de x."
+    },
+    {
+     "n": 17,
+     "page": 7,
+     "text": "dessin, exercice"
+    },
+    {
+     "n": 18,
+     "page": 7,
+     "text": "- Il n’y a pas d’accent si le e est suivi de deux consonnes différentes, sauf si la"
+    },
+    {
+     "n": 19,
+     "page": 7,
+     "text": "2ème est un r ou un l."
+    },
+    {
+     "n": 20,
+     "page": 7,
+     "text": "espace, destin, mais éclair, écrire"
+    },
+    {
+     "n": 21,
+     "page": 7,
+     "text": "- On met un accent aigu sur le e quand la syllabe suivante est sonore."
+    },
+    {
+     "n": 22,
+     "page": 7,
+     "text": "appétit: ap-pé-tit /  piécette: pié – cette / étage: é-ta-ge"
+    },
+    {
+     "n": 23,
+     "page": 7,
+     "text": "- On met un accent grave sur le e quand la syllabe suivante est muette."
+    },
+    {
+     "n": 24,
+     "page": 7,
+     "text": "pièce: piè-c(e) / flèche: flè-ch(e)"
+    },
+    {
+     "n": 25,
+     "page": 7,
+     "text": "- L’accent circonflexe est généralement utilisé pour distinguer deux mots ou"
+    },
+    {
+     "n": 26,
+     "page": 7,
+     "text": "pour remplacer un –s qui a disparu."
+    },
+    {
+     "n": 27,
+     "page": 7,
+     "text": "Il construit un mur.  / Ce fruit est mûr."
+    },
+    {
+     "n": 28,
+     "page": 7,
+     "text": "Hospital (ancien français) devient hôpital."
+    },
+    {
+     "n": 29,
+     "page": 7,
+     "text": "- En règle générale, le tréma se place sur les lettres -ï, -ë, -ü pour signaler que"
+    },
+    {
+     "n": 30,
+     "page": 7,
+     "text": "la voyelle précédente doit être prononcée séparément."
+    },
+    {
+     "n": 31,
+     "page": 7,
+     "text": "héroïque, un problème aigu, une voix aiguë"
+    }
+   ]
+  },
+  "04": {
+   "ref": "Règle 4",
+   "title": "mb / mm / mp",
+   "file": "rules/04-mb-mm-mp.md",
+   "section": "regles-generales",
+   "pages": [
+    7
+   ],
+   "lines": [
+    {
+     "n": 16,
+     "page": 7,
+     "text": "Devant b, m, p, j’emploie m (et non n): temps, ensemble, emmener."
+    },
+    {
+     "n": 17,
+     "page": 7,
+     "text": "Sauf: bonbon (et ses dérivés), néanmoins, embonpoint, qui prennent un n."
+    },
+    {
+     "n": 18,
+     "page": 7,
+     "text": "Truc: « Néanmoins, manger des bonbons donne de l’embonpoint. »"
+    }
+   ]
+  },
+  "05": {
+   "ref": "Règle 5",
+   "title": "Les adverbes en –ment",
+   "file": "rules/05-adverbes-en-ment.md",
+   "section": "regles-generales",
+   "pages": [
+    8
+   ],
+   "lines": [
+    {
+     "n": 16,
+     "page": 8,
+     "text": "- On ajoute –ment au féminin de l'adjectif."
+    },
+    {
+     "n": 17,
+     "page": 8,
+     "text": "précieuse, précieusement, ordinaire, ordinairement"
+    },
+    {
+     "n": 18,
+     "page": 8,
+     "text": "-Si l'adjectif se termine par une voyelle, l'adverbe se forme sur le masculin."
+    },
+    {
+     "n": 19,
+     "page": 8,
+     "text": "vrai, vraiment"
+    },
+    {
+     "n": 20,
+     "page": 8,
+     "text": "- Si l'adjectif se termine par –ant, l'adverbe se termine par –amment."
+    },
+    {
+     "n": 21,
+     "page": 8,
+     "text": "méchant, méchamment"
+    },
+    {
+     "n": 22,
+     "page": 8,
+     "text": "- Si l'adjectif se termine par –ent, l'adverbe se termine par –emment."
+    },
+    {
+     "n": 23,
+     "page": 8,
+     "text": "prudent, prudemment."
+    },
+    {
+     "n": 24,
+     "page": 8,
+     "text": "Cas particuliers:"
+    },
+    {
+     "n": 25,
+     "page": 8,
+     "text": "-notamment, précipitamment, nuitamment"
+    },
+    {
+     "n": 26,
+     "page": 8,
+     "text": "-gaiement, gaiment ou gaîment"
+    },
+    {
+     "n": 27,
+     "page": 8,
+     "text": "-gentiment, mollement, follement"
+    },
+    {
+     "n": 28,
+     "page": 8,
+     "text": "-aveuglément, communément, conformément, énormément,"
+    },
+    {
+     "n": 29,
+     "page": 8,
+     "text": "expressément, immensément, intensément, précisément, profondément,"
+    },
+    {
+     "n": 30,
+     "page": 8,
+     "text": "uniformément"
+    }
+   ]
+  },
+  "06": {
+   "ref": "Règle 6",
+   "title": "L’accord du verbe avec le sujet",
+   "file": "rules/06-accord-verbe-sujet.md",
+   "section": "accords",
+   "pages": [
+    9,
+    10
+   ],
+   "lines": [
+    {
+     "n": 16,
+     "page": 9,
+     "text": "Ce collaborateur sourit. Tu lis en voyage. Des sociétés naissent."
+    },
+    {
+     "n": 17,
+     "page": 9,
+     "text": "a) Si le verbe a un seul sujet"
+    },
+    {
+     "n": 19,
+     "page": 9,
+     "text": ":"
+    },
+    {
+     "n": 20,
+     "page": 9,
+     "text": "- le sujet est le pronom relatif QUI: l'accord se fait avec l'antécédent, c’est-à-"
+    },
+    {
+     "n": 21,
+     "page": 9,
+     "text": "dire le pronom ou le nom qui précède le pronom relatif."
+    },
+    {
+     "n": 22,
+     "page": 9,
+     "text": "C’est toi qui chantes le mieux."
+    },
+    {
+     "n": 23,
+     "page": 9,
+     "text": "- avec l'expression c'est / c'était, le verbe se conjugue au pluriel s'il est suivi"
+    },
+    {
+     "n": 24,
+     "page": 9,
+     "text": "d'un nom au pluriel."
+    },
+    {
+     "n": 25,
+     "page": 9,
+     "text": "C’étaient le colonel, sa fille, leurs domestiques et leur guide."
+    },
+    {
+     "n": 26,
+     "page": 9,
+     "text": "- le sujet est un nom collectif suivi d'un complément au pluriel: l'accord se"
+    },
+    {
+     "n": 27,
+     "page": 9,
+     "text": "fait selon le sens:"
+    },
+    {
+     "n": 28,
+     "page": 9,
+     "text": "La foule des spectateurs s'est ruée contre la barrière."
+    },
+    {
+     "n": 29,
+     "page": 9,
+     "text": "Une foule de passants se promenaient dans les rues."
+    },
+    {
+     "n": 30,
+     "page": 9,
+     "text": "- le sujet est un adverbe de quantité: l'accord se fait au pluriel."
+    },
+    {
+     "n": 31,
+     "page": 9,
+     "text": "Beaucoup ne sont pas de cet avis."
+    },
+    {
+     "n": 32,
+     "page": 9,
+     "text": "- le sujet est on, chacun, quelqu'un, quelque chose, rien, aucun,"
+    },
+    {
+     "n": 33,
+     "page": 9,
+     "text": "personne: l'accord se fait au singulier."
+    },
+    {
+     "n": 34,
+     "page": 9,
+     "text": "Chacun s'occupe de ses affaires."
+    },
+    {
+     "n": 35,
+     "page": 9,
+     "text": "- si le sujet exprime un pourcentage, l'accord suit le nombre du"
+    },
+    {
+     "n": 36,
+     "page": 9,
+     "text": "complément."
+    },
+    {
+     "n": 37,
+     "page": 9,
+     "text": "50 % de la population approuve la nouvelle loi."
+    },
+    {
+     "n": 38,
+     "page": 9,
+     "text": "20 % des électeurs s'abstiennent."
+    },
+    {
+     "n": 39,
+     "page": 9,
+     "text": "Remarque: % peut s'écrire pour cent ou pourcent(s)"
+    },
+    {
+     "n": 41,
+     "page": 10,
+     "text": "b) Si le verbe a plusieurs sujets"
+    },
+    {
+     "n": 43,
+     "page": 10,
+     "text": ":"
+    },
+    {
+     "n": 44,
+     "page": 10,
+     "text": "- les sujets sont de personnes différentes: la lère pers. l'emporte sur les 2"
+    },
+    {
+     "n": 45,
+     "page": 10,
+     "text": "autres; la 2ème l'emporte sur la 3ème."
+    },
+    {
+     "n": 46,
+     "page": 10,
+     "text": "Toi et moi avons bien ri."
+    },
+    {
+     "n": 47,
+     "page": 10,
+     "text": "Mon frère et toi partirez demain."
+    },
+    {
+     "n": 48,
+     "page": 10,
+     "text": "- différents sujets sont résumés par rien, tout, ce...: l'accord se fait avec le"
+    },
+    {
+     "n": 49,
+     "page": 10,
+     "text": "dernier mot."
+    },
+    {
+     "n": 50,
+     "page": 10,
+     "text": "La grammaire, l'orthographe, la conjugaison, tout lui plaît."
+    },
+    {
+     "n": 51,
+     "page": 10,
+     "text": "- si les différents sujets sont coordonnés par la conjonction « ni » ou la"
+    },
+    {
+     "n": 52,
+     "page": 10,
+     "text": "conjonction « ou », l’accord se fait généralement au pluriel, sauf quand"
+    },
+    {
+     "n": 53,
+     "page": 10,
+     "text": "un seul à la fois peut faire l’action."
+    },
+    {
+     "n": 54,
+     "page": 10,
+     "text": "Ni les élèves ni le maître n'ont compris le message."
+    },
+    {
+     "n": 55,
+     "page": 10,
+     "text": "Vincent ou Richard sera élu président demain."
+    },
+    {
+     "n": 56,
+     "page": 10,
+     "text": "- Si les différents sujets sont coordonnés par de même que, ainsi que,"
+    },
+    {
+     "n": 57,
+     "page": 10,
+     "text": "comme..., l'accord se fait généralement au pluriel, sauf si c’est entre deux"
+    },
+    {
+     "n": 58,
+     "page": 10,
+     "text": "virgules."
+    },
+    {
+     "n": 59,
+     "page": 10,
+     "text": "La crème ainsi que le beurre sont interdits dans ce régime."
+    },
+    {
+     "n": 60,
+     "page": 10,
+     "text": "Mon père, de même que ma mère, est très fier de moi."
+    },
+    {
+     "n": 61,
+     "page": 10,
+     "text": "c) Attention"
+    },
+    {
+     "n": 63,
+     "page": 10,
+     "text": "à"
+    },
+    {
+     "n": 64,
+     "page": 10,
+     "text": "l'inversion du sujet !"
+    },
+    {
+     "n": 65,
+     "page": 10,
+     "text": "Dans ce contrat, restent les principaux points à préciser."
+    },
+    {
+     "n": 66,
+     "page": 10,
+     "text": "Cette salle où travaillent les enfants est silencieuse."
+    },
+    {
+     "n": 67,
+     "page": 10,
+     "text": "d) Plus d’un / Moins de deux"
+    },
+    {
+     "n": 68,
+     "page": 10,
+     "text": "Plus d’un viendra."
+    },
+    {
+     "n": 69,
+     "page": 10,
+     "text": "Moins de deux viendront."
+    }
+   ]
+  },
+  "07": {
+   "ref": "Règle 7",
+   "title": "Accord des participes passés",
+   "file": "rules/07-participes-passes.md",
+   "section": "accords",
+   "pages": [
+    11,
+    12
+   ],
+   "lines": [
+    {
+     "n": 16,
+     "page": 11,
+     "text": "A. Les 3 règles de base"
+    },
+    {
+     "n": 17,
+     "page": 11,
+     "text": "1. sans auxiliaire"
+    },
+    {
+     "n": 18,
+     "page": 11,
+     "text": "s’accorde comme un adjectif avec le mot auquel il se"
+    },
+    {
+     "n": 19,
+     "page": 11,
+     "text": "rapporte."
+    },
+    {
+     "n": 20,
+     "page": 11,
+     "text": "Recouverte de neige, la campagne dormait."
+    },
+    {
+     "n": 21,
+     "page": 11,
+     "text": "Attention ! passé, excepté, étant donné, ci-joint sont invariables s'ils"
+    },
+    {
+     "n": 22,
+     "page": 11,
+     "text": "sont placés avant le nom."
+    },
+    {
+     "n": 23,
+     "page": 11,
+     "text": "Toute l'école a congé, la classe 11-6G exceptée."
+    },
+    {
+     "n": 24,
+     "page": 11,
+     "text": "Toute l'école a congé, excepté la classe 11-6G."
+    },
+    {
+     "n": 25,
+     "page": 11,
+     "text": "2. avec être"
+    },
+    {
+     "n": 26,
+     "page": 11,
+     "text": "s’accorde avec le sujet."
+    },
+    {
+     "n": 27,
+     "page": 11,
+     "text": "Ces maisons sont abandonnées."
+    },
+    {
+     "n": 28,
+     "page": 11,
+     "text": "3. avec avoir"
+    },
+    {
+     "n": 29,
+     "page": 11,
+     "text": "invariable s'il n'y a pas de CVD ou si le CVD est placé après."
+    },
+    {
+     "n": 30,
+     "page": 11,
+     "text": "Ils ont perdu leurs clés."
+    },
+    {
+     "n": 31,
+     "page": 11,
+     "text": "s’accorde avec le CVD placé avant."
+    },
+    {
+     "n": 32,
+     "page": 11,
+     "text": "Les clés qu'ils ont perdues étaient dans le jardin."
+    },
+    {
+     "n": 33,
+     "page": 11,
+     "text": "B. Cas particuliers d'emploi avec avoir"
+    },
+    {
+     "n": 34,
+     "page": 11,
+     "text": "suivi d'un infinitif"
+    },
+    {
+     "n": 35,
+     "page": 11,
+     "text": "accord avec le CVD placé avant si le CVD fait l'action de"
+    },
+    {
+     "n": 36,
+     "page": 11,
+     "text": "l'infinitif."
+    },
+    {
+     "n": 37,
+     "page": 11,
+     "text": "La pièce que j'ai vu jouer."
+    },
+    {
+     "n": 38,
+     "page": 11,
+     "text": "Les enfants que j'ai vus jouer."
+    },
+    {
+     "n": 39,
+     "page": 11,
+     "text": "précédé de en"
+    },
+    {
+     "n": 40,
+     "page": 11,
+     "text": "invariable, sauf s’il y a un autre CVD dans la phrase."
+    },
+    {
+     "n": 41,
+     "page": 11,
+     "text": "Des fleurs, j'en ai acheté au marché."
+    },
+    {
+     "n": 42,
+     "page": 11,
+     "text": "Mes voyages, les photos que j’en ai faites sont dans"
+    },
+    {
+     "n": 43,
+     "page": 11,
+     "text": "cet album."
+    },
+    {
+     "n": 44,
+     "page": 11,
+     "text": "fait et laissé + infinitif"
+    },
+    {
+     "n": 45,
+     "page": 11,
+     "text": "sont toujours invariables."
+    },
+    {
+     "n": 46,
+     "page": 11,
+     "text": "Les photos que j'ai fait développer."
+    },
+    {
+     "n": 47,
+     "page": 11,
+     "text": "avec le pronom neutre"
+    },
+    {
+     "n": 48,
+     "page": 11,
+     "text": "« le »"
+    },
+    {
+     "n": 49,
+     "page": 11,
+     "text": "invariable, car le pronom remplace toute une proposition."
+    },
+    {
+     "n": 50,
+     "page": 11,
+     "text": "Elle a réussi ses examens comme je l'avais espéré."
+    },
+    {
+     "n": 51,
+     "page": 11,
+     "text": "verbe impersonnel"
+    },
+    {
+     "n": 52,
+     "page": 11,
+     "text": "invariable."
+    },
+    {
+     "n": 53,
+     "page": 11,
+     "text": "Les tempêtes qu'il y a eu ont tout dévasté."
+    },
+    {
+     "n": 55,
+     "page": 12,
+     "text": "verbes coûter, courir,"
+    },
+    {
+     "n": 56,
+     "page": 12,
+     "text": "dormir, mesurer,"
+    },
+    {
+     "n": 57,
+     "page": 12,
+     "text": "peser..."
+    },
+    {
+     "n": 58,
+     "page": 12,
+     "text": "ces verbes n'ont souvent pas de CVD, mais un Ct indiquant"
+    },
+    {
+     "n": 59,
+     "page": 12,
+     "text": "une nuance sémantique; dans ce cas, le participe passé"
+    },
+    {
+     "n": 60,
+     "page": 12,
+     "text": "est invariable."
+    },
+    {
+     "n": 61,
+     "page": 12,
+     "text": "Les cent kilos qu'il a pesé... (il a pesé combien ? ="
+    },
+    {
+     "n": 62,
+     "page": 12,
+     "text": "nuance sémantique de quantité )"
+    },
+    {
+     "n": 63,
+     "page": 12,
+     "text": "parfois il y a un CVD, dans ce cas, le participe passé"
+    },
+    {
+     "n": 64,
+     "page": 12,
+     "text": "s'accorde s'il est placé avant."
+    },
+    {
+     "n": 65,
+     "page": 12,
+     "text": "Les poires que j'ai pesées…(il a pesé quoi ? = CVD)"
+    },
+    {
+     "n": 66,
+     "page": 12,
+     "text": "C. Participes passés des verbes pronominaux"
+    },
+    {
+     "n": 67,
+     "page": 12,
+     "text": "verbe toujours"
+    },
+    {
+     "n": 68,
+     "page": 12,
+     "text": "pronominal"
+    },
+    {
+     "n": 69,
+     "page": 12,
+     "text": "+ verbe pronominal de"
+    },
+    {
+     "n": 70,
+     "page": 12,
+     "text": "sens passif"
+    },
+    {
+     "n": 71,
+     "page": 12,
+     "text": "s’accorde avec le sujet."
+    },
+    {
+     "n": 72,
+     "page": 12,
+     "text": "Elles se sont souvenues de leurs vacances."
+    },
+    {
+     "n": 73,
+     "page": 12,
+     "text": "Ces langues se sont parlées autrefois. (= ont été"
+    },
+    {
+     "n": 74,
+     "page": 12,
+     "text": "parlées)"
+    },
+    {
+     "n": 75,
+     "page": 12,
+     "text": "verbe pronominal par"
+    },
+    {
+     "n": 76,
+     "page": 12,
+     "text": "construction"
+    },
+    {
+     "n": 77,
+     "page": 12,
+     "text": "s’accorde avec le CVD s'il est placé avant."
+    },
+    {
+     "n": 78,
+     "page": 12,
+     "text": "(il faut remplacer être par avoir et chercher le CVD)"
+    },
+    {
+     "n": 79,
+     "page": 12,
+     "text": "Ils se sont lavés."
+    },
+    {
+     "n": 80,
+     "page": 12,
+     "text": "(ils ont lavé qui ?"
+    },
+    {
+     "n": 81,
+     "page": 12,
+     "text": "se, placé avant)"
+    },
+    {
+     "n": 82,
+     "page": 12,
+     "text": "Ils se sont lavé les cheveux."
+    },
+    {
+     "n": 83,
+     "page": 12,
+     "text": "(ils ont lavé quoi ?"
+    },
+    {
+     "n": 84,
+     "page": 12,
+     "text": "les cheveux, placé après)"
+    }
+   ]
+  },
+  "08": {
+   "ref": "Règle 8",
+   "title": "Pluriel des noms",
+   "file": "rules/08-pluriel-des-noms.md",
+   "section": "accords",
+   "pages": [
+    12,
+    13
+   ],
+   "lines": [
+    {
+     "n": 16,
+     "page": 12,
+     "text": "On forme généralement le pluriel en ajoutant un -s au singulier."
+    },
+    {
+     "n": 17,
+     "page": 12,
+     "text": "- Les noms terminés par -s, -x ou -z ne changent pas au pluriel."
+    },
+    {
+     "n": 18,
+     "page": 12,
+     "text": "une souris / des souris – une croix / des croix – un gaz / des gaz"
+    },
+    {
+     "n": 19,
+     "page": 12,
+     "text": "- Les noms terminés par -al font leur pluriel en -aux."
+    },
+    {
+     "n": 20,
+     "page": 12,
+     "text": "un cheval / des chevaux"
+    },
+    {
+     "n": 21,
+     "page": 12,
+     "text": "Sauf: bal, cal, carnaval, cérémonial, chacal, festival, récital et régal"
+    },
+    {
+     "n": 22,
+     "page": 12,
+     "text": "qui prennent s."
+    },
+    {
+     "n": 24,
+     "page": 13,
+     "text": "- Les noms terminés par -au ou -eu prennent -x au pluriel."
+    },
+    {
+     "n": 25,
+     "page": 13,
+     "text": "un tuyau / des tuyaux – un feu / des feux"
+    },
+    {
+     "n": 26,
+     "page": 13,
+     "text": "Sauf: landau, sarrau, bleu et pneu qui prennent s."
+    },
+    {
+     "n": 27,
+     "page": 13,
+     "text": "Truc: « Les jeunes filles en sarraus bleus poussent des landaus sans"
+    },
+    {
+     "n": 28,
+     "page": 13,
+     "text": "pneus. »"
+    },
+    {
+     "n": 29,
+     "page": 13,
+     "text": "- Les noms terminés par -ou prennent -s au pluriel."
+    },
+    {
+     "n": 30,
+     "page": 13,
+     "text": "Un clou / des clous"
+    },
+    {
+     "n": 31,
+     "page": 13,
+     "text": "Sauf:  bijou, caillou, chou, genou, hibou, joujou, pou qui prennent x."
+    },
+    {
+     "n": 32,
+     "page": 13,
+     "text": "Truc: « Viens mon chou sur mes genoux avec tes joujoux et tes bijoux."
+    },
+    {
+     "n": 33,
+     "page": 13,
+     "text": "Emporte des cailloux pour les lancer sur les hiboux pleins de poux. »"
+    },
+    {
+     "n": 34,
+     "page": 13,
+     "text": "- Les noms terminés par -ail prennent -s au pluriel."
+    },
+    {
+     "n": 35,
+     "page": 13,
+     "text": "un rail / des rails"
+    },
+    {
+     "n": 36,
+     "page": 13,
+     "text": "Sauf: bail, corail, émail, soupirail, travail, vantail, vitrail qui changent"
+    },
+    {
+     "n": 37,
+     "page": 13,
+     "text": "ail en aux."
+    }
+   ]
+  },
+  "09": {
+   "ref": "Règle 9",
+   "title": "Pluriel des noms composés",
+   "file": "rules/09-pluriel-noms-composes.md",
+   "section": "accords",
+   "pages": [
+    14,
+    15
+   ],
+   "lines": [
+    {
+     "n": 16,
+     "page": 14,
+     "text": "- Les noms composés écrits en un seul mot forment leur pluriel comme les"
+    },
+    {
+     "n": 17,
+     "page": 14,
+     "text": "noms simples."
+    },
+    {
+     "n": 18,
+     "page": 14,
+     "text": "un bonheur / des bonheurs – un portefeuille / des portefeuilles"
+    },
+    {
+     "n": 19,
+     "page": 14,
+     "text": "Sauf:"
+    },
+    {
+     "n": 20,
+     "page": 14,
+     "text": "gentilhomme/gentilshommes"
+    },
+    {
+     "n": 21,
+     "page": 14,
+     "text": "bonhomme/bonshommes"
+    },
+    {
+     "n": 22,
+     "page": 14,
+     "text": "monsieur/messieurs"
+    },
+    {
+     "n": 23,
+     "page": 14,
+     "text": "madame/mesdames"
+    },
+    {
+     "n": 24,
+     "page": 14,
+     "text": "mademoiselle/mesdemoiselles"
+    },
+    {
+     "n": 25,
+     "page": 14,
+     "text": "monseigneur / messeigneurs"
+    },
+    {
+     "n": 26,
+     "page": 14,
+     "text": "- Dans les noms composés écrits en plusieurs mots, seuls les noms et les"
+    },
+    {
+     "n": 27,
+     "page": 14,
+     "text": "adjectifs s’accordent, si le sens le permet."
+    },
+    {
+     "n": 28,
+     "page": 14,
+     "text": "des choux-fleurs (nom + nom)"
+    },
+    {
+     "n": 29,
+     "page": 14,
+     "text": "des grands-parents (adjectif + nom )"
+    },
+    {
+     "n": 30,
+     "page": 14,
+     "text": "- Les éléments qui sont des verbes, des adverbes ou des prépositions sont"
+    },
+    {
+     "n": 31,
+     "page": 14,
+     "text": "invariables."
+    },
+    {
+     "n": 32,
+     "page": 14,
+     "text": "des pèse-lettres (verbe + nom: pour peser les lettres)"
+    },
+    {
+     "n": 33,
+     "page": 14,
+     "text": "un porte-avions (s au singulier, car il porte des avions)"
+    },
+    {
+     "n": 34,
+     "page": 14,
+     "text": "des réveille-matin (verbe + nom: pour se réveiller le matin)"
+    },
+    {
+     "n": 35,
+     "page": 14,
+     "text": "des arrière-pensées (adverbe + nom)"
+    },
+    {
+     "n": 36,
+     "page": 14,
+     "text": "- Dans les noms composés avec le mot GARDE:"
+    },
+    {
+     "n": 37,
+     "page": 14,
+     "text": "- si celui-ci représente une personne, il prend la marque du pluriel."
+    },
+    {
+     "n": 38,
+     "page": 14,
+     "text": "les gardes-pêche (= le gardien)"
+    },
+    {
+     "n": 39,
+     "page": 14,
+     "text": "- s'il est un verbe, il reste invariable."
+    },
+    {
+     "n": 40,
+     "page": 14,
+     "text": "des garde-robes"
+    },
+    {
+     "n": 41,
+     "page": 14,
+     "text": "- Nu, demi, mi, semi, placés devant le nom sont invariables, et s’y joignent"
+    },
+    {
+     "n": 42,
+     "page": 14,
+     "text": "par un trait d’union."
+    },
+    {
+     "n": 43,
+     "page": 14,
+     "text": "Elle est nu-tête. J’arrive dans une demi-heure. Au football, il y a deux"
+    },
+    {
+     "n": 44,
+     "page": 14,
+     "text": "mi-temps. J’ai croisé plusieurs semi-remorques."
+    },
+    {
+     "n": 46,
+     "page": 15,
+     "text": "- Nu et demi placés après le nom s’accordent en genre pour demi, en"
+    },
+    {
+     "n": 47,
+     "page": 15,
+     "text": "genre et en nombre pour nu."
+    },
+    {
+     "n": 48,
+     "page": 15,
+     "text": "Il est arrivé à trois heures et demie. Elle marche pieds nus."
+    },
+    {
+     "n": 49,
+     "page": 15,
+     "text": "- À demi et à nu sont toujours invariables."
+    },
+    {
+     "n": 50,
+     "page": 15,
+     "text": "Elle est à demi réveillée. En se confiant ainsi, il s’est mis à nu devant"
+    },
+    {
+     "n": 51,
+     "page": 15,
+     "text": "nous."
+    },
+    {
+     "n": 52,
+     "page": 15,
+     "text": "- Nu et demi s’accordent lorsqu’ils sont des noms."
+    },
+    {
+     "n": 53,
+     "page": 15,
+     "text": "Les nus peints par ces artistes sont magnifiques. Deux demis font un"
+    },
+    {
+     "n": 54,
+     "page": 15,
+     "text": "entier."
+    }
+   ]
+  },
+  "10": {
+   "ref": "Règle 10",
+   "title": "Féminin des noms",
+   "file": "rules/10-feminin-des-noms.md",
+   "section": "accords",
+   "pages": [
+    15,
+    16
+   ],
+   "lines": [
+    {
+     "n": 16,
+     "page": 15,
+     "text": "On forme en général le féminin des noms en ajoutant un -e."
+    },
+    {
+     "n": 17,
+     "page": 15,
+     "text": "un allié / une alliée"
+    },
+    {
+     "n": 18,
+     "page": 15,
+     "text": "- Les noms masculins qui se terminent par -er font leur féminin en -ère."
+    },
+    {
+     "n": 19,
+     "page": 15,
+     "text": "boucher / bouchère – berger / bergère"
+    },
+    {
+     "n": 20,
+     "page": 15,
+     "text": "- Les noms masculins qui se terminent par -eur font leur féminin en -euse,"
+    },
+    {
+     "n": 21,
+     "page": 15,
+     "text": "-oresse ou -eresse."
+    },
+    {
+     "n": 22,
+     "page": 15,
+     "text": "chanteur / chanteuse – docteur / doctoresse – enchanteur /"
+    },
+    {
+     "n": 23,
+     "page": 15,
+     "text": "enchanteresse"
+    },
+    {
+     "n": 24,
+     "page": 15,
+     "text": "- Les noms masculins qui se terminent par -teur font leur féminin en -trice."
+    },
+    {
+     "n": 25,
+     "page": 15,
+     "text": "acteur / actrice"
+    },
+    {
+     "n": 26,
+     "page": 15,
+     "text": "- Les noms masculins qui se terminent par -in, -ain, -an, -at prennent -e."
+    },
+    {
+     "n": 27,
+     "page": 15,
+     "text": "cousin / cousine – américain / américaine – courtisan / courtisane –"
+    },
+    {
+     "n": 28,
+     "page": 15,
+     "text": "candidat / candidate"
+    },
+    {
+     "n": 29,
+     "page": 15,
+     "text": "Sauf: Jean / Jeanne – paysan / paysanne – Veveysan / Veveysanne –"
+    },
+    {
+     "n": 30,
+     "page": 15,
+     "text": "Valaisan / Valaisanne – chat / chatte, qui doublent la consonne."
+    },
+    {
+     "n": 32,
+     "page": 16,
+     "text": "- Les noms masculins qui se terminent par -en, -on, -ien, -et doublent la"
+    },
+    {
+     "n": 33,
+     "page": 16,
+     "text": "consonne au féminin."
+    },
+    {
+     "n": 34,
+     "page": 16,
+     "text": "lycéen / lycéenne – lion / lionne – chien / chienne – poulet / poulette"
+    },
+    {
+     "n": 35,
+     "page": 16,
+     "text": "- Certains noms changent la lettre finale au féminin."
+    },
+    {
+     "n": 36,
+     "page": 16,
+     "text": "époux / épouse – veuf / veuve – loup / louve"
+    }
+   ]
+  },
+  "11": {
+   "ref": "Règle 11",
+   "title": "Masculin ou féminin ?",
+   "file": "rules/11-masculin-ou-feminin.md",
+   "section": "accords",
+   "pages": [
+    16
+   ],
+   "lines": [
+    {
+     "n": 16,
+     "page": 16,
+     "text": "Féminin"
+    },
+    {
+     "n": 17,
+     "page": 16,
+     "text": "Un agrume, un amalgame, un antidote,"
+    },
+    {
+     "n": 18,
+     "page": 16,
+     "text": "un antipode, un aphte, un armistice,"
+    },
+    {
+     "n": 19,
+     "page": 16,
+     "text": "un astérisque, un augure, un cèpe,"
+    },
+    {
+     "n": 20,
+     "page": 16,
+     "text": "un effluve, un éloge, un emblème,"
+    },
+    {
+     "n": 21,
+     "page": 16,
+     "text": "un entracte, un équinoxe, un exode,"
+    },
+    {
+     "n": 22,
+     "page": 16,
+     "text": "un interstice, un intervalle, un méandre,"
+    },
+    {
+     "n": 23,
+     "page": 16,
+     "text": "un pétale, un planisphère, un rail,"
+    },
+    {
+     "n": 24,
+     "page": 16,
+     "text": "un tentacule..."
+    },
+    {
+     "n": 25,
+     "page": 16,
+     "text": "Une alluvion, une amnistie,"
+    },
+    {
+     "n": 26,
+     "page": 16,
+     "text": "une anagramme, une apostrophe,"
+    },
+    {
+     "n": 27,
+     "page": 16,
+     "text": "une atmosphère, une échappatoire,"
+    },
+    {
+     "n": 28,
+     "page": 16,
+     "text": "une écritoire, une épithète, une équerre,"
+    },
+    {
+     "n": 29,
+     "page": 16,
+     "text": "une équivoque, une icône, une idylle,"
+    },
+    {
+     "n": 30,
+     "page": 16,
+     "text": "une interview, une mandibule,"
+    },
+    {
+     "n": 31,
+     "page": 16,
+     "text": "une octave, une omoplate, une orbite,"
+    },
+    {
+     "n": 32,
+     "page": 16,
+     "text": "une volte-face..."
+    }
+   ]
+  },
+  "12": {
+   "ref": "Règle 12",
+   "title": "Féminin des adjectifs",
+   "file": "rules/12-feminin-des-adjectifs.md",
+   "section": "accords",
+   "pages": [
+    17
+   ],
+   "lines": [
+    {
+     "n": 16,
+     "page": 17,
+     "text": "On forme en général le féminin des adjectifs en ajoutant un -e."
+    },
+    {
+     "n": 17,
+     "page": 17,
+     "text": "Un ciel clair / une nuit claire"
+    },
+    {
+     "n": 18,
+     "page": 17,
+     "text": "- Les adjectifs en -el et -eil, ainsi que nul et gentil, doublent le -l au féminin."
+    },
+    {
+     "n": 19,
+     "page": 17,
+     "text": "cruel / cruelle – pareil / pareille – nul / nulle – gentil / gentille"
+    },
+    {
+     "n": 20,
+     "page": 17,
+     "text": "- Les adjectifs en -ien, -en, -on doublent le -n au féminin."
+    },
+    {
+     "n": 21,
+     "page": 17,
+     "text": "italien / italienne – européen / européenne – bon / bonne"
+    },
+    {
+     "n": 22,
+     "page": 17,
+     "text": "- Les adjectifs en -et doublent le -t au féminin."
+    },
+    {
+     "n": 23,
+     "page": 17,
+     "text": "muet / muette"
+    },
+    {
+     "n": 24,
+     "page": 17,
+     "text": "Sauf: complète, concrète, désuète, discrète, inquiète, replète, secrète,"
+    },
+    {
+     "n": 25,
+     "page": 17,
+     "text": "qui s’écrivent –ète."
+    },
+    {
+     "n": 26,
+     "page": 17,
+     "text": "- Les adjectifs en -ot ne doublent pas le -t au féminin."
+    },
+    {
+     "n": 27,
+     "page": 17,
+     "text": "Idiot / idiote"
+    },
+    {
+     "n": 28,
+     "page": 17,
+     "text": "Sauf: pâlotte, sotte, vieillotte, qui s’écrivent –otte."
+    },
+    {
+     "n": 29,
+     "page": 17,
+     "text": "- Antérieur, postérieur, ultérieur, extérieur, intérieur, majeur, mineur, supérieur,"
+    },
+    {
+     "n": 30,
+     "page": 17,
+     "text": "inférieur, meilleur prennent seulement un -e."
+    },
+    {
+     "n": 31,
+     "page": 17,
+     "text": "La réunion est repoussée à une date ultérieure."
+    },
+    {
+     "n": 32,
+     "page": 17,
+     "text": "Cas particuliers:"
+    },
+    {
+     "n": 33,
+     "page": 17,
+     "text": "Hébreu fait hébraïque pour les choses, mais juive en parlant des personnes."
+    },
+    {
+     "n": 34,
+     "page": 17,
+     "text": "Angora, chic, kaki, snob n’ont qu’une forme pour les 2 genres."
+    },
+    {
+     "n": 35,
+     "page": 17,
+     "text": "maître, traître"
+    },
+    {
+     "n": 36,
+     "page": 17,
+     "text": "maîtresse,  traîtresse"
+    },
+    {
+     "n": 37,
+     "page": 17,
+     "text": "beau, nouveau,"
+    },
+    {
+     "n": 38,
+     "page": 17,
+     "text": "belle, nouvelle,"
+    },
+    {
+     "n": 39,
+     "page": 17,
+     "text": "jumeau"
+    },
+    {
+     "n": 40,
+     "page": 17,
+     "text": "jumelle"
+    },
+    {
+     "n": 41,
+     "page": 17,
+     "text": "fou, mou, vieux"
+    },
+    {
+     "n": 42,
+     "page": 17,
+     "text": "folle, molle, vieille"
+    },
+    {
+     "n": 43,
+     "page": 17,
+     "text": "bénin, malin"
+    },
+    {
+     "n": 44,
+     "page": 17,
+     "text": "bénigne, maligne"
+    },
+    {
+     "n": 45,
+     "page": 17,
+     "text": "favori"
+    },
+    {
+     "n": 46,
+     "page": 17,
+     "text": "favorite"
+    },
+    {
+     "n": 47,
+     "page": 17,
+     "text": "rigolo"
+    },
+    {
+     "n": 48,
+     "page": 17,
+     "text": "rigolote"
+    },
+    {
+     "n": 49,
+     "page": 17,
+     "text": "sauveur"
+    },
+    {
+     "n": 50,
+     "page": 17,
+     "text": "salvatrice"
+    },
+    {
+     "n": 51,
+     "page": 17,
+     "text": "vainqueur"
+    },
+    {
+     "n": 52,
+     "page": 17,
+     "text": "victorieuse"
+    },
+    {
+     "n": 53,
+     "page": 17,
+     "text": "coi"
+    },
+    {
+     "n": 54,
+     "page": 17,
+     "text": "coite"
+    },
+    {
+     "n": 55,
+     "page": 17,
+     "text": "doux"
+    },
+    {
+     "n": 56,
+     "page": 17,
+     "text": "douce"
+    },
+    {
+     "n": 57,
+     "page": 17,
+     "text": "exprès"
+    },
+    {
+     "n": 58,
+     "page": 17,
+     "text": "expresse"
+    },
+    {
+     "n": 59,
+     "page": 17,
+     "text": "andalou"
+    },
+    {
+     "n": 60,
+     "page": 17,
+     "text": "andalouse"
+    },
+    {
+     "n": 61,
+     "page": 17,
+     "text": "tiers"
+    },
+    {
+     "n": 62,
+     "page": 17,
+     "text": "tierce"
+    },
+    {
+     "n": 63,
+     "page": 17,
+     "text": "frais"
+    },
+    {
+     "n": 64,
+     "page": 17,
+     "text": "fraîche"
+    },
+    {
+     "n": 65,
+     "page": 17,
+     "text": "franc, blanc"
+    },
+    {
+     "n": 66,
+     "page": 17,
+     "text": "franche, blanche"
+    },
+    {
+     "n": 67,
+     "page": 17,
+     "text": "long, oblong"
+    },
+    {
+     "n": 68,
+     "page": 17,
+     "text": "longue, oblongue"
+    },
+    {
+     "n": 69,
+     "page": 17,
+     "text": "franc (peuple)"
+    },
+    {
+     "n": 70,
+     "page": 17,
+     "text": "franque (nation)"
+    },
+    {
+     "n": 71,
+     "page": 17,
+     "text": "caduc, public,"
+    },
+    {
+     "n": 72,
+     "page": 17,
+     "text": "turc"
+    },
+    {
+     "n": 73,
+     "page": 17,
+     "text": "caduque, publique,"
+    },
+    {
+     "n": 74,
+     "page": 17,
+     "text": "turque"
+    },
+    {
+     "n": 75,
+     "page": 17,
+     "text": "grec"
+    },
+    {
+     "n": 76,
+     "page": 17,
+     "text": "grecque"
+    }
+   ]
+  },
+  "13": {
+   "ref": "Règle 13",
+   "title": "Pluriel des adjectifs",
+   "file": "rules/13-pluriel-des-adjectifs.md",
+   "section": "accords",
+   "pages": [
+    18
+   ],
+   "lines": [
+    {
+     "n": 16,
+     "page": 18,
+     "text": "- Au pluriel, les adjectifs prennent un -s."
+    },
+    {
+     "n": 17,
+     "page": 18,
+     "text": "des gentils garçons, des gens discrets"
+    },
+    {
+     "n": 18,
+     "page": 18,
+     "text": "- Les adjectifs \"beau, nouveau, hébreu, jumeau, esquimau\" prennent -x au"
+    },
+    {
+     "n": 19,
+     "page": 18,
+     "text": "pluriel."
+    },
+    {
+     "n": 20,
+     "page": 18,
+     "text": "les nouveaux voisins, des textes hébreux"
+    },
+    {
+     "n": 21,
+     "page": 18,
+     "text": "- Les adjectifs en -al prennent -aux au pluriel."
+    },
+    {
+     "n": 22,
+     "page": 18,
+     "text": "un homme loyal, des hommes loyaux"
+    },
+    {
+     "n": 23,
+     "page": 18,
+     "text": "Sauf: bancal, banal, fatal, final, glacial, natal, naval qui prennent  –als au"
+    },
+    {
+     "n": 24,
+     "page": 18,
+     "text": "pluriel."
+    },
+    {
+     "n": 25,
+     "page": 18,
+     "text": "Des choix fatals"
+    },
+    {
+     "n": 26,
+     "page": 18,
+     "text": "Remarque: pour glacial et final, on admet aussi le pluriel -aux."
+    },
+    {
+     "n": 27,
+     "page": 18,
+     "text": "- Les adjectifs terminés par -s ou -x ne changent pas au pluriel."
+    }
+   ]
+  },
+  "14": {
+   "ref": "Règle 14",
+   "title": "Accord des adjectifs de couleur",
+   "file": "rules/14-adjectifs-de-couleur.md",
+   "section": "accords",
+   "pages": [
+    18
+   ],
+   "lines": [
+    {
+     "n": 16,
+     "page": 18,
+     "text": "- L'adjectif de couleur, s'il est seul, s'accorde généralement avec le nom."
+    },
+    {
+     "n": 17,
+     "page": 18,
+     "text": "des yeux bleus."
+    },
+    {
+     "n": 18,
+     "page": 18,
+     "text": "- L’adjectif exprimant une couleur est toujours invariable s’il est composé de"
+    },
+    {
+     "n": 19,
+     "page": 18,
+     "text": "deux mots."
+    },
+    {
+     "n": 20,
+     "page": 18,
+     "text": "une voiture bleu clair,  la jupe jaune paille, des uniformes gris-vert"
+    },
+    {
+     "n": 21,
+     "page": 18,
+     "text": "- L’adjectif de couleur provenant d’un nom est invariable."
+    },
+    {
+     "n": 22,
+     "page": 18,
+     "text": "des yeux marron (= de la couleur du marron)"
+    },
+    {
+     "n": 23,
+     "page": 18,
+     "text": "Sauf: rose, fauve, mauve, pourpre, écarlate, vermeil, incarnat qui"
+    },
+    {
+     "n": 24,
+     "page": 18,
+     "text": "s’accordent."
+    },
+    {
+     "n": 25,
+     "page": 18,
+     "text": "des robes roses"
+    },
+    {
+     "n": 26,
+     "page": 18,
+     "text": "Cas particuliers:"
+    },
+    {
+     "n": 27,
+     "page": 18,
+     "text": "-Les adjectifs de couleur provenant d'une langue étrangère sont invariables."
+    },
+    {
+     "n": 28,
+     "page": 18,
+     "text": "-Généralement, châtain prend la marque de nombre, mais pas de genre."
+    }
+   ]
+  },
+  "15": {
+   "ref": "Règle 15",
+   "title": "Accord des déterminants numéraux cardinaux",
+   "file": "rules/15-determinants-numeraux.md",
+   "section": "accords",
+   "pages": [
+    19
+   ],
+   "lines": [
+    {
+     "n": 16,
+     "page": 19,
+     "text": "- Ils sont invariables."
+    },
+    {
+     "n": 17,
+     "page": 19,
+     "text": "- Seuls vingt et cent s'accordent s'ils sont multipliés et non suivis."
+    },
+    {
+     "n": 18,
+     "page": 19,
+     "text": "quatre-vingts / deux cents mais: quatre-vingt-trois / deux cent"
+    },
+    {
+     "n": 19,
+     "page": 19,
+     "text": "trente-deux"
+    },
+    {
+     "n": 20,
+     "page": 19,
+     "text": "- Utilisation du trait d’union:"
+    },
+    {
+     "n": 21,
+     "page": 19,
+     "text": "Il y a un trait d’union (-) seulement entre les dizaines et les unités sans « et »"
+    },
+    {
+     "n": 22,
+     "page": 19,
+     "text": "vingt-deux / quatre-vingts / quatre-vingt-trois"
+    },
+    {
+     "n": 23,
+     "page": 19,
+     "text": "Mais:"
+    },
+    {
+     "n": 24,
+     "page": 19,
+     "text": "vingt et un / trois millions quatre cents / quatre-vingt mille / cinq cent"
+    },
+    {
+     "n": 25,
+     "page": 19,
+     "text": "vingt et un"
+    },
+    {
+     "n": 26,
+     "page": 19,
+     "text": "Remarque:"
+    },
+    {
+     "n": 27,
+     "page": 19,
+     "text": "Les nouvelles règles d'orthographe permettent de mettre partout le trait"
+    },
+    {
+     "n": 28,
+     "page": 19,
+     "text": "d'union."
+    },
+    {
+     "n": 29,
+     "page": 19,
+     "text": "deux mille cinq cent dix-sept (règle traditionnelle)"
+    },
+    {
+     "n": 30,
+     "page": 19,
+     "text": "deux-mille-cinq-cent-dix-sept (nouvelle règle)"
+    },
+    {
+     "n": 31,
+     "page": 19,
+     "text": "- Mille est toujours invariable."
+    },
+    {
+     "n": 32,
+     "page": 19,
+     "text": "trois mille hommes / trois mille deux cents hommes"
+    },
+    {
+     "n": 33,
+     "page": 19,
+     "text": "Remarque:Lors de son périple en mer, ce navigateur a parcouru près de trois"
+    },
+    {
+     "n": 34,
+     "page": 19,
+     "text": "mille milles. (le deuxième mot est une mesure de longueur, donc un nom!)"
+    },
+    {
+     "n": 35,
+     "page": 19,
+     "text": "- Millier et million sont des noms, ils s'accordent:"
+    },
+    {
+     "n": 36,
+     "page": 19,
+     "text": "trois milliers / un million / quatre millions / trois millions"
+    }
+   ]
+  },
+  "16": {
+   "ref": "Règle 16",
+   "title": "Mots commençant par ac-",
+   "file": "rules/16-debut-ac.md",
+   "section": "debuts-de-mots",
+   "pages": [
+    20
+   ],
+   "lines": [
+    {
+     "n": 16,
+     "page": 20,
+     "text": "- Les verbes commençant par ac- prennent deux cc."
+    },
+    {
+     "n": 17,
+     "page": 20,
+     "text": "Accumuler, accepter, accroître, etc."
+    },
+    {
+     "n": 18,
+     "page": 20,
+     "text": "Sauf: acquérir et s’acoquiner, qui prennent un seul c."
+    },
+    {
+     "n": 19,
+     "page": 20,
+     "text": "- Les autres mots commençant par ac-  prennent deux cc."
+    },
+    {
+     "n": 20,
+     "page": 20,
+     "text": "Accord, accès, accessoire, accueil, etc."
+    },
+    {
+     "n": 21,
+     "page": 20,
+     "text": "Sauf: acacia, académie, acajou, acariâtre, acarien, acolyte,"
+    },
+    {
+     "n": 22,
+     "page": 20,
+     "text": "acompte, acoustique, acrobate, et quelques autres, peu employés."
+    }
+   ]
+  },
+  "17": {
+   "ref": "Règle 17",
+   "title": "Mots commençant par af-",
+   "file": "rules/17-debut-af.md",
+   "section": "debuts-de-mots",
+   "pages": [
+    20
+   ],
+   "lines": [
+    {
+     "n": 16,
+     "page": 20,
+     "text": "Les mots commençant par af- prennent deux ff."
+    },
+    {
+     "n": 17,
+     "page": 20,
+     "text": "Affaire, affliger, affoler, etc."
+    },
+    {
+     "n": 18,
+     "page": 20,
+     "text": "Sauf: afin, Afrique, Afghan qui prennent un seul f."
+    }
+   ]
+  },
+  "18": {
+   "ref": "Règle 18",
+   "title": "Verbes commençant par ap-",
+   "file": "rules/18-debut-ap.md",
+   "section": "debuts-de-mots",
+   "pages": [
+    20
+   ],
+   "lines": [
+    {
+     "n": 16,
+     "page": 20,
+     "text": "appartenir, appeler, apprendre, etc."
+    },
+    {
+     "n": 17,
+     "page": 20,
+     "text": "Sauf: apaiser, apercevoir, apeurer, apitoyer, aplanir, aplatir,"
+    },
+    {
+     "n": 18,
+     "page": 20,
+     "text": "apostropher, qui prennent un seul p."
+    },
+    {
+     "n": 19,
+     "page": 20,
+     "text": "Truc: « Tandis que j’aplatissais une pièce pour l’aplanir, mon père m’apostropha"
+    },
+    {
+     "n": 20,
+     "page": 20,
+     "text": "vertement. Ma mère, apeurée, l’aperçut, l’apitoya et finit par l’apaiser. »"
+    }
+   ]
+  },
+  "19": {
+   "ref": "Règle 19",
+   "title": "Mots commençant par at-",
+   "file": "rules/19-debut-at.md",
+   "section": "debuts-de-mots",
+   "pages": [
+    21
+   ],
+   "lines": [
+    {
+     "n": 16,
+     "page": 21,
+     "text": "Les mots commençant par at- prennent deux tt."
+    },
+    {
+     "n": 17,
+     "page": 21,
+     "text": "Attaquer, attacher, attendre, attention, etc."
+    },
+    {
+     "n": 18,
+     "page": 21,
+     "text": "Sauf: atelier, athée, athlète, atlas, atlantique, atmosphère, atome, atout, atroce,"
+    },
+    {
+     "n": 19,
+     "page": 21,
+     "text": "atypique qui prennent un seul t."
+    }
+   ]
+  },
+  "20": {
+   "ref": "Règle 20",
+   "title": "Mots commençant par ir-",
+   "file": "rules/20-debut-ir.md",
+   "section": "debuts-de-mots",
+   "pages": [
+    21
+   ],
+   "lines": [
+    {
+     "n": 16,
+     "page": 21,
+     "text": "Les mots commençant par ir- prennent généralement deux rr."
+    },
+    {
+     "n": 17,
+     "page": 21,
+     "text": "irriter, irréel."
+    },
+    {
+     "n": 18,
+     "page": 21,
+     "text": "Sauf: iroquois, iranien, irakien, l’ire, l’ironie, l’iris, qui ne prennent qu’un r."
+    },
+    {
+     "n": 19,
+     "page": 21,
+     "text": "Truc: « L’Iroquois regarde avec ironie l’iris de l’Irakien et déclenche l’ire (= la"
+    },
+    {
+     "n": 20,
+     "page": 21,
+     "text": "colère) de l’Iranien. »"
+    }
+   ]
+  },
+  "21": {
+   "ref": "Règle 21",
+   "title": "Terminaison -é / -er",
+   "file": "rules/21-terminaison-e-er.md",
+   "section": "terminaisons",
+   "pages": [
+    21
+   ],
+   "lines": [
+    {
+     "n": 16,
+     "page": 21,
+     "text": "Il faut distinguer le verbe à l’infinitif (-er) et le participe passé (-é)."
+    },
+    {
+     "n": 17,
+     "page": 21,
+     "text": "- Si je peux remplacer par « vendre », c’est le verbe à l’infinitif: -er."
+    },
+    {
+     "n": 18,
+     "page": 21,
+     "text": "Nous devons réviser les règles d’orthographe. (Nous devons"
+    },
+    {
+     "n": 19,
+     "page": 21,
+     "text": "vendre…)"
+    },
+    {
+     "n": 20,
+     "page": 21,
+     "text": "- Si je peux remplacer par « vendu », c’est le participe passé: -é. (Il ne faut pas"
+    },
+    {
+     "n": 21,
+     "page": 21,
+     "text": "oublier d’appliquer les règles d’accord !)"
+    },
+    {
+     "n": 22,
+     "page": 21,
+     "text": "Nous avons bien révisé les règles d’orthographe. (Nous avons bien"
+    },
+    {
+     "n": 23,
+     "page": 21,
+     "text": "vendu…)"
+    }
+   ]
+  },
+  "22": {
+   "ref": "Règle 22",
+   "title": "Noms masculins terminés par -é",
+   "file": "rules/22-noms-masculins-en-e.md",
+   "section": "terminaisons",
+   "pages": [
+    22
+   ],
+   "lines": [
+    {
+     "n": 16,
+     "page": 22,
+     "text": "Les noms masculins terminés par -é ne prennent pas de -e."
+    },
+    {
+     "n": 17,
+     "page": 22,
+     "text": "un pavé, un curé, un arrêté, etc."
+    },
+    {
+     "n": 18,
+     "page": 22,
+     "text": "Sauf: un apogée, un athée, un lycée, un mausolée, un musée, un pygmée, un"
+    },
+    {
+     "n": 19,
+     "page": 22,
+     "text": "rez-de-chaussée, un scarabée, un trophée, qui se terminent par –ée."
+    },
+    {
+     "n": 20,
+     "page": 22,
+     "text": "Truc: « Le pygmée, qui est pourtant un athée, se recueille devant le mausolée du"
+    },
+    {
+     "n": 21,
+     "page": 22,
+     "text": "scarabée, mort à son apogée. Il se rend ensuite au musée, en passant par le lycée,"
+    },
+    {
+     "n": 22,
+     "page": 22,
+     "text": "et dépose son trophée au rez-de-chaussée. »"
+    }
+   ]
+  },
+  "23": {
+   "ref": "Règle 23",
+   "title": "Noms terminés par -el / -elle / -èle / -êle",
+   "file": "rules/23-noms-el-elle-ele.md",
+   "section": "terminaisons",
+   "pages": [
+    22
+   ],
+   "lines": [
+    {
+     "n": 16,
+     "page": 22,
+     "text": "- Noms masculins en -el:"
+    },
+    {
+     "n": 17,
+     "page": 22,
+     "text": "un manuel, un duel, un miel, un pluriel, un ciel, un appel, etc."
+    },
+    {
+     "n": 18,
+     "page": 22,
+     "text": "Sauf: un polichinelle, un rebelle, un vermicelle, un violoncelle, qui"
+    },
+    {
+     "n": 19,
+     "page": 22,
+     "text": "s’écrivent - elle."
+    },
+    {
+     "n": 20,
+     "page": 22,
+     "text": "- Noms masculins en -èle:"
+    },
+    {
+     "n": 21,
+     "page": 22,
+     "text": "un fidèle, un modèle, un zèle, un parallèle (géographie)…"
+    },
+    {
+     "n": 22,
+     "page": 22,
+     "text": "- Les noms féminins en -elle s’écrivent -elle."
+    },
+    {
+     "n": 23,
+     "page": 22,
+     "text": "une pelle, une sauterelle, une sentinelle, une selle, etc."
+    },
+    {
+     "n": 24,
+     "page": 22,
+     "text": "Sauf: la grêle, la poêle, la clientèle, la stèle."
+    }
+   ]
+  },
+  "24": {
+   "ref": "Règle 24",
+   "title": "Adjectifs terminés par -èle / -êle",
+   "file": "rules/24-adjectifs-ele.md",
+   "section": "terminaisons",
+   "pages": [
+    22
+   ],
+   "lines": [
+    {
+     "n": 16,
+     "page": 22,
+     "text": "fidèle, modèle, parallèle, etc."
+    },
+    {
+     "n": 17,
+     "page": 22,
+     "text": "Sauf: grêle et frêle, qui s’écrivent -êle."
+    }
+   ]
+  },
+  "25": {
+   "ref": "Règle 25",
+   "title": "Noms terminés par -euil / -ueil",
+   "file": "rules/25-noms-euil-ueil.md",
+   "section": "terminaisons",
+   "pages": [
+    23
+   ],
+   "lines": [
+    {
+     "n": 16,
+     "page": 23,
+     "text": "- Les noms terminés par -euil s’écrivent -euil."
+    },
+    {
+     "n": 17,
+     "page": 23,
+     "text": "un écureuil, le seuil, le deuil, le treuil"
+    },
+    {
+     "n": 18,
+     "page": 23,
+     "text": "Sauf: une feuille et ses dérivés."
+    },
+    {
+     "n": 19,
+     "page": 23,
+     "text": "- Après un g ou un c, -euil se transforme en -ueil:"
+    },
+    {
+     "n": 20,
+     "page": 23,
+     "text": "l'orgueil, le cercueil, un écueil, l'accueil, etc."
+    }
+   ]
+  },
+  "26": {
+   "ref": "Règle 26",
+   "title": "Noms terminés par -eur",
+   "file": "rules/26-noms-en-eur.md",
+   "section": "terminaisons",
+   "pages": [
+    23
+   ],
+   "lines": [
+    {
+     "n": 16,
+     "page": 23,
+     "text": "le cœur, le bonheur, la fleur, la saveur, etc."
+    },
+    {
+     "n": 17,
+     "page": 23,
+     "text": "Sauf: la demeure, l’heure, le beurre, le babeurre, le heurt, le leurre."
+    }
+   ]
+  },
+  "27": {
+   "ref": "Règle 27",
+   "title": "Noms féminins en -i",
+   "file": "rules/27-noms-feminins-en-i.md",
+   "section": "terminaisons",
+   "pages": [
+    24
+   ],
+   "lines": [
+    {
+     "n": 16,
+     "page": 24,
+     "text": "la folie, l’hypocrisie, la saisie, etc."
+    },
+    {
+     "n": 17,
+     "page": 24,
+     "text": "Sauf: la nuit, la brebis, la souris, la fourmi, la perdrix, l’abbaye."
+    },
+    {
+     "n": 18,
+     "page": 24,
+     "text": "Truc: « Chaque nuit, la brebis retrouve la souris, la fourmi et la perdrix à"
+    },
+    {
+     "n": 19,
+     "page": 24,
+     "text": "l’abbaye. »"
+    }
+   ]
+  },
+  "28": {
+   "ref": "Règle 28",
+   "title": "Noms masculins en -i",
+   "file": "rules/28-noms-masculins-en-i.md",
+   "section": "terminaisons",
+   "pages": [
+    24
+   ],
+   "lines": [
+    {
+     "n": 16,
+     "page": 24,
+     "text": "un parti, un apprenti, etc."
+    },
+    {
+     "n": 17,
+     "page": 24,
+     "text": "Certains noms masculins s’écrivent -ie: le brie, le caddie, l’impie, le sosie, le messie,"
+    },
+    {
+     "n": 18,
+     "page": 24,
+     "text": "le génie, l’incendie, le parapluie."
+    },
+    {
+     "n": 19,
+     "page": 24,
+     "text": "Truc: « Cet impie est le sosie du messie, mais il a du génie: contre l’incendie il a"
+    },
+    {
+     "n": 20,
+     "page": 24,
+     "text": "un parapluie amphibie ! »"
+    }
+   ]
+  },
+  "29": {
+   "ref": "Règle 29",
+   "title": "Participes passés terminés par le son /i/",
+   "file": "rules/29-pp-son-i.md",
+   "section": "terminaisons",
+   "pages": [
+    24
+   ],
+   "lines": [
+    {
+     "n": 16,
+     "page": 24,
+     "text": "Pour savoir si un participe passé terminé par le son /i/ s’écrit -i, -is ou -it, on l’emploie"
+    },
+    {
+     "n": 17,
+     "page": 24,
+     "text": "dans une expression au féminin afin de faire entendre la consonne finale."
+    },
+    {
+     "n": 18,
+     "page": 24,
+     "text": "parti: une personne partie"
+    },
+    {
+     "n": 19,
+     "page": 24,
+     "text": "appris: une leçon apprise"
+    },
+    {
+     "n": 20,
+     "page": 24,
+     "text": "écrit: une phrase écrite"
+    }
+   ]
+  },
+  "30": {
+   "ref": "Règle 30",
+   "title": "Noms terminés par le son /o/",
+   "file": "rules/30-noms-son-o.md",
+   "section": "terminaisons",
+   "pages": [
+    25
+   ],
+   "lines": [
+    {
+     "n": 16,
+     "page": 25,
+     "text": "Les noms terminés par le son /o/ s'écrivent -eau:"
+    },
+    {
+     "n": 17,
+     "page": 25,
+     "text": "un bateau, un château, un râteau, l'eau, l'anneau, le bouleau,..."
+    },
+    {
+     "n": 18,
+     "page": 25,
+     "text": "Sauf: (Seuls les mots courants sont cités ci-dessous. Dans le doute, il faut"
+    },
+    {
+     "n": 19,
+     "page": 25,
+     "text": "consulter le dictionnaire.)"
+    },
+    {
+     "n": 20,
+     "page": 25,
+     "text": "- Noms terminés par -yau:"
+    },
+    {
+     "n": 21,
+     "page": 25,
+     "text": "le boyau, le joyau, le noyau, le tuyau."
+    },
+    {
+     "n": 22,
+     "page": 25,
+     "text": "- Noms terminés par -o:"
+    },
+    {
+     "n": 23,
+     "page": 25,
+     "text": "bobo, concerto, halo, loto, studio, cacao, duo, lavabo, numéro, trio,"
+    },
+    {
+     "n": 24,
+     "page": 25,
+     "text": "casino, écho, lasso, piano, zéro."
+    },
+    {
+     "n": 25,
+     "page": 25,
+     "text": "- Noms terminés par -ot:"
+    },
+    {
+     "n": 26,
+     "page": 25,
+     "text": "abricot, chariot, haricot, maillot, pot, cachot, escargot, hublot, matelot,"
+    },
+    {
+     "n": 27,
+     "page": 25,
+     "text": "rabot, cahot, falot, idiot, mot, cabot, cageot, flot, îlot, paletot, sanglot,"
+    },
+    {
+     "n": 28,
+     "page": 25,
+     "text": "canot, goulot, javelot, paquebot, sot, tricot, trot."
+    },
+    {
+     "n": 29,
+     "page": 25,
+     "text": "- Autres noms:"
+    },
+    {
+     "n": 30,
+     "page": 25,
+     "text": "étau, badaud, artichaut,"
+    },
+    {
+     "n": 31,
+     "page": 25,
+     "text": "c h a u x, g a l o p, p r é a u,"
+    },
+    {
+     "n": 32,
+     "page": 25,
+     "text": "crapaud, saut, taux, dos,"
+    },
+    {
+     "n": 33,
+     "page": 25,
+     "text": "réchaud, repos, chaos,"
+    },
+    {
+     "n": 34,
+     "page": 25,
+     "text": "héros…"
+    }
+   ]
+  },
+  "31": {
+   "ref": "Règle 31",
+   "title": "Noms terminés par -oir / -oire",
+   "file": "rules/31-noms-oir-oire.md",
+   "section": "terminaisons",
+   "pages": [
+    26
+   ],
+   "lines": [
+    {
+     "n": 16,
+     "page": 26,
+     "text": "Les noms masculins se terminent souvent par -oir: ils sont dérivés d'un verbe."
+    },
+    {
+     "n": 17,
+     "page": 26,
+     "text": "un arrosoir (arroser), un bougeoir (bouger), un mouchoir (moucher)"
+    },
+    {
+     "n": 18,
+     "page": 26,
+     "text": "Les noms féminins se terminent toujours par -oire:"
+    },
+    {
+     "n": 19,
+     "page": 26,
+     "text": "une armoire, une poire, la mémoire, etc."
+    },
+    {
+     "n": 20,
+     "page": 26,
+     "text": "ainsi qu'un petit nombre de noms masculins:"
+    },
+    {
+     "n": 21,
+     "page": 26,
+     "text": "un accessoire, un auditoire, un déboire, un interrogatoire, un ivoire, un"
+    },
+    {
+     "n": 22,
+     "page": 26,
+     "text": "laboratoire, un observatoire, un réfectoire, un répertoire, un territoire."
+    }
+   ]
+  },
+  "32": {
+   "ref": "Règle 32",
+   "title": "Noms féminins terminés par -té ou -tié",
+   "file": "rules/32-noms-te-tie.md",
+   "section": "terminaisons",
+   "pages": [
+    26
+   ],
+   "lines": [
+    {
+     "n": 16,
+     "page": 26,
+     "text": "Les noms terminés par -té ou -tié ne prennent pas de -e."
+    },
+    {
+     "n": 17,
+     "page": 26,
+     "text": "l’amitié, la liberté, la solidarité, etc."
+    },
+    {
+     "n": 18,
+     "page": 26,
+     "text": "Sauf: la butée, la dictée, la jetée, la montée, la nuitée, la pâtée, la portée et les"
+    },
+    {
+     "n": 19,
+     "page": 26,
+     "text": "noms qui expriment une contenance: la pelletée, la brouettée, etc."
+    }
+   ]
+  },
+  "33": {
+   "ref": "Règle 33",
+   "title": "Mots qui se terminent par -s",
+   "file": "rules/33-mots-termines-par-s.md",
+   "section": "terminaisons",
+   "pages": [
+    26
+   ],
+   "lines": [
+    {
+     "n": 16,
+     "page": 26,
+     "text": "Il ne faut pas apprendre cette liste par cœur, mais la relire en entier chaque fois"
+    },
+    {
+     "n": 17,
+     "page": 26,
+     "text": "qu'un de ces mots est mal orthographié."
+    },
+    {
+     "n": 18,
+     "page": 26,
+     "text": "Noms et adjectifs: accès, avis, brebis, concours, corps, cours (d'eau ou leçon),"
+    },
+    {
+     "n": 19,
+     "page": 26,
+     "text": "décès, discours, fois, frais, intrus, jus, lilas, mois, parcours, pardessus, pays,"
+    },
+    {
+     "n": 20,
+     "page": 26,
+     "text": "plusieurs, poids, pois, printemps, progrès, puits, repas, secours, souris, succès,"
+    },
+    {
+     "n": 21,
+     "page": 26,
+     "text": "talus, temps, univers, velours."
+    },
+    {
+     "n": 22,
+     "page": 26,
+     "text": "Adverbes: alors, ailleurs, d’ailleurs, après, dedans, dehors, dessous, dessus,"
+    },
+    {
+     "n": 23,
+     "page": 26,
+     "text": "longtemps, moins, néanmoins, parfois, puis, quelquefois, toujours, volontiers."
+    },
+    {
+     "n": 24,
+     "page": 26,
+     "text": "Prépositions: envers, vers."
+    },
+    {
+     "n": 25,
+     "page": 26,
+     "text": "Conjonctions: dès que, tandis que"
+    }
+   ]
+  },
+  "34": {
+   "ref": "Règle 34",
+   "title": "a / à",
+   "file": "rules/34-a-a-grave.md",
+   "section": "homophones",
+   "pages": [
+    27
+   ],
+   "lines": [
+    {
+     "n": 16,
+     "page": 27,
+     "text": "- Si je peux remplacer par « avait », j’écris « a » (verbe)."
+    },
+    {
+     "n": 17,
+     "page": 27,
+     "text": "Il a un bateau. (Il avait un bateau.)"
+    },
+    {
+     "n": 18,
+     "page": 27,
+     "text": "- Si je ne peux pas remplacer par « avait », j’écris « à » (préposition)."
+    },
+    {
+     "n": 19,
+     "page": 27,
+     "text": "Va à Genève ! (Va avait Genève: impossible !)"
+    }
+   ]
+  },
+  "35": {
+   "ref": "Règle 35",
+   "title": "et / est",
+   "file": "rules/35-et-est.md",
+   "section": "homophones",
+   "pages": [
+    27
+   ],
+   "lines": [
+    {
+     "n": 16,
+     "page": 27,
+     "text": "- Si je peux remplacer par « était », j’écris « est » (verbe)."
+    },
+    {
+     "n": 17,
+     "page": 27,
+     "text": "Il est tombé. (Il était tombé.)"
+    },
+    {
+     "n": 18,
+     "page": 27,
+     "text": "- Si je ne peux pas remplacer par « était », j’écris « et » (conjonction de"
+    },
+    {
+     "n": 19,
+     "page": 27,
+     "text": "coordination)."
+    },
+    {
+     "n": 20,
+     "page": 27,
+     "text": "Il achète du pain et du lait. (…du pain était du lait: impossible !)"
+    }
+   ]
+  },
+  "36": {
+   "ref": "Règle 36",
+   "title": "ce / se – c’est / s’est",
+   "file": "rules/36-ce-se-cest-sest.md",
+   "section": "homophones",
+   "pages": [
+    27
+   ],
+   "lines": [
+    {
+     "n": 16,
+     "page": 27,
+     "text": "- Si je peux conjuguer (je me (je m'), tu te (tu t'), il se (il s')): j'écris se / s'"
+    },
+    {
+     "n": 17,
+     "page": 27,
+     "text": "Jean se lave. (Je me lave, tu te laves !) = verbe se laver"
+    },
+    {
+     "n": 18,
+     "page": 27,
+     "text": "L'oiseau s'est envolé. (Je me suis envolé.) = verbe s’envoler"
+    },
+    {
+     "n": 19,
+     "page": 27,
+     "text": "- Si je ne peux pas conjuguer, j'écris ce / c'est"
+    },
+    {
+     "n": 20,
+     "page": 27,
+     "text": "C'est lui. Ce sont eux. (pronoms démonstratifs)"
+    },
+    {
+     "n": 21,
+     "page": 27,
+     "text": "Ce chat miaule. (déterminant démonstratif)"
+    }
+   ]
+  },
+  "37": {
+   "ref": "Règle 37",
+   "title": "ces / ses",
+   "file": "rules/37-ces-ses.md",
+   "section": "homophones",
+   "pages": [
+    28
+   ],
+   "lines": [
+    {
+     "n": 16,
+     "page": 28,
+     "text": "- Si je peux remplacer par son ou sa, j'écris ses ! (déterminant possessif)"
+    },
+    {
+     "n": 17,
+     "page": 28,
+     "text": "Ses enfants sont sages. (Ce sont les siens !)"
+    },
+    {
+     "n": 18,
+     "page": 28,
+     "text": "Son enfant est sage."
+    },
+    {
+     "n": 19,
+     "page": 28,
+     "text": "- Si je peux remplacer par ce, cet, cette, j'écris ces ! (déterminant"
+    },
+    {
+     "n": 20,
+     "page": 28,
+     "text": "démonstratif)"
+    },
+    {
+     "n": 21,
+     "page": 28,
+     "text": "Ces enfants sont sages. (Je les montre !)"
+    },
+    {
+     "n": 22,
+     "page": 28,
+     "text": "Cet enfant est sage."
+    },
+    {
+     "n": 23,
+     "page": 28,
+     "text": "Nuances:"
+    },
+    {
+     "n": 24,
+     "page": 28,
+     "text": "Attention aux nuances de sens que l'on donne à la phrase !"
+    },
+    {
+     "n": 25,
+     "page": 28,
+     "text": "Tu devrais prendre ces assiettes. (Celles-ci !)"
+    },
+    {
+     "n": 26,
+     "page": 28,
+     "text": "Tu devrais prendre ses assiettes. (Les siennes.)"
+    }
+   ]
+  },
+  "38": {
+   "ref": "Règle 38",
+   "title": "la / l’a / l’as / là / las",
+   "file": "rules/38-la-la-las.md",
+   "section": "homophones",
+   "pages": [
+    28
+   ],
+   "lines": [
+    {
+     "n": 16,
+     "page": 28,
+     "text": "- Si je peux remplacer par « l’avait  / l’avais», j’écris « l’a / l’as »."
+    },
+    {
+     "n": 17,
+     "page": 28,
+     "text": "Il l'a mangé. (Il l’avait mangé.)"
+    },
+    {
+     "n": 18,
+     "page": 28,
+     "text": "Tu l’as bu. (Tu l’avais bu)."
+    },
+    {
+     "n": 19,
+     "page": 28,
+     "text": "- Si je ne peux pas remplacer par « l’avait / l’avais », j’écris « la »."
+    },
+    {
+     "n": 20,
+     "page": 28,
+     "text": "Il la voit. (Il l’avait voit: impossible !)"
+    },
+    {
+     "n": 21,
+     "page": 28,
+     "text": "Il voit la fleur rose."
+    },
+    {
+     "n": 22,
+     "page": 28,
+     "text": "- Si je peux remplacer par « ici », j’écris « là »."
+    },
+    {
+     "n": 23,
+     "page": 28,
+     "text": "Reste là ! (Reste ici !)"
+    },
+    {
+     "n": 24,
+     "page": 28,
+     "text": "« là » peut aussi s’employer avec un démonstratif. (Ne pas oublier le trait"
+    },
+    {
+     "n": 25,
+     "page": 28,
+     "text": "d’union !)"
+    },
+    {
+     "n": 26,
+     "page": 28,
+     "text": "Ce jour-là, il faisait beau."
+    }
+   ]
+  },
+  "39": {
+   "ref": "Règle 39",
+   "title": "leur / leurs",
+   "file": "rules/39-leur-leurs.md",
+   "section": "homophones",
+   "pages": [
+    29
+   ],
+   "lines": [
+    {
+     "n": 16,
+     "page": 29,
+     "text": "Pour savoir si « leur » s’accorde, il faut mettre la phrase au singulier."
+    },
+    {
+     "n": 17,
+     "page": 29,
+     "text": "- Si « leur » est placé devant un verbe, il est invariable."
+    },
+    {
+     "n": 18,
+     "page": 29,
+     "text": "Je leur donne à manger."
+    },
+    {
+     "n": 19,
+     "page": 29,
+     "text": "Ils leur donnent à boire."
+    },
+    {
+     "n": 20,
+     "page": 29,
+     "text": "- Si « leur » est devant un GN, « leur » est un déterminant qui s’accorde"
+    },
+    {
+     "n": 21,
+     "page": 29,
+     "text": "avec le nom. (Attention: leur peut se mettre au pluriel, mais n’a pas de"
+    },
+    {
+     "n": 22,
+     "page": 29,
+     "text": "féminin !)"
+    },
+    {
+     "n": 23,
+     "page": 29,
+     "text": "Leur ami va arriver."
+    },
+    {
+     "n": 24,
+     "page": 29,
+     "text": "Leur amie va arriver."
+    },
+    {
+     "n": 25,
+     "page": 29,
+     "text": "Leurs amis vont arriver."
+    },
+    {
+     "n": 26,
+     "page": 29,
+     "text": "Leurs amies vont arriver."
+    },
+    {
+     "n": 27,
+     "page": 29,
+     "text": "Attention à l’expression « les leurs » (pronom possessif) !"
+    },
+    {
+     "n": 28,
+     "page": 29,
+     "text": "Dans ce tas de souliers, ils ont trouvé les leurs."
+    }
+   ]
+  },
+  "40": {
+   "ref": "Règle 40",
+   "title": "ma / m’a / m’as – mon / m’ont – ta / t’a – ton / t’ont",
+   "file": "rules/40-ma-mon-ta-ton.md",
+   "section": "homophones",
+   "pages": [
+    29
+   ],
+   "lines": [
+    {
+     "n": 16,
+     "page": 29,
+     "text": "- « ma / mon / ta / ton » s’emploient devant un GN."
+    },
+    {
+     "n": 17,
+     "page": 29,
+     "text": "Ma vue baisse. Ton livre est déchiré."
+    },
+    {
+     "n": 18,
+     "page": 29,
+     "text": "- « m’a / m’as / m’ont / t’a / t’as / t’ont » s’emploient devant un participe"
+    },
+    {
+     "n": 19,
+     "page": 29,
+     "text": "passé."
+    },
+    {
+     "n": 20,
+     "page": 29,
+     "text": "Il m’a parlé. Tu m’as souri. Ils t’ont écrit."
+    }
+   ]
+  },
+  "41": {
+   "ref": "Règle 41",
+   "title": "mes / mets / met / m’es / m’est / mais",
+   "file": "rules/41-mes-mets-mais.md",
+   "section": "homophones",
+   "pages": [
+    30
+   ],
+   "lines": [
+    {
+     "n": 16,
+     "page": 30,
+     "text": "- « mes » s’emploie devant un GN."
+    },
+    {
+     "n": 17,
+     "page": 30,
+     "text": "Mes doigts sont tachés d’encre."
+    },
+    {
+     "n": 18,
+     "page": 30,
+     "text": "- « met / mets » sont les formes conjuguées du verbe « mettre »."
+    },
+    {
+     "n": 19,
+     "page": 30,
+     "text": "Je mets la table. Il met les bouchées doubles."
+    },
+    {
+     "n": 20,
+     "page": 30,
+     "text": "Il peut aussi s’agir du nom « le mets »."
+    },
+    {
+     "n": 21,
+     "page": 30,
+     "text": "J’apprécie beaucoup les mets épicés."
+    },
+    {
+     "n": 22,
+     "page": 30,
+     "text": "- « m’es / m’est » = pronom + verbe être."
+    },
+    {
+     "n": 23,
+     "page": 30,
+     "text": "Tu m’es très sympathique. Il m’est très utile."
+    },
+    {
+     "n": 24,
+     "page": 30,
+     "text": "- « mais » est une conjonction de coordination."
+    },
+    {
+     "n": 25,
+     "page": 30,
+     "text": "J’irai à Paris, mais je n’irai pas à Rome."
+    }
+   ]
+  },
+  "42": {
+   "ref": "Règle 42",
+   "title": "même",
+   "file": "rules/42-meme.md",
+   "section": "homophones",
+   "pages": [
+    30
+   ],
+   "lines": [
+    {
+     "n": 16,
+     "page": 30,
+     "text": "- Si « même » est adjectif, il s’accorde avec le nom ou le pronom."
+    },
+    {
+     "n": 17,
+     "page": 30,
+     "text": "La même leçon, les mêmes lettres (sens de semblable)"
+    },
+    {
+     "n": 18,
+     "page": 30,
+     "text": "Vous-mêmes, elles-mêmes, eux-mêmes (renforce le pronom)"
+    },
+    {
+     "n": 19,
+     "page": 30,
+     "text": "Attention à la forme de politesse: « vous-même » !"
+    },
+    {
+     "n": 20,
+     "page": 30,
+     "text": "Monsieur, faites-le vous-même !"
+    },
+    {
+     "n": 21,
+     "page": 30,
+     "text": "- Si « même » est adverbe (au sens de « aussi » ou pour marquer une"
+    },
+    {
+     "n": 22,
+     "page": 30,
+     "text": "gradation), il est invariable.:"
+    },
+    {
+     "n": 23,
+     "page": 30,
+     "text": "Ils chantaient même la nuit."
+    },
+    {
+     "n": 24,
+     "page": 30,
+     "text": "- Si « même » est un pronom, il est précédé d'un article défini et s’accorde:"
+    },
+    {
+     "n": 25,
+     "page": 30,
+     "text": "Ce sont toujours les mêmes qui gagnent."
+    }
+   ]
+  },
+  "43": {
+   "ref": "Règle 43",
+   "title": "notre, le nôtre / votre, le vôtre",
+   "file": "rules/43-notre-votre.md",
+   "section": "homophones",
+   "pages": [
+    31
+   ],
+   "lines": [
+    {
+     "n": 16,
+     "page": 31,
+     "text": "Notre immense entreprise."
+    },
+    {
+     "n": 17,
+     "page": 31,
+     "text": "Votre expérience est importante."
+    },
+    {
+     "n": 18,
+     "page": 31,
+     "text": "Prenez votre dossier !"
+    },
+    {
+     "n": 19,
+     "page": 31,
+     "text": "Pronoms possessifs: après un article (le, la, les, au, du, etc), on place un"
+    },
+    {
+     "n": 20,
+     "page": 31,
+     "text": "circonflexe sur le ô."
+    },
+    {
+     "n": 21,
+     "page": 31,
+     "text": "Cette entreprise ? C'est la nôtre."
+    },
+    {
+     "n": 22,
+     "page": 31,
+     "text": "Les champs que vous voyez là-bas, ce sont les nôtres."
+    }
+   ]
+  },
+  "44": {
+   "ref": "Règle 44",
+   "title": "on / on n’",
+   "file": "rules/44-on-on-n.md",
+   "section": "homophones",
+   "pages": [
+    31
+   ],
+   "lines": [
+    {
+     "n": 16,
+     "page": 31,
+     "text": "Pour distinguer « on » de « on n' », il suffit de chercher la deuxième partie de la"
+    },
+    {
+     "n": 17,
+     "page": 31,
+     "text": "négation (ne…pas, ne…jamais, ne…plus, ne…que, ne…rien, ne…personne, etc.)."
+    },
+    {
+     "n": 18,
+     "page": 31,
+     "text": "- on:"
+    },
+    {
+     "n": 19,
+     "page": 31,
+     "text": "On entend du bruit. (Nous entendons du bruit.)"
+    },
+    {
+     "n": 20,
+     "page": 31,
+     "text": "On entend mal. (Nous entendons mal.)"
+    },
+    {
+     "n": 21,
+     "page": 31,
+     "text": "- on n':"
+    },
+    {
+     "n": 22,
+     "page": 31,
+     "text": "On n'entend pas la sonnerie."
+    },
+    {
+     "n": 23,
+     "page": 31,
+     "text": "On n'entend que toi ! On n’entend personne."
+    }
+   ]
+  },
+  "45": {
+   "ref": "Règle 45",
+   "title": "on / ont",
+   "file": "rules/45-on-ont.md",
+   "section": "homophones",
+   "pages": [
+    31
+   ],
+   "lines": [
+    {
+     "n": 16,
+     "page": 31,
+     "text": "- Si je peux remplacer par « avaient », j’écris « ont » (verbe)."
+    },
+    {
+     "n": 17,
+     "page": 31,
+     "text": "Ils ont bien ri. (Ils avaient bien ri.)"
+    },
+    {
+     "n": 18,
+     "page": 31,
+     "text": "- Si je ne peux pas remplacer par « avaient », j’écris « on » (pronom)."
+    },
+    {
+     "n": 19,
+     "page": 31,
+     "text": "On se voit quand ? (Avaient se voit quand ?: impossible !)"
+    }
+   ]
+  },
+  "46": {
+   "ref": "Règle 46",
+   "title": "ou / où",
+   "file": "rules/46-ou-ou.md",
+   "section": "homophones",
+   "pages": [
+    32
+   ],
+   "lines": [
+    {
+     "n": 16,
+     "page": 32,
+     "text": "- Si je peux remplacer par « ou bien », j’écris « ou »:"
+    },
+    {
+     "n": 17,
+     "page": 32,
+     "text": "C'est toi ou lui. (C'est toi ou bien lui.)"
+    },
+    {
+     "n": 18,
+     "page": 32,
+     "text": "Une pomme ou une poire. (Une pomme ou bien une"
+    },
+    {
+     "n": 19,
+     "page": 32,
+     "text": "poire.)"
+    },
+    {
+     "n": 20,
+     "page": 32,
+     "text": "- Si je ne peux pas remplacer par « ou bien », j’écris « où »:"
+    },
+    {
+     "n": 21,
+     "page": 32,
+     "text": "Où vas-tu ? (Ou bien vas-tu ?: impossible !)"
+    },
+    {
+     "n": 22,
+     "page": 32,
+     "text": "La source où buvaient les troupeaux est tarie. (La source ou bien"
+    },
+    {
+     "n": 23,
+     "page": 32,
+     "text": "buvaient...: impossible !)"
+    }
+   ]
+  },
+  "47": {
+   "ref": "Règle 47",
+   "title": "peu / peux / peut",
+   "file": "rules/47-peu-peux-peut.md",
+   "section": "homophones",
+   "pages": [
+    32
+   ],
+   "lines": [
+    {
+     "n": 16,
+     "page": 32,
+     "text": "- J'écris « peu » quand ce mot signifie «pas beaucoup»."
+    },
+    {
+     "n": 17,
+     "page": 32,
+     "text": "J'ai peu d'argent en poche."
+    },
+    {
+     "n": 18,
+     "page": 32,
+     "text": "On l’emploie aussi dans les expressions « un peu » et « un peu de… »."
+    },
+    {
+     "n": 19,
+     "page": 32,
+     "text": "J’ai un peu de peine à te comprendre."
+    },
+    {
+     "n": 20,
+     "page": 32,
+     "text": "- Autrement, c'est le verbe pouvoir: peux, peut."
+    },
+    {
+     "n": 21,
+     "page": 32,
+     "text": "Tu peux venir avec moi. Il peut t'aider ?"
+    }
+   ]
+  },
+  "48": {
+   "ref": "Règle 48",
+   "title": "plus tôt / plutôt",
+   "file": "rules/48-plus-tot-plutot.md",
+   "section": "homophones",
+   "pages": [
+    32,
+    33
+   ],
+   "lines": [
+    {
+     "n": 16,
+     "page": 32,
+     "text": "- Si je peux remplacer par « plus tard », j’écris « plus tôt » en deux mots."
+    },
+    {
+     "n": 17,
+     "page": 32,
+     "text": "Venez plus tôt si vous voulez avoir de la place. (Venez plus tard.)"
+    },
+    {
+     "n": 18,
+     "page": 32,
+     "text": "- Si je ne peux pas remplacer par « plus tard », j’écris « plutôt » en un"
+    },
+    {
+     "n": 19,
+     "page": 32,
+     "text": "seul mot. Il exprime alors une préférence."
+    },
+    {
+     "n": 20,
+     "page": 32,
+     "text": "Plutôt souffrir que mourir..."
+    }
+   ]
+  },
+  "49": {
+   "ref": "Règle 49",
+   "title": "près de / prêt à",
+   "file": "rules/49-pres-de-pret-a.md",
+   "section": "homophones",
+   "pages": [
+    34
+   ],
+   "lines": [
+    {
+     "n": 16,
+     "page": 34,
+     "text": "- Si je peux remplacer par « loin de », j’écris « près » (préposition)."
+    },
+    {
+     "n": 17,
+     "page": 34,
+     "text": "Il est près de moi. (Il est loin de moi.)"
+    },
+    {
+     "n": 18,
+     "page": 34,
+     "text": "- Si je peux remplacer par « disposé à », j’écris « prêt » (adjectif)."
+    },
+    {
+     "n": 19,
+     "page": 34,
+     "text": "Ils sont prêts à partir. (Ils sont disposés à partir.)"
+    }
+   ]
+  },
+  "50": {
+   "ref": "Règle 50",
+   "title": "quand / quant / qu’en",
+   "file": "rules/50-quand-quant-quen.md",
+   "section": "homophones",
+   "pages": [
+    34
+   ],
+   "lines": [
+    {
+     "n": 16,
+     "page": 34,
+     "text": "- Quand se remplace par « lorsque » ou « à quel moment »:"
+    },
+    {
+     "n": 17,
+     "page": 34,
+     "text": "Je viendrai quand j’aurai le temps. (lorsque j’aurai le temps)"
+    },
+    {
+     "n": 18,
+     "page": 34,
+     "text": "Quand irez-vous ? (A quel moment irez-vous ?)"
+    },
+    {
+     "n": 19,
+     "page": 34,
+     "text": "- Quant est toujours utilisé dans les expressions « quant à… » « quant"
+    },
+    {
+     "n": 20,
+     "page": 34,
+     "text": "au… »."
+    },
+    {
+     "n": 21,
+     "page": 34,
+     "text": "Quant à moi, je reste. (En ce qui me concerne, je reste)"
+    },
+    {
+     "n": 22,
+     "page": 34,
+     "text": "- Qu'en  = que + en."
+    },
+    {
+     "n": 23,
+     "page": 34,
+     "text": "Qu’en dites-vous ? (Que dites-vous de cela ? )"
+    },
+    {
+     "n": 24,
+     "page": 34,
+     "text": "Je ne prends mes vacances qu’en été."
+    }
+   ]
+  },
+  "51": {
+   "ref": "Règle 51",
+   "title": "quel / quelle / quels / quelles / qu’elle / qu’elles",
+   "file": "rules/51-quel-quelle.md",
+   "section": "homophones",
+   "pages": [
+    34
+   ],
+   "lines": [
+    {
+     "n": 16,
+     "page": 34,
+     "text": "- « Quel », « quelle », « quels », « quelles » introduisent un GN."
+    },
+    {
+     "n": 17,
+     "page": 34,
+     "text": "Quel train prends-tu ? Quelle règle difficile !"
+    },
+    {
+     "n": 18,
+     "page": 34,
+     "text": "- « Qu'elle » et « qu'elles » sont suivis d'un verbe. On peut remplacer par"
+    },
+    {
+     "n": 19,
+     "page": 34,
+     "text": "« qu’il / qu’ils »."
+    },
+    {
+     "n": 20,
+     "page": 34,
+     "text": "Il ne faut plus qu'elle sorte seule. (Il ne faut plus qu’il sorte seul.)"
+    },
+    {
+     "n": 21,
+     "page": 34,
+     "text": "Je me rends bien compte qu'elles feront ce qu'elles veulent. (…"
+    },
+    {
+     "n": 22,
+     "page": 34,
+     "text": "qu’ils feront ce qu’ils veulent.)"
+    }
+   ]
+  },
+  "52": {
+   "ref": "Règle 52",
+   "title": "quelque",
+   "file": "rules/52-quelque.md",
+   "section": "homophones",
+   "pages": [
+    35
+   ],
+   "lines": [
+    {
+     "n": 16,
+     "page": 35,
+     "text": "- Si « quelque » a le sens de plusieurs, le groupe nominal est au pluriel."
+    },
+    {
+     "n": 17,
+     "page": 35,
+     "text": "J'ai mangé quelques fruits et bu quelques rafraîchissements."
+    },
+    {
+     "n": 18,
+     "page": 35,
+     "text": "- Si « quelque » a le sens de: un, du, certain, quelconque... le groupe"
+    },
+    {
+     "n": 19,
+     "page": 35,
+     "text": "nominal est au singulier."
+    },
+    {
+     "n": 20,
+     "page": 35,
+     "text": "Cette industrie a entraîné quelque embauche dans la région."
+    },
+    {
+     "n": 21,
+     "page": 35,
+     "text": "- Si « quelque » a le sens de environ, il est invariable."
+    },
+    {
+     "n": 22,
+     "page": 35,
+     "text": "Ce livre coûte quelque trente francs."
+    },
+    {
+     "n": 23,
+     "page": 35,
+     "text": "- Si « quelque » est placé devant un adjectif ou un participe passé et qu’il a"
+    },
+    {
+     "n": 24,
+     "page": 35,
+     "text": "le sens de « aussi » ou « si », il est invariable."
+    },
+    {
+     "n": 25,
+     "page": 35,
+     "text": "Quelque intelligentes qu’elles soient, elles ne répondent jamais."
+    },
+    {
+     "n": 26,
+     "page": 35,
+     "text": "(= Aussi intelligentes qu’elles soient…)"
+    },
+    {
+     "n": 27,
+     "page": 35,
+     "text": "- Placé avant les verbes « être », « devoir » ou « pouvoir » au subjonctif,"
+    },
+    {
+     "n": 28,
+     "page": 35,
+     "text": "« quel que » s’écrit en deux mots et s’accorde avec le sujet du verbe."
+    },
+    {
+     "n": 29,
+     "page": 35,
+     "text": "Quelles que soient ses excuses, je ne les accepterai pas."
+    },
+    {
+     "n": 30,
+     "page": 35,
+     "text": "Quel que puisse être son âge, il mérite son résultat."
+    }
+   ]
+  },
+  "53": {
+   "ref": "Règle 53",
+   "title": "quelquefois / quelques fois",
+   "file": "rules/53-quelquefois.md",
+   "section": "homophones",
+   "pages": [
+    35
+   ],
+   "lines": [
+    {
+     "n": 16,
+     "page": 35,
+     "text": "- Quelquefois s’écrit en un seul mot quand on peut le remplacer par"
+    },
+    {
+     "n": 17,
+     "page": 35,
+     "text": "« parfois » et le déplacer dans la phrase."
+    },
+    {
+     "n": 18,
+     "page": 35,
+     "text": "Quelquefois, il y a de la brume."
+    },
+    {
+     "n": 19,
+     "page": 35,
+     "text": "- Quelques fois s’écrit en deux mots quand on peut le remplacer par"
+    },
+    {
+     "n": 20,
+     "page": 35,
+     "text": "« plusieurs fois »."
+    },
+    {
+     "n": 21,
+     "page": 35,
+     "text": "Je lui ai dit quelques fois de vérifier ses affaires, mais il ne m’a pas"
+    },
+    {
+     "n": 22,
+     "page": 35,
+     "text": "écouté."
+    }
+   ]
+  },
+  "54": {
+   "ref": "Règle 54",
+   "title": "quoique / quoi que",
+   "file": "rules/54-quoique-quoi-que.md",
+   "section": "homophones",
+   "pages": [
+    36
+   ],
+   "lines": [
+    {
+     "n": 16,
+     "page": 36,
+     "text": "- Si je peux remplacer par « bien que », j’écris « quoique » en un seul mot."
+    },
+    {
+     "n": 17,
+     "page": 36,
+     "text": "Quoique très moderne, il n'a pas de téléphone portable."
+    },
+    {
+     "n": 18,
+     "page": 36,
+     "text": "( Bien que très moderne, il n’a pas de téléphone portable.)"
+    },
+    {
+     "n": 19,
+     "page": 36,
+     "text": "-Si je peux remplacer par « quelle que soit la chose que », j’écris « quoi"
+    },
+    {
+     "n": 20,
+     "page": 36,
+     "text": "que » en deux mots."
+    },
+    {
+     "n": 21,
+     "page": 36,
+     "text": "Quoi que tu dises, tu ne me convaincras pas."
+    },
+    {
+     "n": 22,
+     "page": 36,
+     "text": "(Quelle que soit la chose que tu dis, tu ne me convaincras pas.)"
+    }
+   ]
+  },
+  "55": {
+   "ref": "Règle 55",
+   "title": "sa / ça",
+   "file": "rules/55-sa-ca.md",
+   "section": "homophones",
+   "pages": [
+    36
+   ],
+   "lines": [
+    {
+     "n": 16,
+     "page": 36,
+     "text": "Il faut distinguer « sa » (déterminant possessif) et « ça » (pronom démonstratif)."
+    },
+    {
+     "n": 17,
+     "page": 36,
+     "text": "- Le déterminant « sa » s’emploie devant un nom."
+    },
+    {
+     "n": 18,
+     "page": 36,
+     "text": "Il a reçu sa nouvelle montre."
+    },
+    {
+     "n": 19,
+     "page": 36,
+     "text": "- Si je peux remplacer par « cela », j’écris « ça »."
+    },
+    {
+     "n": 20,
+     "page": 36,
+     "text": "Je me trompe toujours: ça m’énerve ! (Cela m’énerve !)"
+    }
+   ]
+  },
+  "56": {
+   "ref": "Règle 56",
+   "title": "s’en / sens / sent / sans / c’en",
+   "file": "rules/56-sen-sens-sans.md",
+   "section": "homophones",
+   "pages": [
+    36
+   ],
+   "lines": [
+    {
+     "n": 16,
+     "page": 36,
+     "text": "- « s'en » = « se » + « en », est suivi d’un verbe pronominal."
+    },
+    {
+     "n": 17,
+     "page": 36,
+     "text": "Il s'en donnera, de la peine. (C’est le verbe se donner de la peine.)"
+    },
+    {
+     "n": 18,
+     "page": 36,
+     "text": "- « sens » ou « sent »: verbe sentir. Pour le reconnaître, on peut le mettre au"
+    },
+    {
+     "n": 19,
+     "page": 36,
+     "text": "pluriel."
+    },
+    {
+     "n": 20,
+     "page": 36,
+     "text": "Tu sens cette fumée ? (Vous sentez cette fumée ?)"
+    },
+    {
+     "n": 21,
+     "page": 36,
+     "text": "- « sans » est une préposition qui signifie « pas de »."
+    },
+    {
+     "n": 22,
+     "page": 36,
+     "text": "Il est sorti sans parapluie."
+    },
+    {
+     "n": 23,
+     "page": 36,
+     "text": "- « C’en » = « ce » + « en », est suivi d’un verbe"
+    },
+    {
+     "n": 24,
+     "page": 36,
+     "text": "C’en est trop ! (C’est trop !)"
+    }
+   ]
+  },
+  "57": {
+   "ref": "Règle 57",
+   "title": "si / s’y / -ci / ci-",
+   "file": "rules/57-si-sy-ci.md",
+   "section": "homophones",
+   "pages": [
+    37
+   ],
+   "lines": [
+    {
+     "n": 16,
+     "page": 37,
+     "text": "- « Si » est soit un adverbe (= tellement), soit une conjonction de"
+    },
+    {
+     "n": 17,
+     "page": 37,
+     "text": "subordination."
+    },
+    {
+     "n": 18,
+     "page": 37,
+     "text": "Il est si fort ! (Il est tellement fort !)"
+    },
+    {
+     "n": 19,
+     "page": 37,
+     "text": "Si tu travaillais mieux, tu réussirais."
+    },
+    {
+     "n": 20,
+     "page": 37,
+     "text": "- Si je peux conjuguer, j’écris « s’y ». (y = à cet endroit)"
+    },
+    {
+     "n": 21,
+     "page": 37,
+     "text": "Il s’y rend. (Je m’y rends. Tu t’y rends.)"
+    },
+    {
+     "n": 22,
+     "page": 37,
+     "text": "- « Ci » s’emploie quand on veut montrer quelqu’un ou quelque chose. Il"
+    },
+    {
+     "n": 23,
+     "page": 37,
+     "text": "s’emploie généralement avec un déterminant démonstratif."
+    },
+    {
+     "n": 24,
+     "page": 37,
+     "text": "Ces jours-ci, celui-ci, ci-joint, ci-dessus…"
+    }
+   ]
+  },
+  "58": {
+   "ref": "Règle 58",
+   "title": "tout",
+   "file": "rules/58-tout.md",
+   "section": "homophones",
+   "pages": [
+    38
+   ],
+   "lines": [
+    {
+     "n": 16,
+     "page": 38,
+     "text": "- Si « tout » est déterminant, il s’accorde avec le nom qui suit et le s du"
+    },
+    {
+     "n": 17,
+     "page": 38,
+     "text": "mot tous est alors muet."
+    },
+    {
+     "n": 18,
+     "page": 38,
+     "text": "tout le monde, toute la famille,"
+    },
+    {
+     "n": 19,
+     "page": 38,
+     "text": "tous les enfants, toutes les filles"
+    },
+    {
+     "n": 20,
+     "page": 38,
+     "text": "- Si « tout » est adverbe (il signifie alors tout à fait, entièrement), il est"
+    },
+    {
+     "n": 21,
+     "page": 38,
+     "text": "variable devant un adjectif féminin commençant par une consonne ou"
+    },
+    {
+     "n": 22,
+     "page": 38,
+     "text": "un h aspiré; il est invariable dans les autres cas."
+    },
+    {
+     "n": 23,
+     "page": 38,
+     "text": "Ils sont tout blancs, tout énervés, tout heureux."
+    },
+    {
+     "n": 24,
+     "page": 38,
+     "text": "Elles sont  tout attristées."
+    },
+    {
+     "n": 25,
+     "page": 38,
+     "text": "Elles sont toutes contentes. (adj. fém. commençant par consonne)"
+    },
+    {
+     "n": 26,
+     "page": 38,
+     "text": "Elles sont toutes honteuses. (h aspiré: la honte)"
+    },
+    {
+     "n": 27,
+     "page": 38,
+     "text": "Elle est tout habile. (h muet: l’habileté)"
+    },
+    {
+     "n": 28,
+     "page": 38,
+     "text": "- S’il est pronom indéfini, il varie en genre et en nombre, et le s du mot"
+    },
+    {
+     "n": 29,
+     "page": 38,
+     "text": "« tous » se prononce."
+    },
+    {
+     "n": 30,
+     "page": 38,
+     "text": "Ces hommes aiment tous le hockey."
+    },
+    {
+     "n": 31,
+     "page": 38,
+     "text": "Ces filles, je leur ai toutes parlé."
+    },
+    {
+     "n": 32,
+     "page": 38,
+     "text": "Tout est blanc de neige."
+    },
+    {
+     "n": 33,
+     "page": 38,
+     "text": "- « Tout » peut être un nom."
+    },
+    {
+     "n": 34,
+     "page": 38,
+     "text": "Il prit les lettres et les documents et examina le tout."
+    },
+    {
+     "n": 35,
+     "page": 38,
+     "text": "J’ai risqué le tout pour le tout."
+    },
+    {
+     "n": 36,
+     "page": 38,
+     "text": "- Attention aux nuances de sens !"
+    },
+    {
+     "n": 37,
+     "page": 38,
+     "text": "Ils sont tout contents. (adverbe = tout à fait)"
+    },
+    {
+     "n": 38,
+     "page": 38,
+     "text": "Ils sont tous contents. (pronom)"
+    }
+   ]
+  },
+  "59": {
+   "ref": "Règle 59",
+   "title": "Participes présents et adjectifs verbaux",
+   "file": "rules/59-participes-presents.md",
+   "section": "homophones",
+   "pages": [
+    39
+   ],
+   "lines": [
+    {
+     "n": 16,
+     "page": 39,
+     "text": "Le participe présent se termine toujours en -ant; il est invariable. Il exprime une"
+    },
+    {
+     "n": 17,
+     "page": 39,
+     "text": "action, il est le noyau d'un groupe verbal et peut introduire des CV ou des Ct"
+    },
+    {
+     "n": 18,
+     "page": 39,
+     "text": "indiquant une nuance sémantique."
+    },
+    {
+     "n": 19,
+     "page": 39,
+     "text": "Ils attendent depuis une heure, espérant obtenir des billets."
+    },
+    {
+     "n": 20,
+     "page": 39,
+     "text": "L'adjectif exprime un état, une qualité et non une action. On peut toujours le"
+    },
+    {
+     "n": 21,
+     "page": 39,
+     "text": "remplacer par un autre adjectif; il s’accorde."
+    },
+    {
+     "n": 22,
+     "page": 39,
+     "text": "Les rosiers grimpants sont magnifiques."
+    },
+    {
+     "n": 23,
+     "page": 39,
+     "text": "Attention, certains adjectifs verbaux et participes présents ont une orthographe"
+    },
+    {
+     "n": 24,
+     "page": 39,
+     "text": "différente:"
+    },
+    {
+     "n": 25,
+     "page": 39,
+     "text": "Part. présent"
+    },
+    {
+     "n": 26,
+     "page": 39,
+     "text": "Adj. verbal"
+    },
+    {
+     "n": 27,
+     "page": 39,
+     "text": "adhérant"
+    },
+    {
+     "n": 28,
+     "page": 39,
+     "text": "adhérent"
+    },
+    {
+     "n": 29,
+     "page": 39,
+     "text": "coïncidant"
+    },
+    {
+     "n": 30,
+     "page": 39,
+     "text": "coïncident"
+    },
+    {
+     "n": 31,
+     "page": 39,
+     "text": "communiquant"
+    },
+    {
+     "n": 32,
+     "page": 39,
+     "text": "communicant"
+    },
+    {
+     "n": 33,
+     "page": 39,
+     "text": "convainquant"
+    },
+    {
+     "n": 34,
+     "page": 39,
+     "text": "convaincant"
+    },
+    {
+     "n": 35,
+     "page": 39,
+     "text": "différant"
+    },
+    {
+     "n": 36,
+     "page": 39,
+     "text": "différent"
+    },
+    {
+     "n": 37,
+     "page": 39,
+     "text": "divergeant"
+    },
+    {
+     "n": 38,
+     "page": 39,
+     "text": "divergent"
+    },
+    {
+     "n": 39,
+     "page": 39,
+     "text": "équivalant"
+    },
+    {
+     "n": 40,
+     "page": 39,
+     "text": "équivalent"
+    },
+    {
+     "n": 41,
+     "page": 39,
+     "text": "excellant"
+    },
+    {
+     "n": 42,
+     "page": 39,
+     "text": "excellent"
+    },
+    {
+     "n": 43,
+     "page": 39,
+     "text": "fatiguant"
+    },
+    {
+     "n": 44,
+     "page": 39,
+     "text": "fatigant"
+    },
+    {
+     "n": 45,
+     "page": 39,
+     "text": "Part. présent"
+    },
+    {
+     "n": 46,
+     "page": 39,
+     "text": "Adj. verbal"
+    },
+    {
+     "n": 47,
+     "page": 39,
+     "text": "influant"
+    },
+    {
+     "n": 48,
+     "page": 39,
+     "text": "influent"
+    },
+    {
+     "n": 49,
+     "page": 39,
+     "text": "intriguant"
+    },
+    {
+     "n": 50,
+     "page": 39,
+     "text": "intrigant"
+    },
+    {
+     "n": 51,
+     "page": 39,
+     "text": "naviguant"
+    },
+    {
+     "n": 52,
+     "page": 39,
+     "text": "navigant"
+    },
+    {
+     "n": 53,
+     "page": 39,
+     "text": "négligeant"
+    },
+    {
+     "n": 54,
+     "page": 39,
+     "text": "négligent"
+    },
+    {
+     "n": 55,
+     "page": 39,
+     "text": "précédant"
+    },
+    {
+     "n": 56,
+     "page": 39,
+     "text": "précédent"
+    },
+    {
+     "n": 57,
+     "page": 39,
+     "text": "provoquant"
+    },
+    {
+     "n": 58,
+     "page": 39,
+     "text": "provocant"
+    },
+    {
+     "n": 59,
+     "page": 39,
+     "text": "somnolant"
+    },
+    {
+     "n": 60,
+     "page": 39,
+     "text": "somnolent"
+    },
+    {
+     "n": 61,
+     "page": 39,
+     "text": "suffoquant"
+    },
+    {
+     "n": 62,
+     "page": 39,
+     "text": "suffocant"
+    },
+    {
+     "n": 63,
+     "page": 39,
+     "text": "vaquant"
+    },
+    {
+     "n": 64,
+     "page": 39,
+     "text": "vacant"
+    },
+    {
+     "n": 65,
+     "page": 39,
+     "text": "Ils ont l’habitude de travaux fatigants. (adjectif verbal: on peut le"
+    },
+    {
+     "n": 66,
+     "page": 39,
+     "text": "remplacer par difficiles)"
+    },
+    {
+     "n": 67,
+     "page": 39,
+     "text": "Il ne faut pas abuser des exercices fatiguant le corps. (participe"
+    },
+    {
+     "n": 68,
+     "page": 39,
+     "text": "présent: on ne peut pas le remplacer par un adjectif et il introduit un"
+    },
+    {
+     "n": 69,
+     "page": 39,
+     "text": "CVD)"
+    }
+   ]
+  }
+ },
+ "mots_a_savoir": {
+  "ref": "Mots à savoir",
+  "file": "mots-a-savoir.md",
+  "entries": [
+   {
+    "text": "faire",
+    "page": 40
+   },
+   {
+    "text": "dire",
+    "page": 40
+   },
+   {
+    "text": "comme",
+    "page": 40
+   },
+   {
+    "text": "mais",
+    "page": 40
+   },
+   {
+    "text": "pouvoir",
+    "page": 40
+   },
+   {
+    "text": "avec",
+    "page": 40
+   },
+   {
+    "text": "aller",
+    "page": 40
+   },
+   {
+    "text": "voir",
+    "page": 40
+   },
+   {
+    "text": "bien",
+    "page": 40
+   },
+   {
+    "text": "sans",
+    "page": 40
+   },
+   {
+    "text": "homme",
+    "page": 40
+   },
+   {
+    "text": "deux",
+    "page": 40
+   },
+   {
+    "text": "mari",
+    "page": 40
+   },
+   {
+    "text": "moi",
+    "page": 40
+   },
+   {
+    "text": "vouloir",
+    "page": 40
+   },
+   {
+    "text": "femme",
+    "page": 40
+   },
+   {
+    "text": "venir",
+    "page": 40
+   },
+   {
+    "text": "grand",
+    "page": 40
+   },
+   {
+    "text": "celui",
+    "page": 40
+   },
+   {
+    "text": "devoir",
+    "page": 40
+   },
+   {
+    "text": "là",
+    "page": 40
+   },
+   {
+    "text": "jour",
+    "page": 40
+   },
+   {
+    "text": "prendre",
+    "page": 40
+   },
+   {
+    "text": "même",
+    "page": 40
+   },
+   {
+    "text": "votre",
+    "page": 40
+   },
+   {
+    "text": "tout",
+    "page": 40
+   },
+   {
+    "text": "rien",
+    "page": 40
+   },
+   {
+    "text": "encore",
+    "page": 40
+   },
+   {
+    "text": "petit",
+    "page": 40
+   },
+   {
+    "text": "aussi",
+    "page": 40
+   },
+   {
+    "text": "quelque",
+    "page": 40
+   },
+   {
+    "text": "dont",
+    "page": 40
+   },
+   {
+    "text": "mer",
+    "page": 40
+   },
+   {
+    "text": "trouver",
+    "page": 40
+   },
+   {
+    "text": "donner",
+    "page": 40
+   },
+   {
+    "text": "temps",
+    "page": 40
+   },
+   {
+    "text": "ça",
+    "page": 40
+   },
+   {
+    "text": "peu",
+    "page": 40
+   },
+   {
+    "text": "falloir",
+    "page": 40
+   },
+   {
+    "text": "sous",
+    "page": 40
+   },
+   {
+    "text": "parler",
+    "page": 40
+   },
+   {
+    "text": "alors",
+    "page": 40
+   },
+   {
+    "text": "main",
+    "page": 40
+   },
+   {
+    "text": "chose",
+    "page": 40
+   },
+   {
+    "text": "ton",
+    "page": 40
+   },
+   {
+    "text": "mettre",
+    "page": 40
+   },
+   {
+    "text": "vie",
+    "page": 40
+   },
+   {
+    "text": "savoir",
+    "page": 40
+   },
+   {
+    "text": "yeux",
+    "page": 40
+   },
+   {
+    "text": "passer",
+    "page": 40
+   },
+   {
+    "text": "autre",
+    "page": 40
+   },
+   {
+    "text": "après",
+    "page": 40
+   },
+   {
+    "text": "regarder",
+    "page": 40
+   },
+   {
+    "text": "toujours",
+    "page": 40
+   },
+   {
+    "text": "puis",
+    "page": 40
+   },
+   {
+    "text": "jamais",
+    "page": 40
+   },
+   {
+    "text": "cela",
+    "page": 40
+   },
+   {
+    "text": "aimer",
+    "page": 40
+   },
+   {
+    "text": "non",
+    "page": 40
+   },
+   {
+    "text": "heure",
+    "page": 40
+   },
+   {
+    "text": "croire",
+    "page": 40
+   },
+   {
+    "text": "cent",
+    "page": 40
+   },
+   {
+    "text": "monde",
+    "page": 40
+   },
+   {
+    "text": "entre",
+    "page": 40
+   },
+   {
+    "text": "donc",
+    "page": 40
+   },
+   {
+    "text": "enfant",
+    "page": 40
+   },
+   {
+    "text": "fois",
+    "page": 40
+   },
+   {
+    "text": "seul",
+    "page": 40
+   },
+   {
+    "text": "vers",
+    "page": 40
+   },
+   {
+    "text": "chez",
+    "page": 40
+   },
+   {
+    "text": "demander",
+    "page": 40
+   },
+   {
+    "text": "jeune",
+    "page": 40
+   },
+   {
+    "text": "jusque",
+    "page": 40
+   },
+   {
+    "text": "très",
+    "page": 40
+   },
+   {
+    "text": "moment",
+    "page": 40
+   },
+   {
+    "text": "rester",
+    "page": 40
+   },
+   {
+    "text": "répondre",
+    "page": 40
+   },
+   {
+    "text": "entendre",
+    "page": 40
+   },
+   {
+    "text": "tête",
+    "page": 40
+   },
+   {
+    "text": "père",
+    "page": 40
+   },
+   {
+    "text": "fille",
+    "page": 40
+   },
+   {
+    "text": "mille",
+    "page": 40
+   },
+   {
+    "text": "premier",
+    "page": 40
+   },
+   {
+    "text": "car",
+    "page": 40
+   },
+   {
+    "text": "bon",
+    "page": 40
+   },
+   {
+    "text": "trois",
+    "page": 40
+   },
+   {
+    "text": "coeur",
+    "page": 40
+   },
+   {
+    "text": "ainsi",
+    "page": 40
+   },
+   {
+    "text": "an",
+    "page": 40
+   },
+   {
+    "text": "quatre",
+    "page": 40
+   },
+   {
+    "text": "terre",
+    "page": 40
+   },
+   {
+    "text": "contre",
+    "page": 40
+   },
+   {
+    "text": "dieu",
+    "page": 40
+   },
+   {
+    "text": "monsieur",
+    "page": 40
+   },
+   {
+    "text": "voix",
+    "page": 40
+   },
+   {
+    "text": "penser",
+    "page": 40
+   },
+   {
+    "text": "quel",
+    "page": 40
+   },
+   {
+    "text": "arriver",
+    "page": 40
+   },
+   {
+    "text": "maison",
+    "page": 40
+   },
+   {
+    "text": "devant",
+    "page": 40
+   },
+   {
+    "text": "coup",
+    "page": 40
+   },
+   {
+    "text": "beau",
+    "page": 40
+   },
+   {
+    "text": "connaître",
+    "page": 40
+   },
+   {
+    "text": "devenir",
+    "page": 40
+   },
+   {
+    "text": "air",
+    "page": 40
+   },
+   {
+    "text": "mot",
+    "page": 40
+   },
+   {
+    "text": "nuit",
+    "page": 40
+   },
+   {
+    "text": "eau",
+    "page": 40
+   },
+   {
+    "text": "sentir",
+    "page": 40
+   },
+   {
+    "text": "vieux",
+    "page": 40
+   },
+   {
+    "text": "sembler",
+    "page": 40
+   },
+   {
+    "text": "moins",
+    "page": 40
+   },
+   {
+    "text": "tenir",
+    "page": 40
+   },
+   {
+    "text": "ici",
+    "page": 40
+   },
+   {
+    "text": "comprendre",
+    "page": 40
+   },
+   {
+    "text": "oui",
+    "page": 40
+   },
+   {
+    "text": "rendre",
+    "page": 40
+   },
+   {
+    "text": "toi",
+    "page": 40
+   },
+   {
+    "text": "vingt",
+    "page": 40
+   },
+   {
+    "text": "depuis",
+    "page": 40
+   },
+   {
+    "text": "attendre",
+    "page": 40
+   },
+   {
+    "text": "sortir",
+    "page": 40
+   },
+   {
+    "text": "ami",
+    "page": 40
+   },
+   {
+    "text": "trop",
+    "page": 40
+   },
+   {
+    "text": "porte",
+    "page": 40
+   },
+   {
+    "text": "lequel",
+    "page": 40
+   },
+   {
+    "text": "chaque",
+    "page": 40
+   },
+   {
+    "text": "amour",
+    "page": 40
+   },
+   {
+    "text": "pendant",
+    "page": 40
+   },
+   {
+    "text": "déjà",
+    "page": 40
+   },
+   {
+    "text": "pied",
+    "page": 40
+   },
+   {
+    "text": "tant",
+    "page": 40
+   },
+   {
+    "text": "gens",
+    "page": 40
+   },
+   {
+    "text": "parce que",
+    "page": 40
+   },
+   {
+    "text": "nom",
+    "page": 40
+   },
+   {
+    "text": "vivre",
+    "page": 40
+   },
+   {
+    "text": "entrer",
+    "page": 40
+   },
+   {
+    "text": "reprendre",
+    "page": 40
+   },
+   {
+    "text": "porter",
+    "page": 40
+   },
+   {
+    "text": "pays",
+    "page": 40
+   },
+   {
+    "text": "ciel",
+    "page": 40
+   },
+   {
+    "text": "avant",
+    "page": 40
+   },
+   {
+    "text": "frère",
+    "page": 40
+   },
+   {
+    "text": "regard",
+    "page": 40
+   },
+   {
+    "text": "chercher",
+    "page": 40
+   },
+   {
+    "text": "âme",
+    "page": 41
+   },
+   {
+    "text": "côté",
+    "page": 41
+   },
+   {
+    "text": "mort",
+    "page": 41
+   },
+   {
+    "text": "enfin",
+    "page": 41
+   },
+   {
+    "text": "revenir",
+    "page": 41
+   },
+   {
+    "text": "noir",
+    "page": 41
+   },
+   {
+    "text": "esprit",
+    "page": 41
+   },
+   {
+    "text": "maintenant",
+    "page": 41
+   },
+   {
+    "text": "nouveau",
+    "page": 41
+   },
+   {
+    "text": "ville",
+    "page": 41
+   },
+   {
+    "text": "rue",
+    "page": 41
+   },
+   {
+    "text": "appeler",
+    "page": 41
+   },
+   {
+    "text": "soir",
+    "page": 41
+   },
+   {
+    "text": "chambre",
+    "page": 41
+   },
+   {
+    "text": "mourir",
+    "page": 41
+   },
+   {
+    "text": "pas",
+    "page": 41
+   },
+   {
+    "text": "partir",
+    "page": 41
+   },
+   {
+    "text": "cinq",
+    "page": 41
+   },
+   {
+    "text": "soleil",
+    "page": 41
+   },
+   {
+    "text": "dernier",
+    "page": 41
+   },
+   {
+    "text": "jeter",
+    "page": 41
+   },
+   {
+    "text": "dix",
+    "page": 41
+   },
+   {
+    "text": "roi",
+    "page": 41
+   },
+   {
+    "text": "état",
+    "page": 41
+   },
+   {
+    "text": "corps",
+    "page": 41
+   },
+   {
+    "text": "beaucoup",
+    "page": 41
+   },
+   {
+    "text": "suivre",
+    "page": 41
+   },
+   {
+    "text": "bras",
+    "page": 41
+   },
+   {
+    "text": "écrire",
+    "page": 41
+   },
+   {
+    "text": "blanc",
+    "page": 41
+   },
+   {
+    "text": "montrer",
+    "page": 41
+   },
+   {
+    "text": "tomber",
+    "page": 41
+   },
+   {
+    "text": "place",
+    "page": 41
+   },
+   {
+    "text": "ouvrir",
+    "page": 41
+   },
+   {
+    "text": "ah",
+    "page": 41
+   },
+   {
+    "text": "parti",
+    "page": 41
+   },
+   {
+    "text": "assez",
+    "page": 41
+   },
+   {
+    "text": "leur",
+    "page": 41
+   },
+   {
+    "text": "cher",
+    "page": 41
+   },
+   {
+    "text": "voilà",
+    "page": 41
+   },
+   {
+    "text": "année",
+    "page": 41
+   },
+   {
+    "text": "loin",
+    "page": 41
+   },
+   {
+    "text": "point",
+    "page": 41
+   },
+   {
+    "text": "visage",
+    "page": 41
+   },
+   {
+    "text": "bruit",
+    "page": 41
+   },
+   {
+    "text": "lettre",
+    "page": 41
+   },
+   {
+    "text": "franc",
+    "page": 41
+   },
+   {
+    "text": "fond",
+    "page": 41
+   },
+   {
+    "text": "force",
+    "page": 41
+   },
+   {
+    "text": "effet",
+    "page": 41
+   },
+   {
+    "text": "arrêter",
+    "page": 41
+   },
+   {
+    "text": "perdre",
+    "page": 41
+   },
+   {
+    "text": "commencer",
+    "page": 41
+   },
+   {
+    "text": "paraître",
+    "page": 41
+   },
+   {
+    "text": "aucun",
+    "page": 41
+   },
+   {
+    "text": "marcher",
+    "page": 41
+   },
+   {
+    "text": "milieu",
+    "page": 41
+   },
+   {
+    "text": "saint",
+    "page": 41
+   },
+   {
+    "text": "idée",
+    "page": 41
+   },
+   {
+    "text": "presque",
+    "page": 41
+   },
+   {
+    "text": "ailleurs",
+    "page": 41
+   },
+   {
+    "text": "travail",
+    "page": 41
+   },
+   {
+    "text": "lumière",
+    "page": 41
+   },
+   {
+    "text": "long",
+    "page": 41
+   },
+   {
+    "text": "seulement",
+    "page": 41
+   },
+   {
+    "text": "mois",
+    "page": 41
+   },
+   {
+    "text": "fils",
+    "page": 41
+   },
+   {
+    "text": "neuf",
+    "page": 41
+   },
+   {
+    "text": "tel",
+    "page": 41
+   },
+   {
+    "text": "lever",
+    "page": 41
+   },
+   {
+    "text": "raison",
+    "page": 41
+   },
+   {
+    "text": "permettre",
+    "page": 41
+   },
+   {
+    "text": "gouvernement",
+    "page": 41
+   },
+   {
+    "text": "pauvre",
+    "page": 41
+   },
+   {
+    "text": "asseoir",
+    "page": 41
+   },
+   {
+    "text": "plein",
+    "page": 41
+   },
+   {
+    "text": "personne",
+    "page": 41
+   },
+   {
+    "text": "vrai",
+    "page": 41
+   },
+   {
+    "text": "peuple",
+    "page": 41
+   },
+   {
+    "text": "fait",
+    "page": 41
+   },
+   {
+    "text": "parole",
+    "page": 41
+   },
+   {
+    "text": "guerre",
+    "page": 41
+   },
+   {
+    "text": "toute",
+    "page": 41
+   },
+   {
+    "text": "écouter",
+    "page": 41
+   },
+   {
+    "text": "pensée",
+    "page": 41
+   },
+   {
+    "text": "affaire",
+    "page": 41
+   },
+   {
+    "text": "quoi",
+    "page": 41
+   },
+   {
+    "text": "matin",
+    "page": 41
+   },
+   {
+    "text": "pierre",
+    "page": 41
+   },
+   {
+    "text": "monter",
+    "page": 41
+   },
+   {
+    "text": "bas",
+    "page": 41
+   },
+   {
+    "text": "vent",
+    "page": 41
+   },
+   {
+    "text": "doute",
+    "page": 41
+   },
+   {
+    "text": "front",
+    "page": 41
+   },
+   {
+    "text": "ombre",
+    "page": 41
+   },
+   {
+    "text": "part",
+    "page": 41
+   },
+   {
+    "text": "maître",
+    "page": 41
+   },
+   {
+    "text": "aujourd'hui",
+    "page": 41
+   },
+   {
+    "text": "besoin",
+    "page": 41
+   },
+   {
+    "text": "question",
+    "page": 41
+   },
+   {
+    "text": "apercevoir",
+    "page": 41
+   },
+   {
+    "text": "recevoir",
+    "page": 41
+   },
+   {
+    "text": "mieux",
+    "page": 41
+   },
+   {
+    "text": "peine",
+    "page": 41
+   },
+   {
+    "text": "tour",
+    "page": 41
+   },
+   {
+    "text": "servir",
+    "page": 41
+   },
+   {
+    "text": "oh",
+    "page": 41
+   },
+   {
+    "text": "autour",
+    "page": 41
+   },
+   {
+    "text": "près",
+    "page": 41
+   },
+   {
+    "text": "finir",
+    "page": 41
+   },
+   {
+    "text": "famille",
+    "page": 41
+   },
+   {
+    "text": "pourquoi",
+    "page": 41
+   },
+   {
+    "text": "souvent",
+    "page": 41
+   },
+   {
+    "text": "rire",
+    "page": 41
+   },
+   {
+    "text": "dessus",
+    "page": 41
+   },
+   {
+    "text": "madame",
+    "page": 41
+   },
+   {
+    "text": "sorte",
+    "page": 41
+   },
+   {
+    "text": "figure",
+    "page": 41
+   },
+   {
+    "text": "droit",
+    "page": 41
+   },
+   {
+    "text": "eh",
+    "page": 41
+   },
+   {
+    "text": "peur",
+    "page": 41
+   },
+   {
+    "text": "bout",
+    "page": 41
+   },
+   {
+    "text": "lieu",
+    "page": 41
+   },
+   {
+    "text": "silence",
+    "page": 41
+   },
+   {
+    "text": "gros",
+    "page": 41
+   },
+   {
+    "text": "chef",
+    "page": 41
+   },
+   {
+    "text": "six",
+    "page": 41
+   },
+   {
+    "text": "bois",
+    "page": 41
+   },
+   {
+    "text": "histoire",
+    "page": 41
+   },
+   {
+    "text": "crier",
+    "page": 41
+   },
+   {
+    "text": "jouer",
+    "page": 41
+   },
+   {
+    "text": "feu",
+    "page": 41
+   },
+   {
+    "text": "tourner",
+    "page": 41
+   },
+   {
+    "text": "doux",
+    "page": 41
+   },
+   {
+    "text": "longtemps",
+    "page": 41
+   },
+   {
+    "text": "fort",
+    "page": 41
+   },
+   {
+    "text": "heureux",
+    "page": 41
+   },
+   {
+    "text": "garder",
+    "page": 41
+   },
+   {
+    "text": "partie",
+    "page": 41
+   },
+   {
+    "text": "face",
+    "page": 41
+   },
+   {
+    "text": "mouvement",
+    "page": 41
+   },
+   {
+    "text": "fin",
+    "page": 41
+   },
+   {
+    "text": "reconnaître",
+    "page": 41
+   },
+   {
+    "text": "quitter",
+    "page": 41
+   },
+   {
+    "text": "comment",
+    "page": 41
+   },
+   {
+    "text": "route",
+    "page": 41
+   },
+   {
+    "text": "dès",
+    "page": 41
+   },
+   {
+    "text": "manger",
+    "page": 41
+   },
+   {
+    "text": "livre",
+    "page": 41
+   },
+   {
+    "text": "arbre",
+    "page": 41
+   },
+   {
+    "text": "courir",
+    "page": 41
+   },
+   {
+    "text": "cas",
+    "page": 41
+   },
+   {
+    "text": "huit",
+    "page": 41
+   },
+   {
+    "text": "lorsque",
+    "page": 41
+   },
+   {
+    "text": "mur",
+    "page": 41
+   },
+   {
+    "text": "ordre",
+    "page": 41
+   },
+   {
+    "text": "continuer",
+    "page": 41
+   },
+   {
+    "text": "est",
+    "page": 41
+   },
+   {
+    "text": "bonheur",
+    "page": 41
+   },
+   {
+    "text": "oublier",
+    "page": 41
+   },
+   {
+    "text": "descendre",
+    "page": 41
+   },
+   {
+    "text": "haut",
+    "page": 41
+   },
+   {
+    "text": "intérêt",
+    "page": 41
+   },
+   {
+    "text": "cacher",
+    "page": 41
+   },
+   {
+    "text": "l'un",
+    "page": 42
+   },
+   {
+    "text": "chacun",
+    "page": 42
+   },
+   {
+    "text": "profond",
+    "page": 42
+   },
+   {
+    "text": "argent",
+    "page": 42
+   },
+   {
+    "text": "cause",
+    "page": 42
+   },
+   {
+    "text": "poser",
+    "page": 42
+   },
+   {
+    "text": "autant",
+    "page": 42
+   },
+   {
+    "text": "travers",
+    "page": 42
+   },
+   {
+    "text": "instant",
+    "page": 42
+   },
+   {
+    "text": "façon",
+    "page": 42
+   },
+   {
+    "text": "d'abord",
+    "page": 42
+   },
+   {
+    "text": "oeil",
+    "page": 42
+   },
+   {
+    "text": "tirer",
+    "page": 42
+   },
+   {
+    "text": "forme",
+    "page": 42
+   },
+   {
+    "text": "présenter",
+    "page": 42
+   },
+   {
+    "text": "ajouter",
+    "page": 42
+   },
+   {
+    "text": "agir",
+    "page": 42
+   },
+   {
+    "text": "retrouver",
+    "page": 42
+   },
+   {
+    "text": "chemin",
+    "page": 42
+   },
+   {
+    "text": "cheveu",
+    "page": 42
+   },
+   {
+    "text": "offrir",
+    "page": 42
+   },
+   {
+    "text": "surtout",
+    "page": 42
+   },
+   {
+    "text": "certain",
+    "page": 42
+   },
+   {
+    "text": "plaisir",
+    "page": 42
+   },
+   {
+    "text": "suite",
+    "page": 42
+   },
+   {
+    "text": "apprendre",
+    "page": 42
+   },
+   {
+    "text": "malgré",
+    "page": 42
+   },
+   {
+    "text": "tuer",
+    "page": 42
+   },
+   {
+    "text": "rouge",
+    "page": 42
+   },
+   {
+    "text": "sang",
+    "page": 42
+   },
+   {
+    "text": "retourner",
+    "page": 42
+   },
+   {
+    "text": "rencontrer",
+    "page": 42
+   },
+   {
+    "text": "sentiment",
+    "page": 42
+   },
+   {
+    "text": "fleur",
+    "page": 42
+   },
+   {
+    "text": "cependant",
+    "page": 42
+   },
+   {
+    "text": "service",
+    "page": 42
+   },
+   {
+    "text": "envoyer",
+    "page": 42
+   },
+   {
+    "text": "plusieurs",
+    "page": 42
+   },
+   {
+    "text": "table",
+    "page": 42
+   },
+   {
+    "text": "vite",
+    "page": 42
+   },
+   {
+    "text": "paix",
+    "page": 42
+   },
+   {
+    "text": "moyen",
+    "page": 42
+   },
+   {
+    "text": "dormir",
+    "page": 42
+   },
+   {
+    "text": "pousser",
+    "page": 42
+   },
+   {
+    "text": "lit",
+    "page": 42
+   },
+   {
+    "text": "humain",
+    "page": 42
+   },
+   {
+    "text": "voiture",
+    "page": 42
+   },
+   {
+    "text": "rappeler",
+    "page": 42
+   },
+   {
+    "text": "être",
+    "page": 42
+   },
+   {
+    "text": "lire",
+    "page": 42
+   },
+   {
+    "text": "général",
+    "page": 42
+   },
+   {
+    "text": "nature",
+    "page": 42
+   },
+   {
+    "text": "or",
+    "page": 42
+   },
+   {
+    "text": "français",
+    "page": 42
+   },
+   {
+    "text": "joie",
+    "page": 42
+   },
+   {
+    "text": "sept",
+    "page": 42
+   },
+   {
+    "text": "tard",
+    "page": 42
+   },
+   {
+    "text": "président",
+    "page": 42
+   },
+   {
+    "text": "pourtant",
+    "page": 42
+   },
+   {
+    "text": "bouche",
+    "page": 42
+   },
+   {
+    "text": "changer",
+    "page": 42
+   },
+   {
+    "text": "essayer",
+    "page": 42
+   },
+   {
+    "text": "froid",
+    "page": 42
+   },
+   {
+    "text": "compter",
+    "page": 42
+   },
+   {
+    "text": "sens",
+    "page": 42
+   },
+   {
+    "text": "occuper",
+    "page": 42
+   },
+   {
+    "text": "cri",
+    "page": 42
+   },
+   {
+    "text": "espèce",
+    "page": 42
+   },
+   {
+    "text": "expliquer",
+    "page": 42
+   },
+   {
+    "text": "cheval",
+    "page": 42
+   },
+   {
+    "text": "loi",
+    "page": 42
+   },
+   {
+    "text": "sombre",
+    "page": 42
+   },
+   {
+    "text": "ci",
+    "page": 42
+   },
+   {
+    "text": "sûr",
+    "page": 42
+   },
+   {
+    "text": "voici",
+    "page": 42
+   },
+   {
+    "text": "ancien",
+    "page": 42
+   },
+   {
+    "text": "tandis que",
+    "page": 42
+   },
+   {
+    "text": "frapper",
+    "page": 42
+   },
+   {
+    "text": "ministre",
+    "page": 42
+   },
+   {
+    "text": "puisque",
+    "page": 42
+   },
+   {
+    "text": "selon",
+    "page": 42
+   },
+   {
+    "text": "travailler",
+    "page": 42
+   },
+   {
+    "text": "propre",
+    "page": 42
+   },
+   {
+    "text": "obtenir",
+    "page": 42
+   },
+   {
+    "text": "rentrer",
+    "page": 42
+   },
+   {
+    "text": "mal",
+    "page": 42
+   },
+   {
+    "text": "pleurer",
+    "page": 42
+   },
+   {
+    "text": "société",
+    "page": 42
+   },
+   {
+    "text": "répéter",
+    "page": 42
+   },
+   {
+    "text": "parfois",
+    "page": 42
+   },
+   {
+    "text": "politique",
+    "page": 42
+   },
+   {
+    "text": "oreille",
+    "page": 42
+   },
+   {
+    "text": "payer",
+    "page": 42
+   },
+   {
+    "text": "apporter",
+    "page": 42
+   },
+   {
+    "text": "fenêtre",
+    "page": 42
+   },
+   {
+    "text": "derrière",
+    "page": 42
+   },
+   {
+    "text": "possible",
+    "page": 42
+   },
+   {
+    "text": "fortune",
+    "page": 42
+   },
+   {
+    "text": "compte",
+    "page": 42
+   },
+   {
+    "text": "champ",
+    "page": 42
+   },
+   {
+    "text": "manier",
+    "page": 42
+   },
+   {
+    "text": "vraiment",
+    "page": 42
+   },
+   {
+    "text": "immense",
+    "page": 42
+   },
+   {
+    "text": "exister",
+    "page": 42
+   },
+   {
+    "text": "action",
+    "page": 42
+   },
+   {
+    "text": "boire",
+    "page": 42
+   },
+   {
+    "text": "public",
+    "page": 42
+   },
+   {
+    "text": "pareil",
+    "page": 42
+   },
+   {
+    "text": "garçon",
+    "page": 42
+   },
+   {
+    "text": "bleu",
+    "page": 42
+   },
+   {
+    "text": "exemple",
+    "page": 42
+   },
+   {
+    "text": "sourire",
+    "page": 42
+   },
+   {
+    "text": "couleur",
+    "page": 42
+   },
+   {
+    "text": "coucher",
+    "page": 42
+   },
+   {
+    "text": "papier",
+    "page": 42
+   },
+   {
+    "text": "d'autres",
+    "page": 42
+   },
+   {
+    "text": "bientôt",
+    "page": 42
+   },
+   {
+    "text": "causer",
+    "page": 42
+   },
+   {
+    "text": "pièce",
+    "page": 42
+   },
+   {
+    "text": "montagne",
+    "page": 42
+   },
+   {
+    "text": "sol",
+    "page": 42
+   },
+   {
+    "text": "oeuvre",
+    "page": 42
+   },
+   {
+    "text": "partout",
+    "page": 42
+   },
+   {
+    "text": "trente",
+    "page": 42
+   },
+   {
+    "text": "cours",
+    "page": 42
+   },
+   {
+    "text": "raconter",
+    "page": 42
+   },
+   {
+    "text": "serrer",
+    "page": 42
+   },
+   {
+    "text": "songer",
+    "page": 42
+   },
+   {
+    "text": "désir",
+    "page": 42
+   },
+   {
+    "text": "manquer",
+    "page": 42
+   },
+   {
+    "text": "cour",
+    "page": 42
+   },
+   {
+    "text": "nommer",
+    "page": 42
+   },
+   {
+    "text": "bord",
+    "page": 42
+   },
+   {
+    "text": "douleur",
+    "page": 42
+   },
+   {
+    "text": "conduire",
+    "page": 42
+   },
+   {
+    "text": "salle",
+    "page": 42
+   },
+   {
+    "text": "saisir",
+    "page": 42
+   },
+   {
+    "text": "entier",
+    "page": 42
+   },
+   {
+    "text": "projet",
+    "page": 42
+   },
+   {
+    "text": "demeurer",
+    "page": 42
+   },
+   {
+    "text": "simple",
+    "page": 42
+   },
+   {
+    "text": "étude",
+    "page": 42
+   },
+   {
+    "text": "remettre",
+    "page": 42
+   },
+   {
+    "text": "journal",
+    "page": 42
+   },
+   {
+    "text": "geste",
+    "page": 42
+   },
+   {
+    "text": "disparaître",
+    "page": 42
+   },
+   {
+    "text": "battre",
+    "page": 42
+   },
+   {
+    "text": "toucher",
+    "page": 42
+   },
+   {
+    "text": "situation",
+    "page": 42
+   },
+   {
+    "text": "oiseau",
+    "page": 42
+   },
+   {
+    "text": "nécessaire",
+    "page": 42
+   },
+   {
+    "text": "siècle",
+    "page": 42
+   },
+   {
+    "text": "apparaître",
+    "page": 42
+   },
+   {
+    "text": "souffrir",
+    "page": 42
+   },
+   {
+    "text": "million",
+    "page": 42
+   },
+   {
+    "text": "prix",
+    "page": 42
+   },
+   {
+    "text": "groupe",
+    "page": 42
+   },
+   {
+    "text": "centre",
+    "page": 42
+   },
+   {
+    "text": "malheur",
+    "page": 42
+   },
+   {
+    "text": "honneur",
+    "page": 43
+   },
+   {
+    "text": "fermer",
+    "page": 43
+   },
+   {
+    "text": "accepter",
+    "page": 43
+   },
+   {
+    "text": "garde",
+    "page": 43
+   },
+   {
+    "text": "mauvais",
+    "page": 43
+   },
+   {
+    "text": "tendre",
+    "page": 43
+   },
+   {
+    "text": "naître",
+    "page": 43
+   },
+   {
+    "text": "sauver",
+    "page": 43
+   },
+   {
+    "text": "parmi",
+    "page": 43
+   },
+   {
+    "text": "problème",
+    "page": 43
+   },
+   {
+    "text": "larme",
+    "page": 43
+   },
+   {
+    "text": "avancer",
+    "page": 43
+   },
+   {
+    "text": "chien",
+    "page": 43
+   },
+   {
+    "text": "peau",
+    "page": 43
+   },
+   {
+    "text": "reste",
+    "page": 43
+   },
+   {
+    "text": "traverser",
+    "page": 43
+   },
+   {
+    "text": "nombre",
+    "page": 43
+   },
+   {
+    "text": "debout",
+    "page": 43
+   },
+   {
+    "text": "mesure",
+    "page": 43
+   },
+   {
+    "text": "social",
+    "page": 43
+   },
+   {
+    "text": "souvenir",
+    "page": 43
+   },
+   {
+    "text": "article",
+    "page": 43
+   },
+   {
+    "text": "vue",
+    "page": 43
+   },
+   {
+    "text": "couvrir",
+    "page": 43
+   },
+   {
+    "text": "âge",
+    "page": 43
+   },
+   {
+    "text": "gagner",
+    "page": 43
+   },
+   {
+    "text": "système",
+    "page": 43
+   },
+   {
+    "text": "former",
+    "page": 43
+   },
+   {
+    "text": "plaire",
+    "page": 43
+   },
+   {
+    "text": "effort",
+    "page": 43
+   },
+   {
+    "text": "embrasser",
+    "page": 43
+   },
+   {
+    "text": "rêve",
+    "page": 43
+   },
+   {
+    "text": "oser",
+    "page": 43
+   },
+   {
+    "text": "afin de",
+    "page": 43
+   },
+   {
+    "text": "passion",
+    "page": 43
+   },
+   {
+    "text": "auquel",
+    "page": 43
+   },
+   {
+    "text": "empêcher",
+    "page": 43
+   },
+   {
+    "text": "rapport",
+    "page": 43
+   },
+   {
+    "text": "refuser",
+    "page": 43
+   },
+   {
+    "text": "important",
+    "page": 43
+   },
+   {
+    "text": "décider",
+    "page": 43
+   },
+   {
+    "text": "produire",
+    "page": 43
+   },
+   {
+    "text": "soldat",
+    "page": 43
+   },
+   {
+    "text": "lèvre",
+    "page": 43
+   },
+   {
+    "text": "signe",
+    "page": 43
+   },
+   {
+    "text": "vérité",
+    "page": 43
+   },
+   {
+    "text": "charger",
+    "page": 43
+   },
+   {
+    "text": "mariage",
+    "page": 43
+   },
+   {
+    "text": "mêler",
+    "page": 43
+   },
+   {
+    "text": "espérer",
+    "page": 43
+   },
+   {
+    "text": "plan",
+    "page": 43
+   },
+   {
+    "text": "cesser",
+    "page": 43
+   },
+   {
+    "text": "ressembler",
+    "page": 43
+   },
+   {
+    "text": "dos",
+    "page": 43
+   },
+   {
+    "text": "marche",
+    "page": 43
+   },
+   {
+    "text": "dame",
+    "page": 43
+   },
+   {
+    "text": "chanter",
+    "page": 43
+   },
+   {
+    "text": "plutôt",
+    "page": 43
+   },
+   {
+    "text": "conseil",
+    "page": 43
+   },
+   {
+    "text": "sou",
+    "page": 43
+   },
+   {
+    "text": "triste",
+    "page": 43
+   },
+   {
+    "text": "coin",
+    "page": 43
+   },
+   {
+    "text": "jardin",
+    "page": 43
+   },
+   {
+    "text": "joli",
+    "page": 43
+   },
+   {
+    "text": "soit",
+    "page": 43
+   },
+   {
+    "text": "doigt",
+    "page": 43
+   },
+   {
+    "text": "objet",
+    "page": 43
+   },
+   {
+    "text": "fer",
+    "page": 43
+   },
+   {
+    "text": "lentement",
+    "page": 43
+   },
+   {
+    "text": "lendemain",
+    "page": 43
+   },
+   {
+    "text": "combien",
+    "page": 43
+   },
+   {
+    "text": "approcher",
+    "page": 43
+   },
+   {
+    "text": "prier",
+    "page": 43
+   },
+   {
+    "text": "train",
+    "page": 43
+   },
+   {
+    "text": "papa",
+    "page": 43
+   },
+   {
+    "text": "différent",
+    "page": 43
+   },
+   {
+    "text": "valeur",
+    "page": 43
+   },
+   {
+    "text": "jeu",
+    "page": 43
+   },
+   {
+    "text": "échapper",
+    "page": 43
+   },
+   {
+    "text": "glisser",
+    "page": 43
+   },
+   {
+    "text": "secret",
+    "page": 43
+   },
+   {
+    "text": "vieillard",
+    "page": 43
+   },
+   {
+    "text": "briller",
+    "page": 43
+   },
+   {
+    "text": "docteur",
+    "page": 43
+   },
+   {
+    "text": "terrible",
+    "page": 43
+   },
+   {
+    "text": "brûler",
+    "page": 43
+   },
+   {
+    "text": "placer",
+    "page": 43
+   },
+   {
+    "text": "jambe",
+    "page": 43
+   },
+   {
+    "text": "juger",
+    "page": 43
+   },
+   {
+    "text": "suffire",
+    "page": 43
+   },
+   {
+    "text": "endroit",
+    "page": 43
+   },
+   {
+    "text": "minute",
+    "page": 43
+   },
+   {
+    "text": "nuage",
+    "page": 43
+   },
+   {
+    "text": "atteindre",
+    "page": 43
+   },
+   {
+    "text": "présence",
+    "page": 43
+   },
+   {
+    "text": "fou",
+    "page": 43
+   },
+   {
+    "text": "épaule",
+    "page": 43
+   },
+   {
+    "text": "léger",
+    "page": 43
+   },
+   {
+    "text": "feuille",
+    "page": 43
+   },
+   {
+    "text": "liberté",
+    "page": 43
+   },
+   {
+    "text": "journée",
+    "page": 43
+   },
+   {
+    "text": "libre",
+    "page": 43
+   },
+   {
+    "text": "annoncer",
+    "page": 43
+   },
+   {
+    "text": "avenir",
+    "page": 43
+   },
+   {
+    "text": "hier",
+    "page": 43
+   },
+   {
+    "text": "résultat",
+    "page": 43
+   },
+   {
+    "text": "élever",
+    "page": 43
+   },
+   {
+    "text": "acheter",
+    "page": 43
+   },
+   {
+    "text": "mener",
+    "page": 43
+   },
+   {
+    "text": "préparer",
+    "page": 43
+   },
+   {
+    "text": "hôtel",
+    "page": 43
+   },
+   {
+    "text": "semaine",
+    "page": 43
+   },
+   {
+    "text": "forêt",
+    "page": 43
+   },
+   {
+    "text": "pur",
+    "page": 43
+   },
+   {
+    "text": "assurer",
+    "page": 43
+   },
+   {
+    "text": "qualité",
+    "page": 43
+   },
+   {
+    "text": "prince",
+    "page": 43
+   },
+   {
+    "text": "également",
+    "page": 43
+   },
+   {
+    "text": "deviner",
+    "page": 43
+   },
+   {
+    "text": "médecin",
+    "page": 43
+   },
+   {
+    "text": "considérer",
+    "page": 43
+   },
+   {
+    "text": "volonté",
+    "page": 43
+   },
+   {
+    "text": "seigneur",
+    "page": 43
+   },
+   {
+    "text": "vert",
+    "page": 43
+   },
+   {
+    "text": "moindre",
+    "page": 43
+   },
+   {
+    "text": "art",
+    "page": 43
+   },
+   {
+    "text": "demain",
+    "page": 43
+   },
+   {
+    "text": "quarante",
+    "page": 43
+   },
+   {
+    "text": "cinquante",
+    "page": 43
+   },
+   {
+    "text": "foule",
+    "page": 43
+   },
+   {
+    "text": "appartenir",
+    "page": 43
+   },
+   {
+    "text": "aussitôt",
+    "page": 43
+   },
+   {
+    "text": "ligne",
+    "page": 43
+   },
+   {
+    "text": "représenter",
+    "page": 43
+   },
+   {
+    "text": "tromper",
+    "page": 43
+   },
+   {
+    "text": "intérieur",
+    "page": 43
+   },
+   {
+    "text": "vendre",
+    "page": 43
+   },
+   {
+    "text": "beauté",
+    "page": 43
+   },
+   {
+    "text": "riche",
+    "page": 43
+   },
+   {
+    "text": "craindre",
+    "page": 43
+   },
+   {
+    "text": "étrange",
+    "page": 43
+   },
+   {
+    "text": "emporter",
+    "page": 43
+   },
+   {
+    "text": "ensuite",
+    "page": 43
+   },
+   {
+    "text": "soin",
+    "page": 43
+   },
+   {
+    "text": "naturel",
+    "page": 43
+   },
+   {
+    "text": "hasard",
+    "page": 43
+   },
+   {
+    "text": "condition",
+    "page": 43
+   },
+   {
+    "text": "quinze",
+    "page": 43
+   },
+   {
+    "text": "classe",
+    "page": 43
+   },
+   {
+    "text": "voyage",
+    "page": 43
+   },
+   {
+    "text": "expression",
+    "page": 43
+   },
+   {
+    "text": "auprès",
+    "page": 43
+   },
+   {
+    "text": "présent",
+    "page": 43
+   },
+   {
+    "text": "ensemble",
+    "page": 43
+   },
+   {
+    "text": "caractère",
+    "page": 43
+   },
+   {
+    "text": "gris",
+    "page": 43
+   },
+   {
+    "text": "attention",
+    "page": 43
+   },
+   {
+    "text": "exprimer",
+    "page": 43
+   },
+   {
+    "text": "rouler",
+    "page": 44
+   },
+   {
+    "text": "faible",
+    "page": 44
+   },
+   {
+    "text": "posséder",
+    "page": 44
+   },
+   {
+    "text": "scène",
+    "page": 44
+   },
+   {
+    "text": "difficile",
+    "page": 44
+   },
+   {
+    "text": "réveiller",
+    "page": 44
+   },
+   {
+    "text": "foi",
+    "page": 44
+   },
+   {
+    "text": "aider",
+    "page": 44
+   },
+   {
+    "text": "découvrir",
+    "page": 44
+   },
+   {
+    "text": "odeur",
+    "page": 44
+   },
+   {
+    "text": "musique",
+    "page": 44
+   },
+   {
+    "text": "choisir",
+    "page": 44
+   },
+   {
+    "text": "oncle",
+    "page": 44
+   },
+   {
+    "text": "événement",
+    "page": 44
+   },
+   {
+    "text": "village",
+    "page": 44
+   },
+   {
+    "text": "prononcer",
+    "page": 44
+   },
+   {
+    "text": "taire",
+    "page": 44
+   },
+   {
+    "text": "envie",
+    "page": 44
+   },
+   {
+    "text": "midi",
+    "page": 44
+   },
+   {
+    "text": "herbe",
+    "page": 44
+   },
+   {
+    "text": "pluie",
+    "page": 44
+   },
+   {
+    "text": "rêver",
+    "page": 44
+   },
+   {
+    "text": "appuyer",
+    "page": 44
+   },
+   {
+    "text": "étendre",
+    "page": 44
+   },
+   {
+    "text": "lutte",
+    "page": 44
+   },
+   {
+    "text": "trembler",
+    "page": 44
+   },
+   {
+    "text": "réponse",
+    "page": 44
+   },
+   {
+    "text": "grâce",
+    "page": 44
+   },
+   {
+    "text": "espace",
+    "page": 44
+   },
+   {
+    "text": "habitude",
+    "page": 44
+   },
+   {
+    "text": "défendre",
+    "page": 44
+   },
+   {
+    "text": "existence",
+    "page": 44
+   },
+   {
+    "text": "mémoire",
+    "page": 44
+   },
+   {
+    "text": "grave",
+    "page": 44
+   },
+   {
+    "text": "créer",
+    "page": 44
+   },
+   {
+    "text": "maintenir",
+    "page": 44
+   },
+   {
+    "text": "verre",
+    "page": 44
+   },
+   {
+    "text": "campagne",
+    "page": 44
+   },
+   {
+    "text": "quelqu'un",
+    "page": 44
+   },
+   {
+    "text": "juge",
+    "page": 44
+   },
+   {
+    "text": "genou",
+    "page": 44
+   },
+   {
+    "text": "impossible",
+    "page": 44
+   },
+   {
+    "text": "fête",
+    "page": 44
+   },
+   {
+    "text": "indiquer",
+    "page": 44
+   },
+   {
+    "text": "prêt",
+    "page": 44
+   },
+   {
+    "text": "promettre",
+    "page": 44
+   },
+   {
+    "text": "relever",
+    "page": 44
+   },
+   {
+    "text": "abandonner",
+    "page": 44
+   },
+   {
+    "text": "ignorer",
+    "page": 44
+   },
+   {
+    "text": "large",
+    "page": 44
+   },
+   {
+    "text": "parent",
+    "page": 44
+   },
+   {
+    "text": "colère",
+    "page": 44
+   },
+   {
+    "text": "étoile",
+    "page": 44
+   },
+   {
+    "text": "conscience",
+    "page": 44
+   },
+   {
+    "text": "immobile",
+    "page": 44
+   },
+   {
+    "text": "adresser",
+    "page": 44
+   },
+   {
+    "text": "accompagner",
+    "page": 44
+   },
+   {
+    "text": "observer",
+    "page": 44
+   },
+   {
+    "text": "juste",
+    "page": 44
+   },
+   {
+    "text": "puissance",
+    "page": 44
+   },
+   {
+    "text": "matière",
+    "page": 44
+   },
+   {
+    "text": "sable",
+    "page": 44
+   },
+   {
+    "text": "séparer",
+    "page": 44
+   },
+   {
+    "text": "marier",
+    "page": 44
+   },
+   {
+    "text": "vivant",
+    "page": 44
+   },
+   {
+    "text": "prévoir",
+    "page": 44
+   },
+   {
+    "text": "accord",
+    "page": 44
+   },
+   {
+    "text": "hiver",
+    "page": 44
+   },
+   {
+    "text": "retour",
+    "page": 44
+   },
+   {
+    "text": "autrefois",
+    "page": 44
+   },
+   {
+    "text": "genre",
+    "page": 44
+   },
+   {
+    "text": "vif",
+    "page": 44
+   },
+   {
+    "text": "amener",
+    "page": 44
+   },
+   {
+    "text": "obliger",
+    "page": 44
+   },
+   {
+    "text": "acte",
+    "page": 44
+   },
+   {
+    "text": "image",
+    "page": 44
+   },
+   {
+    "text": "horizon",
+    "page": 44
+   },
+   {
+    "text": "éclairer",
+    "page": 44
+   },
+   {
+    "text": "poursuivre",
+    "page": 44
+   },
+   {
+    "text": "danger",
+    "page": 44
+   },
+   {
+    "text": "livrer",
+    "page": 44
+   },
+   {
+    "text": "rôle",
+    "page": 44
+   },
+   {
+    "text": "escalier",
+    "page": 44
+   },
+   {
+    "text": "goût",
+    "page": 44
+   },
+   {
+    "text": "ceci",
+    "page": 44
+   },
+   {
+    "text": "bête",
+    "page": 44
+   },
+   {
+    "text": "recherche",
+    "page": 44
+   },
+   {
+    "text": "membre",
+    "page": 44
+   },
+   {
+    "text": "pain",
+    "page": 44
+   },
+   {
+    "text": "phrase",
+    "page": 44
+   },
+   {
+    "text": "contenir",
+    "page": 44
+   },
+   {
+    "text": "fuir",
+    "page": 44
+   },
+   {
+    "text": "terme",
+    "page": 44
+   },
+   {
+    "text": "couler",
+    "page": 44
+   },
+   {
+    "text": "eaux",
+    "page": 44
+   },
+   {
+    "text": "police",
+    "page": 44
+   },
+   {
+    "text": "rocher",
+    "page": 44
+   },
+   {
+    "text": "tranquille",
+    "page": 44
+   },
+   {
+    "text": "proposer",
+    "page": 44
+   },
+   {
+    "text": "unique",
+    "page": 44
+   },
+   {
+    "text": "éprouver",
+    "page": 44
+   },
+   {
+    "text": "type",
+    "page": 44
+   },
+   {
+    "text": "retenir",
+    "page": 44
+   },
+   {
+    "text": "vin",
+    "page": 44
+   },
+   {
+    "text": "supérieur",
+    "page": 44
+   },
+   {
+    "text": "attacher",
+    "page": 44
+   },
+   {
+    "text": "voler",
+    "page": 44
+   },
+   {
+    "text": "sec",
+    "page": 44
+   },
+   {
+    "text": "justice",
+    "page": 44
+   },
+   {
+    "text": "entraîner",
+    "page": 44
+   },
+   {
+    "text": "époque",
+    "page": 44
+   },
+   {
+    "text": "passage",
+    "page": 44
+   },
+   {
+    "text": "somme",
+    "page": 44
+   },
+   {
+    "text": "science",
+    "page": 44
+   },
+   {
+    "text": "surprendre",
+    "page": 44
+   },
+   {
+    "text": "côte",
+    "page": 44
+   },
+   {
+    "text": "doucement",
+    "page": 44
+   },
+   {
+    "text": "gauche",
+    "page": 44
+   },
+   {
+    "text": "faute",
+    "page": 44
+   },
+   {
+    "text": "école",
+    "page": 44
+   },
+   {
+    "text": "rayon",
+    "page": 44
+   },
+   {
+    "text": "briser",
+    "page": 44
+   },
+   {
+    "text": "sujet",
+    "page": 44
+   },
+   {
+    "text": "imaginer",
+    "page": 44
+   },
+   {
+    "text": "diriger",
+    "page": 44
+   },
+   {
+    "text": "douze",
+    "page": 44
+   },
+   {
+    "text": "l'une",
+    "page": 44
+   },
+   {
+    "text": "avis",
+    "page": 44
+   },
+   {
+    "text": "parvenir",
+    "page": 44
+   },
+   {
+    "text": "ouvert",
+    "page": 44
+   },
+   {
+    "text": "pénétrer",
+    "page": 44
+   },
+   {
+    "text": "poète",
+    "page": 44
+   },
+   {
+    "text": "meilleur",
+    "page": 44
+   },
+   {
+    "text": "paysan",
+    "page": 44
+   },
+   {
+    "text": "remarquer",
+    "page": 44
+   },
+   {
+    "text": "soudain",
+    "page": 44
+   },
+   {
+    "text": "chair",
+    "page": 44
+   },
+   {
+    "text": "éviter",
+    "page": 44
+   },
+   {
+    "text": "succès",
+    "page": 44
+   },
+   {
+    "text": "île",
+    "page": 44
+   },
+   {
+    "text": "établir",
+    "page": 44
+   },
+   {
+    "text": "réussir",
+    "page": 44
+   },
+   {
+    "text": "pencher",
+    "page": 44
+   },
+   {
+    "text": "habiter",
+    "page": 44
+   },
+   {
+    "text": "entourer",
+    "page": 44
+   },
+   {
+    "text": "détail",
+    "page": 44
+   },
+   {
+    "text": "déclarer",
+    "page": 44
+   },
+   {
+    "text": "arme",
+    "page": 44
+   },
+   {
+    "text": "réalité",
+    "page": 44
+   },
+   {
+    "text": "confiance",
+    "page": 44
+   },
+   {
+    "text": "masse",
+    "page": 44
+   },
+   {
+    "text": "crise",
+    "page": 44
+   },
+   {
+    "text": "poste",
+    "page": 44
+   },
+   {
+    "text": "étonner",
+    "page": 44
+   },
+   {
+    "text": "dresser",
+    "page": 45
+   },
+   {
+    "text": "durer",
+    "page": 45
+   },
+   {
+    "text": "faux",
+    "page": 45
+   },
+   {
+    "text": "fixer",
+    "page": 45
+   },
+   {
+    "text": "énorme",
+    "page": 45
+   },
+   {
+    "text": "principe",
+    "page": 45
+   },
+   {
+    "text": "direction",
+    "page": 45
+   },
+   {
+    "text": "taille",
+    "page": 45
+   },
+   {
+    "text": "santé",
+    "page": 45
+   },
+   {
+    "text": "désirer",
+    "page": 45
+   },
+   {
+    "text": "ventre",
+    "page": 45
+   },
+   {
+    "text": "marché",
+    "page": 45
+   },
+   {
+    "text": "entrée",
+    "page": 45
+   },
+   {
+    "text": "puissant",
+    "page": 45
+   },
+   {
+    "text": "simplement",
+    "page": 45
+   },
+   {
+    "text": "environ",
+    "page": 45
+   },
+   {
+    "text": "tellement",
+    "page": 45
+   },
+   {
+    "text": "arracher",
+    "page": 45
+   },
+   {
+    "text": "soutenir",
+    "page": 45
+   },
+   {
+    "text": "couper",
+    "page": 45
+   },
+   {
+    "text": "trou",
+    "page": 45
+   },
+   {
+    "text": "inconnu",
+    "page": 45
+   },
+   {
+    "text": "examiner",
+    "page": 45
+   },
+   {
+    "text": "pont",
+    "page": 45
+   },
+   {
+    "text": "lune",
+    "page": 45
+   },
+   {
+    "text": "dehors",
+    "page": 45
+   },
+   {
+    "text": "certes",
+    "page": 45
+   },
+   {
+    "text": "beaux",
+    "page": 45
+   },
+   {
+    "text": "robe",
+    "page": 45
+   },
+   {
+    "text": "douter",
+    "page": 45
+   },
+   {
+    "text": "retirer",
+    "page": 45
+   },
+   {
+    "text": "cesse",
+    "page": 45
+   },
+   {
+    "text": "source",
+    "page": 45
+   },
+   {
+    "text": "brusquement",
+    "page": 45
+   },
+   {
+    "text": "espoir",
+    "page": 45
+   },
+   {
+    "text": "camarade",
+    "page": 45
+   },
+   {
+    "text": "quant à",
+    "page": 45
+   },
+   {
+    "text": "dent",
+    "page": 45
+   },
+   {
+    "text": "cou",
+    "page": 45
+   },
+   {
+    "text": "connaissance",
+    "page": 45
+   },
+   {
+    "text": "but",
+    "page": 45
+   },
+   {
+    "text": "vague",
+    "page": 45
+   },
+   {
+    "text": "promener",
+    "page": 45
+   },
+   {
+    "text": "élément",
+    "page": 45
+   },
+   {
+    "text": "fil",
+    "page": 45
+   },
+   {
+    "text": "voie",
+    "page": 45
+   },
+   {
+    "text": "nez",
+    "page": 45
+   },
+   {
+    "text": "forcer",
+    "page": 45
+   },
+   {
+    "text": "particulier",
+    "page": 45
+   },
+   {
+    "text": "discours",
+    "page": 45
+   },
+   {
+    "text": "maladie",
+    "page": 45
+   },
+   {
+    "text": "chaleur",
+    "page": 45
+   },
+   {
+    "text": "gloire",
+    "page": 45
+   },
+   {
+    "text": "vide",
+    "page": 45
+   },
+   {
+    "text": "revoir",
+    "page": 45
+   },
+   {
+    "text": "aide",
+    "page": 45
+   },
+   {
+    "text": "début",
+    "page": 45
+   },
+   {
+    "text": "ennemi",
+    "page": 45
+   },
+   {
+    "text": "second",
+    "page": 45
+   },
+   {
+    "text": "aile",
+    "page": 45
+   },
+   {
+    "text": "flamme",
+    "page": 45
+   },
+   {
+    "text": "lourd",
+    "page": 45
+   },
+   {
+    "text": "véritable",
+    "page": 45
+   },
+   {
+    "text": "chaise",
+    "page": 45
+   },
+   {
+    "text": "sein",
+    "page": 45
+   },
+   {
+    "text": "toit",
+    "page": 45
+   },
+   {
+    "text": "remplir",
+    "page": 45
+   },
+   {
+    "text": "vaste",
+    "page": 45
+   },
+   {
+    "text": "terminer",
+    "page": 45
+   },
+   {
+    "text": "nu",
+    "page": 45
+   },
+   {
+    "text": "poussière",
+    "page": 45
+   },
+   {
+    "text": "nord",
+    "page": 45
+   },
+   {
+    "text": "tenter",
+    "page": 45
+   },
+   {
+    "text": "émotion",
+    "page": 45
+   },
+   {
+    "text": "un",
+    "page": 45
+   },
+   {
+    "text": "hors",
+    "page": 45
+   },
+   {
+    "text": "remonter",
+    "page": 45
+   },
+   {
+    "text": "révolution",
+    "page": 45
+   },
+   {
+    "text": "théâtre",
+    "page": 45
+   },
+   {
+    "text": "court",
+    "page": 45
+   },
+   {
+    "text": "armée",
+    "page": 45
+   },
+   {
+    "text": "semblable",
+    "page": 45
+   },
+   {
+    "text": "appartement",
+    "page": 45
+   },
+   {
+    "text": "installer",
+    "page": 45
+   },
+   {
+    "text": "haine",
+    "page": 45
+   },
+   {
+    "text": "position",
+    "page": 45
+   },
+   {
+    "text": "seconde",
+    "page": 45
+   },
+   {
+    "text": "frais",
+    "page": 45
+   },
+   {
+    "text": "appel",
+    "page": 45
+   },
+   {
+    "text": "soulever",
+    "page": 45
+   },
+   {
+    "text": "allumer",
+    "page": 45
+   },
+   {
+    "text": "imposer",
+    "page": 45
+   },
+   {
+    "text": "respirer",
+    "page": 45
+   },
+   {
+    "text": "arrière",
+    "page": 45
+   },
+   {
+    "text": "droite",
+    "page": 45
+   },
+   {
+    "text": "poitrine",
+    "page": 45
+   },
+   {
+    "text": "baisser",
+    "page": 45
+   },
+   {
+    "text": "jeunesse",
+    "page": 45
+   },
+   {
+    "text": "bureau",
+    "page": 45
+   },
+   {
+    "text": "sac",
+    "page": 45
+   },
+   {
+    "text": "étranger",
+    "page": 45
+   },
+   {
+    "text": "courage",
+    "page": 45
+   },
+   {
+    "text": "souffler",
+    "page": 45
+   },
+   {
+    "text": "jaune",
+    "page": 45
+   },
+   {
+    "text": "page",
+    "page": 45
+   },
+   {
+    "text": "miser",
+    "page": 45
+   },
+   {
+    "text": "passé",
+    "page": 45
+   },
+   {
+    "text": "rapide",
+    "page": 45
+   },
+   {
+    "text": "digne",
+    "page": 45
+   },
+   {
+    "text": "chaud",
+    "page": 45
+   },
+   {
+    "text": "propos",
+    "page": 45
+   },
+   {
+    "text": "attirer",
+    "page": 45
+   },
+   {
+    "text": "prêter",
+    "page": 45
+   },
+   {
+    "text": "clair",
+    "page": 45
+   },
+   {
+    "text": "amuser",
+    "page": 45
+   },
+   {
+    "text": "occasion",
+    "page": 45
+   },
+   {
+    "text": "voile",
+    "page": 45
+   },
+   {
+    "text": "éclater",
+    "page": 45
+   },
+   {
+    "text": "soi",
+    "page": 45
+   },
+   {
+    "text": "importance",
+    "page": 45
+   },
+   {
+    "text": "quartier",
+    "page": 45
+   },
+   {
+    "text": "auteur",
+    "page": 45
+   },
+   {
+    "text": "religion",
+    "page": 45
+   },
+   {
+    "text": "palais",
+    "page": 45
+   },
+   {
+    "text": "réunir",
+    "page": 45
+   },
+   {
+    "text": "traiter",
+    "page": 45
+   },
+   {
+    "text": "flot",
+    "page": 45
+   },
+   {
+    "text": "intelligence",
+    "page": 45
+   },
+   {
+    "text": "engager",
+    "page": 45
+   },
+   {
+    "text": "tantôt",
+    "page": 45
+   },
+   {
+    "text": "voisin",
+    "page": 45
+   },
+   {
+    "text": "carte",
+    "page": 45
+   },
+   {
+    "text": "animal",
+    "page": 45
+   },
+   {
+    "text": "été",
+    "page": 45
+   },
+   {
+    "text": "traîner",
+    "page": 45
+   },
+   {
+    "text": "cabinet",
+    "page": 45
+   },
+   {
+    "text": "morceau",
+    "page": 45
+   },
+   {
+    "text": "employer",
+    "page": 45
+   },
+   {
+    "text": "capable",
+    "page": 45
+   },
+   {
+    "text": "souffrance",
+    "page": 45
+   },
+   {
+    "text": "marquer",
+    "page": 45
+   },
+   {
+    "text": "prouver",
+    "page": 45
+   },
+   {
+    "text": "titre",
+    "page": 45
+   },
+   {
+    "text": "importer",
+    "page": 45
+   },
+   {
+    "text": "désert",
+    "page": 45
+   },
+   {
+    "text": "facile",
+    "page": 45
+   },
+   {
+    "text": "spectacle",
+    "page": 45
+   },
+   {
+    "text": "exiger",
+    "page": 45
+   },
+   {
+    "text": "reposer",
+    "page": 45
+   },
+   {
+    "text": "fier",
+    "page": 45
+   },
+   {
+    "text": "départ",
+    "page": 45
+   },
+   {
+    "text": "danser",
+    "page": 45
+   },
+   {
+    "text": "demande",
+    "page": 45
+   },
+   {
+    "text": "saluer",
+    "page": 45
+   },
+   {
+    "text": "lueur",
+    "page": 45
+   },
+   {
+    "text": "joue",
+    "page": 45
+   },
+   {
+    "text": "prière",
+    "page": 45
+   },
+   {
+    "text": "accorder",
+    "page": 45
+   },
+   {
+    "text": "achever",
+    "page": 45
+   },
+   {
+    "text": "avouer",
+    "page": 45
+   },
+   {
+    "text": "distinguer",
+    "page": 45
+   },
+   {
+    "text": "emmener",
+    "page": 46
+   },
+   {
+    "text": "fonction",
+    "page": 46
+   },
+   {
+    "text": "durant",
+    "page": 46
+   },
+   {
+    "text": "aspect",
+    "page": 46
+   },
+   {
+    "text": "sommeil",
+    "page": 46
+   },
+   {
+    "text": "éclat",
+    "page": 46
+   },
+   {
+    "text": "moitié",
+    "page": 46
+   },
+   {
+    "text": "demi",
+    "page": 46
+   },
+   {
+    "text": "calme",
+    "page": 46
+   },
+   {
+    "text": "contraire",
+    "page": 46
+   },
+   {
+    "text": "colline",
+    "page": 46
+   },
+   {
+    "text": "agiter",
+    "page": 46
+   },
+   {
+    "text": "hésiter",
+    "page": 46
+   },
+   {
+    "text": "terrain",
+    "page": 46
+   },
+   {
+    "text": "rare",
+    "page": 46
+   },
+   {
+    "text": "poids",
+    "page": 46
+   },
+   {
+    "text": "sonner",
+    "page": 46
+   },
+   {
+    "text": "changement",
+    "page": 46
+   },
+   {
+    "text": "davantage",
+    "page": 46
+   },
+   {
+    "text": "charge",
+    "page": 46
+   },
+   {
+    "text": "composer",
+    "page": 46
+   },
+   {
+    "text": "enlever",
+    "page": 46
+   },
+   {
+    "text": "poche",
+    "page": 46
+   },
+   {
+    "text": "rejoindre",
+    "page": 46
+   },
+   {
+    "text": "son",
+    "page": 46
+   },
+   {
+    "text": "veille",
+    "page": 46
+   },
+   {
+    "text": "ramener",
+    "page": 46
+   },
+   {
+    "text": "fruit",
+    "page": 46
+   },
+   {
+    "text": "complet",
+    "page": 46
+   },
+   {
+    "text": "étudier",
+    "page": 46
+   },
+   {
+    "text": "partager",
+    "page": 46
+   },
+   {
+    "text": "croix",
+    "page": 46
+   },
+   {
+    "text": "suivant",
+    "page": 46
+   },
+   {
+    "text": "chasser",
+    "page": 46
+   },
+   {
+    "text": "interrompre",
+    "page": 46
+   },
+   {
+    "text": "trésor",
+    "page": 46
+   },
+   {
+    "text": "éloigner",
+    "page": 46
+   },
+   {
+    "text": "compagnie",
+    "page": 46
+   },
+   {
+    "text": "étroit",
+    "page": 46
+   },
+   {
+    "text": "cuisine",
+    "page": 46
+   },
+   {
+    "text": "réduire",
+    "page": 46
+   },
+   {
+    "text": "égal",
+    "page": 46
+   },
+   {
+    "text": "empire",
+    "page": 46
+   },
+   {
+    "text": "nation",
+    "page": 46
+   },
+   {
+    "text": "éteindre",
+    "page": 46
+   },
+   {
+    "text": "sauter",
+    "page": 46
+   },
+   {
+    "text": "recommencer",
+    "page": 46
+   },
+   {
+    "text": "plaindre",
+    "page": 46
+   },
+   {
+    "text": "conversation",
+    "page": 46
+   },
+   {
+    "text": "violent",
+    "page": 46
+   },
+   {
+    "text": "soirée",
+    "page": 46
+   },
+   {
+    "text": "impression",
+    "page": 46
+   },
+   {
+    "text": "trait",
+    "page": 46
+   },
+   {
+    "text": "sien",
+    "page": 46
+   },
+   {
+    "text": "préférer",
+    "page": 46
+   },
+   {
+    "text": "révéler",
+    "page": 46
+   },
+   {
+    "text": "magnifique",
+    "page": 46
+   },
+   {
+    "text": "désespoir",
+    "page": 46
+   },
+   {
+    "text": "témoin",
+    "page": 46
+   },
+   {
+    "text": "visite",
+    "page": 46
+   },
+   {
+    "text": "respect",
+    "page": 46
+   },
+   {
+    "text": "solitude",
+    "page": 46
+   },
+   {
+    "text": "subir",
+    "page": 46
+   },
+   {
+    "text": "prochain",
+    "page": 46
+   },
+   {
+    "text": "delà",
+    "page": 46
+   },
+   {
+    "text": "anglais",
+    "page": 46
+   },
+   {
+    "text": "rapporter",
+    "page": 46
+   },
+   {
+    "text": "coûter",
+    "page": 46
+   },
+   {
+    "text": "réfléchir",
+    "page": 46
+   },
+   {
+    "text": "officier",
+    "page": 46
+   },
+   {
+    "text": "remercier",
+    "page": 46
+   },
+   {
+    "text": "déposer",
+    "page": 46
+   },
+   {
+    "text": "fauteuil",
+    "page": 46
+   },
+   {
+    "text": "tôt",
+    "page": 46
+   },
+   {
+    "text": "fumer",
+    "page": 46
+   },
+   {
+    "text": "affirmer",
+    "page": 46
+   },
+   {
+    "text": "relation",
+    "page": 46
+   },
+   {
+    "text": "fumée",
+    "page": 46
+   },
+   {
+    "text": "convenir",
+    "page": 46
+   },
+   {
+    "text": "malade",
+    "page": 46
+   },
+   {
+    "text": "branche",
+    "page": 46
+   },
+   {
+    "text": "ouvrage",
+    "page": 46
+   },
+   {
+    "text": "circonstance",
+    "page": 46
+   },
+   {
+    "text": "compagnon",
+    "page": 46
+   },
+   {
+    "text": "vêtir",
+    "page": 46
+   },
+   {
+    "text": "expérience",
+    "page": 46
+   },
+   {
+    "text": "port",
+    "page": 46
+   },
+   {
+    "text": "accomplir",
+    "page": 46
+   },
+   {
+    "text": "résoudre",
+    "page": 46
+   },
+   {
+    "text": "plonger",
+    "page": 46
+   },
+   {
+    "text": "mien",
+    "page": 46
+   },
+   {
+    "text": "goutte",
+    "page": 46
+   },
+   {
+    "text": "chant",
+    "page": 46
+   },
+   {
+    "text": "détruire",
+    "page": 46
+   },
+   {
+    "text": "combat",
+    "page": 46
+   },
+   {
+    "text": "personnage",
+    "page": 46
+   },
+   {
+    "text": "aventure",
+    "page": 46
+   },
+   {
+    "text": "intéresser",
+    "page": 46
+   },
+   {
+    "text": "disposer",
+    "page": 46
+   },
+   {
+    "text": "absence",
+    "page": 46
+   },
+   {
+    "text": "machine",
+    "page": 46
+   },
+   {
+    "text": "chaîne",
+    "page": 46
+   },
+   {
+    "text": "honte",
+    "page": 46
+   },
+   {
+    "text": "lisser",
+    "page": 46
+   },
+   {
+    "text": "faim",
+    "page": 46
+   },
+   {
+    "text": "plaine",
+    "page": 46
+   },
+   {
+    "text": "verser",
+    "page": 46
+   },
+   {
+    "text": "pointe",
+    "page": 46
+   },
+   {
+    "text": "preuve",
+    "page": 46
+   },
+   {
+    "text": "obéir",
+    "page": 46
+   },
+   {
+    "text": "éternel",
+    "page": 46
+   },
+   {
+    "text": "lutter",
+    "page": 46
+   },
+   {
+    "text": "prétendre",
+    "page": 46
+   },
+   {
+    "text": "bataille",
+    "page": 46
+   },
+   {
+    "text": "énergie",
+    "page": 46
+   },
+   {
+    "text": "construire",
+    "page": 46
+   },
+   {
+    "text": "victime",
+    "page": 46
+   },
+   {
+    "text": "sauvage",
+    "page": 46
+   },
+   {
+    "text": "usage",
+    "page": 46
+   },
+   {
+    "text": "soumettre",
+    "page": 46
+   },
+   {
+    "text": "peser",
+    "page": 46
+   },
+   {
+    "text": "double",
+    "page": 46
+   },
+   {
+    "text": "tache",
+    "page": 46
+   },
+   {
+    "text": "guère",
+    "page": 46
+   },
+   {
+    "text": "hauteur",
+    "page": 46
+   },
+   {
+    "text": "troubler",
+    "page": 46
+   },
+   {
+    "text": "curiosité",
+    "page": 46
+   },
+   {
+    "text": "répandre",
+    "page": 46
+   },
+   {
+    "text": "glace",
+    "page": 46
+   },
+   {
+    "text": "résister",
+    "page": 46
+   },
+   {
+    "text": "prison",
+    "page": 46
+   },
+   {
+    "text": "étage",
+    "page": 46
+   },
+   {
+    "text": "sérieux",
+    "page": 46
+   },
+   {
+    "text": "billet",
+    "page": 46
+   },
+   {
+    "text": "protéger",
+    "page": 46
+   },
+   {
+    "text": "rose",
+    "page": 46
+   },
+   {
+    "text": "enfermer",
+    "page": 46
+   },
+   {
+    "text": "dur",
+    "page": 46
+   },
+   {
+    "text": "attitude",
+    "page": 46
+   },
+   {
+    "text": "mode",
+    "page": 46
+   },
+   {
+    "text": "crainte",
+    "page": 46
+   },
+   {
+    "text": "creuser",
+    "page": 46
+   },
+   {
+    "text": "grandir",
+    "page": 46
+   },
+   {
+    "text": "enfoncer",
+    "page": 46
+   },
+   {
+    "text": "vêtement",
+    "page": 46
+   },
+   {
+    "text": "envelopper",
+    "page": 46
+   },
+   {
+    "text": "prévenir",
+    "page": 46
+   },
+   {
+    "text": "violence",
+    "page": 46
+   },
+   {
+    "text": "inspirer",
+    "page": 46
+   },
+   {
+    "text": "inutile",
+    "page": 46
+   },
+   {
+    "text": "content",
+    "page": 46
+   },
+   {
+    "text": "courant",
+    "page": 46
+   },
+   {
+    "text": "folie",
+    "page": 46
+   },
+   {
+    "text": "pitié",
+    "page": 46
+   },
+   {
+    "text": "intention",
+    "page": 47
+   },
+   {
+    "text": "ramasser",
+    "page": 47
+   },
+   {
+    "text": "endormir",
+    "page": 47
+   },
+   {
+    "text": "inventer",
+    "page": 47
+   },
+   {
+    "text": "trace",
+    "page": 47
+   },
+   {
+    "text": "toile",
+    "page": 47
+   },
+   {
+    "text": "presser",
+    "page": 47
+   },
+   {
+    "text": "confier",
+    "page": 47
+   },
+   {
+    "text": "effacer",
+    "page": 47
+   },
+   {
+    "text": "reculer",
+    "page": 47
+   },
+   {
+    "text": "user",
+    "page": 47
+   },
+   {
+    "text": "nourrir",
+    "page": 47
+   },
+   {
+    "text": "dangereux",
+    "page": 47
+   },
+   {
+    "text": "poésie",
+    "page": 47
+   },
+   {
+    "text": "sommet",
+    "page": 47
+   },
+   {
+    "text": "remplacer",
+    "page": 47
+   },
+   {
+    "text": "souhaiter",
+    "page": 47
+   },
+   {
+    "text": "avance",
+    "page": 47
+   },
+   {
+    "text": "autorité",
+    "page": 47
+   },
+   {
+    "text": "épais",
+    "page": 47
+   },
+   {
+    "text": "inquiétude",
+    "page": 47
+   },
+   {
+    "text": "choix",
+    "page": 47
+   },
+   {
+    "text": "tombe",
+    "page": 47
+   },
+   {
+    "text": "marchand",
+    "page": 47
+   },
+   {
+    "text": "nombreux",
+    "page": 47
+   },
+   {
+    "text": "muet",
+    "page": 47
+   },
+   {
+    "text": "signer",
+    "page": 47
+   },
+   {
+    "text": "absolument",
+    "page": 47
+   },
+   {
+    "text": "cercle",
+    "page": 47
+   },
+   {
+    "text": "interroger",
+    "page": 47
+   },
+   {
+    "text": "dominer",
+    "page": 47
+   },
+   {
+    "text": "défaut",
+    "page": 47
+   },
+   {
+    "text": "enfance",
+    "page": 47
+   },
+   {
+    "text": "réel",
+    "page": 47
+   },
+   {
+    "text": "faveur",
+    "page": 47
+   },
+   {
+    "text": "commander",
+    "page": 47
+   },
+   {
+    "text": "supposer",
+    "page": 47
+   },
+   {
+    "text": "dépasser",
+    "page": 47
+   },
+   {
+    "text": "sourd",
+    "page": 47
+   },
+   {
+    "text": "cruel",
+    "page": 47
+   },
+   {
+    "text": "dimanche",
+    "page": 47
+   },
+   {
+    "text": "erreur",
+    "page": 47
+   },
+   {
+    "text": "cerveau",
+    "page": 47
+   },
+   {
+    "text": "accuser",
+    "page": 47
+   },
+   {
+    "text": "rapidement",
+    "page": 47
+   },
+   {
+    "text": "arrivée",
+    "page": 47
+   },
+   {
+    "text": "vol",
+    "page": 47
+   },
+   {
+    "text": "habiller",
+    "page": 47
+   },
+   {
+    "text": "condamner",
+    "page": 47
+   },
+   {
+    "text": "lors",
+    "page": 47
+   },
+   {
+    "text": "seuil",
+    "page": 47
+   },
+   {
+    "text": "menacer",
+    "page": 47
+   },
+   {
+    "text": "écraser",
+    "page": 47
+   },
+   {
+    "text": "perte",
+    "page": 47
+   },
+   {
+    "text": "troisième",
+    "page": 47
+   },
+   {
+    "text": "chance",
+    "page": 47
+   },
+   {
+    "text": "vieil",
+    "page": 47
+   },
+   {
+    "text": "céder",
+    "page": 47
+   },
+   {
+    "text": "douceur",
+    "page": 47
+   },
+   {
+    "text": "drôle",
+    "page": 47
+   },
+   {
+    "text": "autrement",
+    "page": 47
+   },
+   {
+    "text": "ruine",
+    "page": 47
+   },
+   {
+    "text": "rang",
+    "page": 47
+   },
+   {
+    "text": "écarter",
+    "page": 47
+   },
+   {
+    "text": "réclamer",
+    "page": 47
+   },
+   {
+    "text": "chiffre",
+    "page": 47
+   },
+   {
+    "text": "militaire",
+    "page": 47
+   },
+   {
+    "text": "roche",
+    "page": 47
+   },
+   {
+    "text": "distance",
+    "page": 47
+   },
+   {
+    "text": "apparence",
+    "page": 47
+   },
+   {
+    "text": "dessiner",
+    "page": 47
+   },
+   {
+    "text": "conclure",
+    "page": 47
+   },
+   {
+    "text": "lier",
+    "page": 47
+   },
+   {
+    "text": "discussion",
+    "page": 47
+   },
+   {
+    "text": "banc",
+    "page": 47
+   },
+   {
+    "text": "terreur",
+    "page": 47
+   },
+   {
+    "text": "admettre",
+    "page": 47
+   },
+   {
+    "text": "attaquer",
+    "page": 47
+   },
+   {
+    "text": "respecter",
+    "page": 47
+   },
+   {
+    "text": "silencieux",
+    "page": 47
+   },
+   {
+    "text": "course",
+    "page": 47
+   },
+   {
+    "text": "portier",
+    "page": 47
+   },
+   {
+    "text": "chat",
+    "page": 47
+   },
+   {
+    "text": "pendre",
+    "page": 47
+   },
+   {
+    "text": "supporter",
+    "page": 47
+   },
+   {
+    "text": "tempête",
+    "page": 47
+   },
+   {
+    "text": "parfaitement",
+    "page": 47
+   },
+   {
+    "text": "paysage",
+    "page": 47
+   },
+   {
+    "text": "quart",
+    "page": 47
+   },
+   {
+    "text": "figurer",
+    "page": 47
+   },
+   {
+    "text": "profiter",
+    "page": 47
+   },
+   {
+    "text": "accrocher",
+    "page": 47
+   },
+   {
+    "text": "calmer",
+    "page": 47
+   },
+   {
+    "text": "satisfaire",
+    "page": 47
+   },
+   {
+    "text": "race",
+    "page": 47
+   },
+   {
+    "text": "valoir",
+    "page": 47
+   },
+   {
+    "text": "barbe",
+    "page": 47
+   },
+   {
+    "text": "signifier",
+    "page": 47
+   },
+   {
+    "text": "couche",
+    "page": 47
+   },
+   {
+    "text": "inquiéter",
+    "page": 47
+   },
+   {
+    "text": "désormais",
+    "page": 47
+   },
+   {
+    "text": "colon",
+    "page": 47
+   },
+   {
+    "text": "fidèle",
+    "page": 47
+   },
+   {
+    "text": "rideau",
+    "page": 47
+   },
+   {
+    "text": "assister",
+    "page": 47
+   },
+   {
+    "text": "inviter",
+    "page": 47
+   },
+   {
+    "text": "déchirer",
+    "page": 47
+   },
+   {
+    "text": "fatigue",
+    "page": 47
+   },
+   {
+    "text": "risquer",
+    "page": 47
+   },
+   {
+    "text": "règle",
+    "page": 47
+   },
+   {
+    "text": "parcourir",
+    "page": 47
+   },
+   {
+    "text": "rejeter",
+    "page": 47
+   },
+   {
+    "text": "naissance",
+    "page": 47
+   },
+   {
+    "text": "loup",
+    "page": 47
+   },
+   {
+    "text": "renoncer",
+    "page": 47
+   },
+   {
+    "text": "complètement",
+    "page": 47
+   },
+   {
+    "text": "veiller",
+    "page": 47
+   },
+   {
+    "text": "extraordinaire",
+    "page": 47
+   },
+   {
+    "text": "transformer",
+    "page": 47
+   },
+   {
+    "text": "tracer",
+    "page": 47
+   },
+   {
+    "text": "chute",
+    "page": 47
+   },
+   {
+    "text": "divers",
+    "page": 47
+   },
+   {
+    "text": "résistance",
+    "page": 47
+   },
+   {
+    "text": "contenter",
+    "page": 47
+   },
+   {
+    "text": "mince",
+    "page": 47
+   },
+   {
+    "text": "chemise",
+    "page": 47
+   },
+   {
+    "text": "naturellement",
+    "page": 47
+   },
+   {
+    "text": "siège",
+    "page": 47
+   },
+   {
+    "text": "as",
+    "page": 47
+   },
+   {
+    "text": "patron",
+    "page": 47
+   },
+   {
+    "text": "printemps",
+    "page": 47
+   },
+   {
+    "text": "mériter",
+    "page": 47
+   },
+   {
+    "text": "angoisse",
+    "page": 47
+   },
+   {
+    "text": "précipiter",
+    "page": 47
+   },
+   {
+    "text": "rompre",
+    "page": 47
+   },
+   {
+    "text": "habitant",
+    "page": 47
+   },
+   {
+    "text": "métier",
+    "page": 47
+   },
+   {
+    "text": "caresser",
+    "page": 47
+   },
+   {
+    "text": "étouffer",
+    "page": 47
+   },
+   {
+    "text": "note",
+    "page": 47
+   },
+   {
+    "text": "animer",
+    "page": 47
+   },
+   {
+    "text": "fine",
+    "page": 47
+   },
+   {
+    "text": "fixe",
+    "page": 47
+   },
+   {
+    "text": "casser",
+    "page": 47
+   },
+   {
+    "text": "fusil",
+    "page": 47
+   },
+   {
+    "text": "rond",
+    "page": 47
+   },
+   {
+    "text": "agent",
+    "page": 47
+   },
+   {
+    "text": "fonder",
+    "page": 47
+   },
+   {
+    "text": "roman",
+    "page": 47
+   },
+   {
+    "text": "plante",
+    "page": 47
+   },
+   {
+    "text": "franchir",
+    "page": 47
+   },
+   {
+    "text": "abattre",
+    "page": 47
+   },
+   {
+    "text": "discuter",
+    "page": 47
+   },
+   {
+    "text": "fatiguer",
+    "page": 48
+   },
+   {
+    "text": "humide",
+    "page": 48
+   },
+   {
+    "text": "réflexion",
+    "page": 48
+   },
+   {
+    "text": "consentir",
+    "page": 48
+   },
+   {
+    "text": "accent",
+    "page": 48
+   },
+   {
+    "text": "curieux",
+    "page": 48
+   },
+   {
+    "text": "repas",
+    "page": 48
+   },
+   {
+    "text": "étendue",
+    "page": 48
+   },
+   {
+    "text": "regretter",
+    "page": 48
+   },
+   {
+    "text": "joindre",
+    "page": 48
+   },
+   {
+    "text": "profondément",
+    "page": 48
+   },
+   {
+    "text": "secours",
+    "page": 48
+   },
+   {
+    "text": "corde",
+    "page": 48
+   },
+   {
+    "text": "commencement",
+    "page": 48
+   },
+   {
+    "text": "secrétaire",
+    "page": 48
+   },
+   {
+    "text": "vaincre",
+    "page": 48
+   },
+   {
+    "text": "saison",
+    "page": 48
+   },
+   {
+    "text": "précieux",
+    "page": 48
+   },
+   {
+    "text": "précis",
+    "page": 48
+   },
+   {
+    "text": "consulter",
+    "page": 48
+   },
+   {
+    "text": "haïr",
+    "page": 48
+   },
+   {
+    "text": "repousser",
+    "page": 48
+   },
+   {
+    "text": "paupière",
+    "page": 48
+   },
+   {
+    "text": "tapis",
+    "page": 48
+   },
+   {
+    "text": "certainement",
+    "page": 48
+   },
+   {
+    "text": "noire",
+    "page": 48
+   },
+   {
+    "text": "chasse",
+    "page": 48
+   },
+   {
+    "text": "nerveux",
+    "page": 48
+   },
+   {
+    "text": "nul",
+    "page": 48
+   },
+   {
+    "text": "exécuter",
+    "page": 48
+   },
+   {
+    "text": "commun",
+    "page": 48
+   },
+   {
+    "text": "exposer",
+    "page": 48
+   },
+   {
+    "text": "clef",
+    "page": 48
+   },
+   {
+    "text": "claire",
+    "page": 48
+   },
+   {
+    "text": "voyager",
+    "page": 48
+   },
+   {
+    "text": "haute",
+    "page": 48
+   },
+   {
+    "text": "renverser",
+    "page": 48
+   },
+   {
+    "text": "sueur",
+    "page": 48
+   },
+   {
+    "text": "âgé",
+    "page": 48
+   },
+   {
+    "text": "ferme",
+    "page": 48
+   },
+   {
+    "text": "rassurer",
+    "page": 48
+   },
+   {
+    "text": "retomber",
+    "page": 48
+   },
+   {
+    "text": "décrire",
+    "page": 48
+   },
+   {
+    "text": "mentir",
+    "page": 48
+   },
+   {
+    "text": "instinct",
+    "page": 48
+   },
+   {
+    "text": "paquet",
+    "page": 48
+   },
+   {
+    "text": "armer",
+    "page": 48
+   },
+   {
+    "text": "drame",
+    "page": 48
+   },
+   {
+    "text": "absolu",
+    "page": 48
+   },
+   {
+    "text": "mine",
+    "page": 48
+   },
+   {
+    "text": "vision",
+    "page": 48
+   },
+   {
+    "text": "étaler",
+    "page": 48
+   },
+   {
+    "text": "sentier",
+    "page": 48
+   },
+   {
+    "text": "blond",
+    "page": 48
+   },
+   {
+    "text": "essuyer",
+    "page": 48
+   },
+   {
+    "text": "planche",
+    "page": 48
+   },
+   {
+    "text": "précéder",
+    "page": 48
+   },
+   {
+    "text": "salut",
+    "page": 48
+   },
+   {
+    "text": "tâche",
+    "page": 48
+   },
+   {
+    "text": "désigner",
+    "page": 48
+   },
+   {
+    "text": "abri",
+    "page": 48
+   },
+   {
+    "text": "détacher",
+    "page": 48
+   },
+   {
+    "text": "recueillir",
+    "page": 48
+   },
+   {
+    "text": "rencontre",
+    "page": 48
+   },
+   {
+    "text": "croiser",
+    "page": 48
+   },
+   {
+    "text": "entretenir",
+    "page": 48
+   },
+   {
+    "text": "visible",
+    "page": 48
+   },
+   {
+    "text": "professeur",
+    "page": 48
+   },
+   {
+    "text": "surveiller",
+    "page": 48
+   },
+   {
+    "text": "perdu",
+    "page": 48
+   },
+   {
+    "text": "réserver",
+    "page": 48
+   },
+   {
+    "text": "lien",
+    "page": 48
+   },
+   {
+    "text": "queue",
+    "page": 48
+   },
+   {
+    "text": "bande",
+    "page": 48
+   },
+   {
+    "text": "confondre",
+    "page": 48
+   },
+   {
+    "text": "grain",
+    "page": 48
+   },
+   {
+    "text": "mensonge",
+    "page": 48
+   },
+   {
+    "text": "dégager",
+    "page": 48
+   }
+  ]
+ },
+ "mnemoniques": {
+  "ref": "Trucs mnémotechniques",
+  "file": "mnemoniques.md",
+  "pages": [
+   49
+  ],
+  "lines": [
+   {
+    "n": 12,
+    "page": 49,
+    "text": "- Le chapeau de la cime est tombé dans l’abîme."
+   },
+   {
+    "n": 13,
+    "page": 49,
+    "text": "- Une colline a deux colonnes ; une colonne a deux collines."
+   },
+   {
+    "n": 14,
+    "page": 49,
+    "text": "- Mourir/cimetière/résurrection"
+   },
+   {
+    "n": 15,
+    "page": 49,
+    "text": "« Mourir ne prend qu’un seul r, car on ne meurt qu’une fois. »"
+   },
+   {
+    "n": 16,
+    "page": 49,
+    "text": "« Cimetière ne prend qu’un seul r, puisque, une fois mort, on n’y va"
+   },
+   {
+    "n": 17,
+    "page": 49,
+    "text": "qu’une seule fois. »"
+   },
+   {
+    "n": 18,
+    "page": 49,
+    "text": "« Résurrection prend 2 r, car dans ce cas, on vit une deuxième fois. »"
+   },
+   {
+    "n": 19,
+    "page": 49,
+    "text": "- Mots à 2 b :  « L’abbé montre à l’abbesse le gibbon de l’abbaye. »"
+   },
+   {
+    "n": 20,
+    "page": 49,
+    "text": "- Mots à 2 d : « Le bouddhiste offre sa reddition après avoir payé l’addition. »"
+   }
+  ]
+ }
+}

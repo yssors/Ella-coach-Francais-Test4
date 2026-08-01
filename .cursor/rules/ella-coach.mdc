@@ -20,5 +20,7 @@ Rappels non négociables :
   - séance / niveau / progression : `python scripts/coach.py plan|record|next|report`
   - journal + récap : `python scripts/coach.py session start --theme "…"`, `session status`, `session end`
   - programme : `python scripts/coach.py program`
+  - items : `python scripts/coach.py items 39 --level N3 --count 4` (banque `exercises/`, règles 34–39)
   - dictée : `python scripts/coach.py words --count 10 --seed <date>`
+  - mise en route : `python scripts/coach.py doctor`
   - contenu : `python scripts/extract_memento.py`, `python scripts/validate_content.py`

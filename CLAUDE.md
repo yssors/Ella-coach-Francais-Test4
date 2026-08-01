@@ -75,6 +75,14 @@ Illustration sur la règle 34 (`a / à`) :
 
 Volume d’une séance de 30 minutes (l’attente, voir §6.0) : 12 à 20 items N3, difficulté croissante. Prévoir de la matière au-delà, pour ne jamais avoir à s’arrêter faute d’items si Ella veut continuer.
 
+**Les items existent déjà pour une partie des règles** : `exercises/NN-*.json`, tirés par script avec leur citation attachée.
+
+```bash
+python scripts/coach.py items 39 --level N3 --count 4 --seed 20260801
+```
+
+Couverture actuelle : règles 34 à 39 (premier bloc d’homophones). `coach.py plan` indique pour chaque règle ce que contient la banque, et `--covered` restreint la séance aux règles déjà outillées. Pour une règle non couverte, rédiger les items selon les sept leviers ci-dessus, puis les ajouter à la banque au format documenté dans [`exercises/README.md`](exercises/README.md) — la validation refuse un item N3 sans règle combinée ni piège explicite.
+
 ---
 
 ## 4. Quand Ella est en difficulté — pédagogie et patience
@@ -127,11 +135,11 @@ Limites :
 | Étape | Action | Commande |
 |-------|--------|----------|
 | 1 | **Ouverture du journal** — obligatoire, avant le premier item ; sort les chiffres de l’encouragement d’ouverture | `coach.py session start --theme "…" [--section …]` |
-| 2 | **Composition** — règles, niveaux, nombre d’items | `coach.py plan --items 14 [--section …]` |
+| 2 | **Composition** — règles, niveaux, nombre d’items | `coach.py plan --items 14 [--section …] [--covered]` |
 | 3 | **Message d’encouragement** — acquis + programme du jour + objectif 30 min (§6.0) | — (rédaction LLM) |
 | 4 | **Chargement** — la règle et ses lignes citables | `coach.py rule 39` |
 | 5 | **Rappel de règle** — 2 à 4 lignes + un exemple du mémento | `coach.py cite 39 --contains "…"` |
-| 6 | **Items** — un à la fois, difficulté croissante, réponse + justification attendues | — (rédaction LLM) |
+| 6 | **Items** — un à la fois, difficulté croissante, réponse + justification attendues | `coach.py items 39 --level N3 --count 4` |
 | 7 | **Feedback** — correct / incorrect, *pourquoi* via la citation | `coach.py record 39 [--incorrect] [--justified]` |
 | 8 | **Point de mi-séance** — où en est-on des 30 min | `coach.py session status` |
 | 9 | **Contrôle avant envoi** — citations littérales et pages justes | `coach.py verify brouillon.md` |
@@ -228,7 +236,9 @@ Les mêmes chiffres cumulés sont repris dans le bloc « Depuis le début » de 
 | Obtenir une citation + sa page | `python scripts/coach.py cite 39 --contains "devant un verbe"` | Écrire une citation ou un numéro de page de tête |
 | Lire une règle et ses lignes citables | `python scripts/coach.py rule 7` | Résumer la règle sans l’avoir ouverte |
 | Vérifier une réponse avant de l’envoyer | `python scripts/coach.py verify brouillon.md` | Auto-évaluer « ça doit être la bonne page » |
-| Composer une séance (règles, niveaux, nb d’items) | `python scripts/coach.py plan --items 8 --section homophones` | Choisir les règles « au feeling » |
+| Composer une séance (règles, niveaux, nb d’items) | `python scripts/coach.py plan --items 14 --section homophones` | Choisir les règles « au feeling » |
+| Tirer des items de la banque | `python scripts/coach.py items 39 --level N3 --count 4` | Improviser un item quand la banque en contient un |
+| Vérifier que l’installation est prête | `python scripts/coach.py doctor` | Supposer que tout est en place |
 | Ouvrir le journal + chiffres de l’encouragement d’ouverture | `python scripts/coach.py session start --theme "…"` | Rappeler « la dernière fois » de mémoire |
 | Clôturer la séance | `python scripts/coach.py session end` | Tenir un journal de séance à la main |
 | Temps écoulé et reste avant les 30 min | `python scripts/coach.py session status` | Estimer « ça fait bien 20 minutes » |
@@ -248,6 +258,7 @@ Conséquences pratiques :
 3. **Le niveau et la progression ne se décident pas** : `coach.py record` applique la machine à états du §4 et renvoie la consigne à appliquer.
 4. **Le récap de fin de séance** (§6.1) part des chiffres de `coach.py session end` ; le LLM n’écrit que la formulation, mot de motivation en premier. Aucune durée estimée, aucun compte de tête.
 5. `content/memento/` et `citations.json` sont **générés**. Les corriger = corriger `scripts/extract_memento.py` puis relancer l’extraction.
+6. **Un item existant ne se réinvente pas** : si `exercises/` couvre la règle, tirer les items par `coach.py items`. N’en rédiger de nouveaux que pour les règles non couvertes, puis les ajouter à la banque.
 
 Ce qui reste au LLM, parce que ce n’est pas déterministe : rédiger les items au bon niveau, juger la réponse d’Ella, expliquer, choisir le ton, décider du moment d’une touche d’humour.
 

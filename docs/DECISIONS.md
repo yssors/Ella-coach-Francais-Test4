@@ -4,14 +4,14 @@
 
 | ID | Décision | Statut | Choix | Date |
 |----|----------|--------|-------|------|
-| D1 | Premier bloc d’entraînement | Ouvert | Proposition : Homophones (34–59) | — |
-| D2 | Interface MVP | Ouvert | Proposition : Claude Code only | — |
-| D3 | Stockage progression | Ouvert | Proposition : JSON local | — |
-| D4 | Langue | Ouvert | Proposition : FR | — |
+| D1 | Premier bloc d’entraînement | **Verrouillé** | **Homophones — banque livrée pour les règles 34 à 39 (`exercises/`), 6 items par règle dont 4 N3** | 2026-08-01 |
+| D2 | Interface MVP | **Verrouillé** | **Claude Code + CLI `scripts/coach.py` pour les actions déterministes ; pas de backend ni d’UI** | 2026-08-01 |
+| D3 | Stockage progression | **Verrouillé** | **JSON local (`progress/ella.json`), écrit uniquement par script** | 2026-08-01 |
+| D4 | Langue | **Verrouillé** | **FR** | 2026-08-01 |
 | D5 | Niveau / année CO d’Ella | **Verrouillé** | **11e année, en préparation d’examens** | 2026-08-01 |
-| D6 | Diagnostic texte libre | Ouvert | Proposition : Phase 3 | — |
-| D7 | Génération d’exercices LLM | Ouvert | Proposition : générés puis validés | — |
-| D8 | Nom produit | Ouvert | Proposition : Ella Coach Français | — |
+| D6 | Diagnostic texte libre | Ouvert | Proposition : après extension de la banque d’items | — |
+| D7 | Génération d’exercices LLM | **Verrouillé** | **Items rédigés puis validés mécaniquement : `validate_content.py` contrôle le schéma, les règles citées, la résolution de `cite` et le niveau (N3 = 2 règles combinées ou piège explicite)** | 2026-08-01 |
+| D8 | Nom produit | **Verrouillé** | **Ella Coach Français** | 2026-08-01 |
 | D9 | Calibrage de difficulté | **Verrouillé** | **N3 (examen) par défaut, y compris sur les sujets simples ; N2/N1 seulement en réaction à une difficulté observée** | 2026-08-01 |
 | D10 | Citation de la source | **Verrouillé** | **Chaque réponse cite le mémento mot pour mot entre guillemets + numéro de règle + page** | 2026-08-01 |
 | D11 | Ton du coach | **Verrouillé** | **Sobre et direct par défaut ; patience et découpage en cas de difficulté ; humour ciblé sur les passages difficiles, jamais sur Ella** | 2026-08-01 |
@@ -22,8 +22,11 @@
 | D16 | Durée attendue d’une séance | **Verrouillé** | **Au moins 30 minutes, annoncées à l’ouverture (« on s’encourage : au moins 30 minutes, et plus si possible ») ; suivi par `coach.py session status`, objectif reporté dans le récap et dans `program`. Une séance plus courte n’est jamais reprochée** | 2026-08-01 |
 | D17 | Ordre du récap | **Verrouillé** | **Le mot de motivation vient en premier, les informations chiffrées ensuite** | 2026-08-01 |
 | D18 | Encouragement d’ouverture | **Verrouillé** | **Toute séance s’ouvre par 2 à 3 phrases : rappel encourageant d’un acquis concret (dernière séance, élan, règles au niveau examen), programme du jour, puis objectif de 30 min. Chiffres fournis par `coach.py session start` ; reprise après une pause accueillie sans reproche** | 2026-08-01 |
+| D19 | Format de la banque d’items | **Verrouillé** | **Un JSON par règle (`exercises/NN-slug.json`) : `id`, `level`, `type`, `prompt`, `answer`, `rule_ids`, `traps`, `explanation`, `cite`. Le champ `cite` relie l’item au mémento et sa résolution est contrôlée par `validate_content.py` ; tirage par `coach.py items`** | 2026-08-01 |
 
-Contrat d’exécution : [`../CLAUDE.md`](../CLAUDE.md) (§2 citations, §3 niveau, §4 difficulté, §5 ton, §6.1 récap, §6.2 programme, §7 actions déterministes).
+Contrat d’exécution : [`../CLAUDE.md`](../CLAUDE.md) (§2 citations, §3 niveau et banque d’items, §4 difficulté, §5 ton, §6.0 ouverture, §6.1 récap, §6.2 programme, §7 actions déterministes).
+
+Séance de référence : [`EXEMPLE-SEANCE.md`](EXEMPLE-SEANCE.md).
 
 Source pédagogique verrouillée :
 

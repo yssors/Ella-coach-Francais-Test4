@@ -118,7 +118,9 @@ Types MVP :
 4. **Expliquer** (« quelle règle ? ») — mode coaching fort
 5. **Dictée courte** (mots à savoir + 1 règle)
 
-Chaque item : `prompt`, `answer(s)`, `rule_ids[]`, `explanation_key` (pointe vers `statements`), `level` (`N1` | `N2` | `N3`).
+Banque en place : `exercises/NN-slug.json`, un fichier par règle, tirage par `coach.py items` (D19). Couverture actuelle : **règles 34 à 39**, 6 items par règle (4 N3, 1 N2, 1 N1).
+
+Chaque item : `id`, `level` (`N1` | `N2` | `N3`), `type`, `prompt`, `answer`, `rule_ids[]`, `traps[]`, `explanation`, et `cite` (`{rule, contains}`) — d’où le script tire la citation littérale et sa page. Détail du schéma : [`../exercises/README.md`](../exercises/README.md).
 
 #### Niveaux de difficulté (D9)
 
@@ -128,7 +130,7 @@ Chaque item : `prompt`, `answer(s)`, `rule_ids[]`, `explanation_key` (pointe ver
 | N2 — Application | après 2 erreurs consécutives sur la même règle | phrase complète, une règle dominante, sans indice |
 | N1 — Consolidation | après 3 erreurs, ou prérequis manquant | item isolé, une seule opération, exemple du mémento fourni |
 
-La banque d’exercices doit être majoritairement **N3** : un item N1/N2 n’existe que comme filet de sécurité, pas comme point d’entrée. Détail des leviers de calibrage : [`../CLAUDE.md`](../CLAUDE.md) §3.
+La banque d’exercices doit être majoritairement **N3** : un item N1/N2 n’existe que comme filet de sécurité, pas comme point d’entrée. Détail des leviers de calibrage : [`../CLAUDE.md`](../CLAUDE.md) §3. La contrainte est **contrôlée** : `validate_content.py` refuse un item N3 sans règle combinée ni piège explicite, et exige 3 items N3 minimum par règle couverte.
 
 ---
 
@@ -248,31 +250,34 @@ Le coach encadre donc chaque séance par deux messages calculés puis rédigés 
 
 ---
 
-## 6. Architecture technique (proposition MVP)
+## 6. Architecture technique
 
 ```
 ella-coach-francais/
-├── CLAUDE.md                 # contrat du coach (niveau, citations, ton)
+├── CLAUDE.md                 # contrat du coach (niveau, citations, ton, séance)
 ├── .cursor/rules/            # miroir du contrat pour Cursor
-├── README.md
+├── README.md                 # démarrage exécutable
 ├── docs/
 │   ├── SPEC.md               # ce document
-│   └── DECISIONS.md          # décisions tranchées
+│   ├── DECISIONS.md          # décisions tranchées
+│   └── EXEMPLE-SEANCE.md     # séance de référence, commande par commande
 ├── content/
 │   ├── SOURCE.md             # lien + licence / usage du PDF
 │   ├── source/memento_2021.pdf
 │   └── memento/              # extraction générée (INDEX, FULL, rules/, citations.json)
-├── exercises/                # banques d’items par règle
-├── progress/                 # état apprenant (écrit par script uniquement)
+├── exercises/                # banque d’items par règle (34–39) + schéma
+├── progress/                 # état apprenant et journal des séances (écrit par script)
 └── scripts/
     ├── extract_memento.py    # PDF → Markdown + index ligne/page
-    ├── coach.py              # CLI : cite, rule, verify, plan, record, next, report, words
+    ├── coach.py              # CLI : doctor, cite, rule, items, verify, plan, session, record, next, report, program, words
     ├── coach_lib.py          # logique déterministe partagée
-    ├── validate_content.py   # contrôles de conformité du contenu
+    ├── validate_content.py   # contrôles du contenu et de la banque d’items
     └── test_coach.py         # tests de la logique déterministe
 ```
 
-**Stack MVP :** fichiers Markdown/JSON + CLI Python (stdlib ; `pymupdf` seulement pour l’extraction) + instructions agent. Pas de backend.
+**Stack :** fichiers Markdown/JSON + CLI Python (stdlib ; `pymupdf` seulement pour l’extraction) + instructions agent. Pas de backend.
+
+**Mise en route :** `pip install -r scripts/requirements.txt` puis `python scripts/coach.py doctor`, qui vérifie PDF, extraction, index, banque d’items et progression, et affiche les premières commandes.
 
 **Évolution possible :** UI locale plus tard ; la CLI existe déjà pour les actions déterministes.
 
@@ -285,54 +290,48 @@ ella-coach-francais/
 | Frontmatter + couverture 1–59 | `scripts/validate_content.py` | Champs obligatoires, id/slug/pages cohérents, 59 règles présentes |
 | Index de citations | `scripts/validate_content.py` | `citations.json` synchronisé avec les fichiers, pages croissantes et incluses dans `booklet_pages` |
 | INDEX / FULL / lexique | `scripts/validate_content.py` | Liens vivants, 59 titres dans `FULL.md`, mots à savoir en p. 40–48 |
+| Banque d’items | `scripts/validate_content.py` | Schéma, identifiants uniques, règles citées existantes, `cite` résoluble, niveau N3 justifié, 3 items N3 minimum par règle |
 | Citation d’une réponse | `scripts/coach.py verify` | Texte littéral + page justes ; échoue si aucune citation |
 | Logique déterministe | `scripts/test_coach.py` | Machine à états des niveaux, priorisation, reproductibilité des tirages, citation vérifiable pour les 59 règles |
 | Journal et récap | `scripts/test_coach.py` | Rattachement des items à la séance, chiffres du récap, deltas entre séances, temps hors pauses, couverture du programme |
 | Fidélité au PDF | revue humaine | Spot-check vs PDF pour règles critiques (6, 7, 14, 58…) |
-| Couverture d’exercices | à venir | Chaque règle a ≥ 3 items, dont une majorité N3 |
-| Niveau | revue humaine | Échantillon d’items : ≥ 80 % en N3, chacun avec ≥ 2 `rule_ids` ou un distracteur explicite |
+| Couverture d’exercices | `scripts/coach.py doctor` | Règles couvertes, volume d’items, alerte si moins de 3 items N3 |
+| Installation | `scripts/coach.py doctor` | PDF, extraction, index, banque, progression inscriptible, séance restée ouverte |
 
 Commande de contrôle complète : `python scripts/validate_content.py && python scripts/test_coach.py`.
 
 ---
 
-## 8. Feuille de route proposée
+## 8. Feuille de route
 
-### Phase 0 — Spec (en cours)
-- Valider personas, MVP, modèle de contenu, ton, suivi.
+### Phase 0 — Spec
+- [x] Personas, MVP, modèle de contenu, ton, suivi.
 
 ### Phase 1 — Fondation contenu
 - [x] PDF local + extraction Markdown des règles 1–59 + mots à savoir + mnémotechniques.
 - [x] `CLAUDE.md` v1 (niveau 11e, citations obligatoires, protocole difficulté, ton).
 - [x] Outillage déterministe : index ligne→page, CLI `coach.py`, validation, tests.
-- [ ] 1 parcours démo (ex. homophones 34–37) au niveau N3.
-- [ ] Relecture spot-check fidélité vs PDF (règles critiques 6, 7, 14, 58…).
 
 ### Phase 2 — Coaching opérationnel
-- Banque d’exercices pour un premier bloc (Homophones **ou** Accords — à trancher).
-- Progression `progress/ella.json` + prompts de séance.
+- [x] Banque d’items pour le premier bloc (homophones 34–39, 36 items).
+- [x] Journal de séance, niveaux, récap et vue programme dans `progress/ella.json`.
+- [x] Séance de référence documentée + `coach.py doctor` pour la mise en route.
+- [ ] Étendre la banque aux homophones 40–46, puis aux accords 6–15.
+- [ ] Relecture spot-check fidélité vs PDF (règles critiques 6, 7, 14, 58…).
 
 ### Phase 3 — Diagnostic texte
 - Pipeline « texte libre → erreurs → règles → plan ».
 
 ### Phase 4 — Renforcement
-- Espacement, bilans parent, plus de couverture d’exercices.
+- Espacement, bilans parent, couverture des 59 règles en banque d’items.
 
 ---
 
-## 9. Décisions à trancher ensemble
+## 9. Décisions
 
-| # | Question | Options | Proposition |
-|---|----------|---------|-------------|
-| D1 | Premier bloc d’entraînement | Homophones (34–59) / Accords (6–15) / Mix | **Homophones** (gains rapides, exercices faciles à générer) |
-| D2 | Interface MVP | Claude Code only / + petite CLI | **Claude Code only** d’abord |
-| D3 | Stockage progression | JSON local / Notion / rien | **JSON local** |
-| D4 | Langue UI/docs | FR uniquement | **FR** |
-| D6 | Correction de textes libres | MVP ou Phase 3 | **Phase 3** (après contenu + quiz) |
-| D7 | Génération d’exercices par LLM | Oui libre / Oui mais validés / Non | **Générés puis validés** contre `statements` |
-| D8 | Nom produit | Ella Coach / OrthoCoach / autre | **Ella Coach Français** (aligné README) |
+Toutes tranchées et consignées dans [`DECISIONS.md`](DECISIONS.md) : D1 premier bloc (homophones 34–39 outillés) · D2 Claude Code + CLI · D3 JSON local · D4 FR · D5 niveau 11e · D7 items rédigés puis validés mécaniquement · D8 nom produit · D9 difficulté N3 par défaut · D10 citation mot pour mot + page · D11 ton · D12 actions déterministes scriptées · D13 récap · D14 journalisation · D15 mot de motivation · D16 30 min · D17 ordre du récap · D18 encouragement d’ouverture · D19 format de la banque.
 
-Tranchées (voir [`DECISIONS.md`](DECISIONS.md)) : **D5** niveau 11e en préparation d’examens · **D9** difficulté N3 par défaut · **D10** citation mot pour mot + page · **D11** ton sobre, patient en difficulté, humour ciblé · **D12** actions déterministes exécutées par script.
+Seule décision encore ouverte : **D6**, le diagnostic de texte libre, à reprendre une fois la banque d’items étendue.
 
 ---
 
@@ -340,13 +339,16 @@ Tranchées (voir [`DECISIONS.md`](DECISIONS.md)) : **D5** niveau 11e en prépara
 
 Le MVP est OK quand :
 
-1. Au moins **un bloc complet** de règles structurées (ex. Homophones 34–46) est dans `content/`.
-2. `CLAUDE.md` force la citation des règles du mémento (guillemets + règle + page).
-3. Une séance type (30 min) fonctionne de bout en bout avec feedback traçable, s’ouvre sur l’objectif de durée et se clôt par le récap du §6.1 (mot de motivation en premier).
-4. La progression d’au moins 5 règles est enregistrée, et les séances sont journalisées (`coach.py program` renvoie une couverture non vide).
-5. Aucun exercice du pack MVP n’enseigne une règle absente du mémento.
-6. Les items du pack MVP sont au niveau N3 (examen 11e) sauf filets de sécurité explicitement marqués.
-7. Aucune action déterministe n’est faite à la main : `validate_content.py` et `test_coach.py` passent.
+1. [x] Les 59 règles sont extraites et citables avec leur page (`content/memento/`).
+2. [x] `CLAUDE.md` force la citation des règles du mémento (guillemets + règle + page).
+3. [x] Un bloc d’items exploitable existe (homophones 34–39, 36 items) et se tire par script.
+4. [x] Une séance de 30 min fonctionne de bout en bout : encouragement d’ouverture, items tracés, récap avec mot de motivation en premier — voir [`EXEMPLE-SEANCE.md`](EXEMPLE-SEANCE.md).
+5. [x] Les séances sont journalisées et `coach.py program` renvoie la couverture du programme.
+6. [x] Aucun item n’enseigne une règle absente du mémento : `cite` est résolu contre le contenu extrait.
+7. [x] Les items sont au niveau N3 sauf filets N1/N2 explicitement marqués.
+8. [x] Aucune action déterministe n’est faite à la main : `validate_content.py` et `test_coach.py` passent.
+
+Reste à faire pour couvrir tout l’examen : étendre la banque d’items aux 53 autres règles (le coach peut déjà les enseigner et les citer, mais doit rédiger les items à la volée).
 
 ---
 

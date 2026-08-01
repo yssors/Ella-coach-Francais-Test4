@@ -1,0 +1,15 @@
+{
+  "learner": "Ella",
+  "updated_at": "2026-08-01T13:01:37+00:00",
+  "values": {},
+  "history": [
+    {
+      "at": "2026-07-30T17:30:00+00:00",
+      "session": "2026-07-30-1",
+      "quote": "Ces exercices sont beaucoup trop simples.",
+      "status": "note",
+      "changes": {},
+      "source": "notebooklm"
+    }
+  ]
+}

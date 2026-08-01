@@ -97,6 +97,7 @@ def cmd_plan(args: argparse.Namespace) -> int:
     print(f"# Séance — {args.items} items, {len(rows)} règle(s)")
     print(f"# Apprenante : {state.get('learner', 'Ella')} ({state.get('grade', '11e CO')})")
     print()
+    available = 0
     for position, row in enumerate(rows):
         items = per_rule + (1 if position < remainder else 0)
         print(f"{row['ref']} — {row['title']}")
@@ -110,12 +111,23 @@ def cmd_plan(args: argparse.Namespace) -> int:
         print(f"  historique : {seen}")
         counts = bank.get(row["rule"])
         if counts:
-            print(f"  banque     : {counts['N3']} N3, {counts['N2']} N2, {counts['N1']} N1"
-                  f" — python scripts/coach.py items {int(row['rule'])}"
-                  f" --level {row['level']} --count {items}")
+            stock = counts[row["level"]]
+            draw = min(items, stock)
+            available += draw
+            print(f"  banque     : {counts['N3']} N3, {counts['N2']} N2, {counts['N1']} N1")
+            if draw:
+                print(f"  commande   : python scripts/coach.py items {int(row['rule'])}"
+                      f" --level {row['level']} --count {draw}")
+            if stock < items:
+                manque = items - stock
+                print(f"  à compléter: {manque} item(s) {row['level']} à rédiger"
+                      " (CLAUDE.md §3) ou prendre le relais sur une autre règle")
         else:
             print("  banque     : aucun item — à rédiger au niveau visé (CLAUDE.md §3)")
         print()
+    if available < args.items:
+        print(f"# Stock disponible : {available} items sur {args.items} prévus —"
+              f" ajouter une règle (--rules {args.rules + 1}) ou rédiger le complément.")
     print("# Rappel : items au niveau indiqué, justification exigée, citation obligatoire.")
     return 0
 
@@ -290,7 +302,12 @@ def _print_motivation_brief(data: dict) -> None:
         gap = data["next_streak_milestone"] - data["day_streak"]
         print(f"    - {_plural(gap, 'jour')} de plus pour un palier de série")
     if data["next_focus"]:
-        choices = " ou ".join(f"{row['ref']} — {row['title']}" for row in data["next_focus"])
+        bank = lib.bank_index()
+        choices = " ou ".join(
+            f"{row['ref']} — {row['title']}"
+            + ("" if row["rule"] in bank else " (items à rédiger)")
+            for row in data["next_focus"]
+        )
         print(f"    - prochaine séance de {target} min : {choices} (laisser Ella choisir)")
     print("  consignes     : ton enjoué et concret, pas de superlatif ni d’emoji,")
     print("                  formulation différente de la séance précédente ;")
@@ -561,7 +578,7 @@ def cmd_doctor(args: argparse.Namespace) -> int:
     print()
     print("Prêt. Séance de 30 min, dans l’ordre :")
     print("  python scripts/coach.py session start --theme \"homophones\" --section homophones")
-    print("  python scripts/coach.py plan --items 14 --section homophones --covered")
+    print("  python scripts/coach.py plan --items 14 --rules 4 --section homophones --covered")
     if covered:
         print(f"  python scripts/coach.py items {int(covered[0])} --level N3 --count 4")
     print("  python scripts/coach.py record <règle> [--incorrect] [--justified]   # après chaque item")

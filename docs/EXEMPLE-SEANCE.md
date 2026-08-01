@@ -8,7 +8,7 @@ Déroulé complet d’une séance conforme à [`../CLAUDE.md`](../CLAUDE.md). À
 
 ```bash
 python scripts/coach.py session start --theme "leur / leurs et l’a / là" --section homophones
-python scripts/coach.py plan --items 14 --rules 2 --covered
+python scripts/coach.py plan --items 14 --rules 4 --covered
 ```
 
 Le script sort les chiffres de l’encouragement (dernière séance, élan, cumul, palier à portée) et le programme du jour. Le coach en tire :

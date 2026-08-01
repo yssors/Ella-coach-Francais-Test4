@@ -21,7 +21,7 @@ Déroulé d’une séance de 30 minutes, tel que le coach l’exécute :
 
 ```bash
 python scripts/coach.py session start --theme "leur / leurs" --section homophones
-python scripts/coach.py plan --items 14 --rules 2 --covered
+python scripts/coach.py plan --items 14 --rules 4 --covered
 python scripts/coach.py rule 39
 python scripts/coach.py cite 39 --contains "devant un verbe"
 python scripts/coach.py items 39 --level N3 --count 4

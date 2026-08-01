@@ -43,6 +43,21 @@ Chaque séance est encadrée par deux messages : un **encouragement d’ouvertur
 
 Le LLM rédige, explique et juge les réponses ; **tout ce qui est calculable passe par un script** (voir [`CLAUDE.md`](CLAUDE.md) §7) : citations et pages, niveaux, progression, priorisation, tirages.
 
+## Le système s’adapte à Ella
+
+Ella peut demander que le coaching change — durée, ton, types d’exercices, longueur des explications, thèmes des exemples. Le souhait est **enregistré avec ses mots** et appliqué durablement :
+
+```bash
+python3 scripts/coach.py feedback "Les séances de 30 min c'est long, je préfère 20 min" --set target_minutes=20
+python3 scripts/coach.py prefs show      # réglages actifs et liste des ajustables
+```
+
+Les réglages actifs sont rappelés à chaque `session start`, `plan` et `session end`, pour qu’Ella n’ait jamais à répéter une demande. Après trois séances sans retour, le coach lui demande ce qu’elle voudrait changer.
+
+Sont ajustables : durée et volume de la séance, registre et humour, emojis, longueur des explications et du récap, moment de l’indice, types d’exercices privilégiés ou évités, thèmes des exemples, bloc travaillé, nombre de mots de dictée, mise en avant des séries.
+
+Ne le sont pas, et le script le refuse en proposant une contrepartie : supprimer les citations du mémento, enseigner hors mémento, renoncer au niveau examen, donner la réponse sans essai, mettre une note sur 20, comparer Ella à d’autres élèves, ou dispenser de justification. Détail : [`CLAUDE.md`](CLAUDE.md) §8.
+
 ## Contenu
 
 | Chemin | Description |
@@ -53,7 +68,7 @@ Le LLM rédige, explique et juge les réponses ; **tout ce qui est calculable pa
 | [`content/memento/rules/`](content/memento/rules/) | Une règle = un fichier Markdown |
 | [`content/memento/citations.json`](content/memento/citations.json) | Index généré : ligne → page du livret |
 | [`exercises/`](exercises/) | Banque d’items par règle (règles 34–39 pour l’instant) |
-| [`progress/`](progress/) | État d’apprentissage et journal des séances |
+| [`progress/`](progress/) | État d’apprentissage, journal des séances et préférences d’Ella |
 
 Régénérer l’extraction (seule commande à dépendance externe) :
 
@@ -77,6 +92,8 @@ python3 scripts/extract_memento.py
 | `python3 scripts/coach.py record 39 --incorrect` | Enregistre un item, calcule le niveau et la consigne |
 | `python3 scripts/coach.py session end` | Clôture et sort les chiffres du récap (motivation d’abord) |
 | `python3 scripts/coach.py program` | Vue programme : couverture des 59 règles, temps cumulé, séries |
+| `python3 scripts/coach.py feedback "…" --set tone=enjoue` | Enregistre un souhait d’Ella et le réglage qui en découle |
+| `python3 scripts/coach.py prefs show` | Réglages actifs, ajustables, et ce qui n’est pas négociable |
 | `python3 scripts/coach.py next --count 3` | Règles à revoir en priorité |
 | `python3 scripts/coach.py report` | Chiffres du bilan par règle |
 | `python3 scripts/coach.py words --count 10 --seed 20260801` | Tirage reproductible de mots à savoir (dictée) |

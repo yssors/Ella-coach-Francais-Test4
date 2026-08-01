@@ -174,6 +174,7 @@ Le LLM n’est utilisé que pour ce qui demande du jugement. Tout le reste est d
 | Composition de séance (`coach.py plan`) | Explication et reformulation pédagogique |
 | Niveau et progression (`coach.py record`, `next`, `report`) | Ton, moment d’une touche d’humour |
 | Journal de séance, chiffres de l’ouverture et du récap (`coach.py session`) | Formulation de l’encouragement d’ouverture et du récap |
+| Préférences et journal des retours (`coach.py feedback`, `prefs`) | Reformuler le souhait d’Ella et le traduire en réglage |
 | Vue programme (`coach.py program`) | Choix du prochain thème avec Ella |
 | Tirage de mots pour dictée (`coach.py words`) | Formulation du bilan |
 | Extraction et validation du contenu (`extract_memento.py`, `validate_content.py`) | — |
@@ -248,6 +249,32 @@ Attente de durée (D16) : **30 minutes minimum par séance**, annoncées à l’
 
 Le coach encadre donc chaque séance par deux messages calculés puis rédigés : **encouragement à l’ouverture**, **mot de motivation en tête du récap**.
 
+### 5.6 Personnalisation par Ella (D21, D22)
+
+Le système évolue selon ce qu’Ella exprime. Un souhait est **enregistré mot pour mot** puis appliqué durablement :
+
+```bash
+python3 scripts/coach.py feedback "Les séances de 30 min c'est long, je préfère 20 min" --set target_minutes=20
+```
+
+`progress/preferences.json` porte deux choses : `values` (les réglages en vigueur) et `history` (chaque retour d’Ella, horodaté, rattaché à sa séance, avec le changement obtenu et un statut `applique` / `note` / `refuse`). Le fichier est écrit **uniquement par script**, et `validate_content.py` refuse une valeur invalide ou une clé non réglable — un fichier édité à la main ne passe pas inaperçu.
+
+| Ajustable | Bornes |
+|-----------|--------|
+| `target_minutes`, `items_per_session` | 10–60 min, 6–30 items |
+| `tone`, `humour`, `emoji` | registre, fréquence d’humour, emojis (non par défaut) |
+| `explanation_length`, `recap_length` | courte/détaillée, court/détaillé |
+| `hint_after` | 1–3 tentatives avant l’indice |
+| `preferred_types`, `avoid_types` | parmi les 6 types d’items |
+| `example_topics` | 5 thèmes au maximum |
+| `session_focus`, `dictation_words`, `celebrate_streaks` | bloc par défaut, 5–20 mots, oui/non |
+
+Un réglage d’Ella **prime sur les valeurs par défaut du contrat** (ton du §5, durée du §6.0). Il est appliqué automatiquement par les scripts (`session start` prend `target_minutes`, `plan` prend `items_per_session`, `items` ordonne selon les types préférés, `words` prend `dictation_words`) et rappelé dans les sorties pour que le LLM applique le reste.
+
+Sept demandes restent hors négociation : citation du mémento, source unique, niveau examen par défaut, essai avant la réponse, note sur 20, comparaison entre élèves, justification exigée. Le script les refuse, propose une **contrepartie** concrète, et journalise quand même la demande — un besoin refusé reste une information produit.
+
+Enfin, le silence n’est pas un accord : après **3 séances sans retour**, `session end` invite à demander à Ella ce qu’elle voudrait changer.
+
 ---
 
 ## 6. Architecture technique
@@ -293,6 +320,7 @@ ella-coach-francais/
 | Index de citations | `scripts/validate_content.py` | `citations.json` synchronisé avec les fichiers, pages croissantes et incluses dans `booklet_pages` |
 | INDEX / FULL / lexique | `scripts/validate_content.py` | Liens vivants, 59 titres dans `FULL.md`, mots à savoir en p. 40–48 |
 | Banque d’items | `scripts/validate_content.py` | Schéma, identifiants uniques, règles citées existantes, `cite` résoluble, niveau N3 justifié, 3 items N3 minimum par règle |
+| Préférences | `scripts/validate_content.py` | Clés connues et réglables, valeurs dans les bornes, retours complets |
 | Citation d’une réponse | `scripts/coach.py verify` | Texte littéral + page justes ; échoue si aucune citation |
 | Logique déterministe | `scripts/test_coach.py` | Machine à états des niveaux, priorisation, reproductibilité des tirages, citation vérifiable pour les 59 règles |
 | Journal et récap | `scripts/test_coach.py` | Rattachement des items à la séance, chiffres du récap, deltas entre séances, temps hors pauses, couverture du programme |

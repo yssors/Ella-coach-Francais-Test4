@@ -22,6 +22,8 @@ Rappels non négociables :
   - programme : `python3 scripts/coach.py program`
   - items : `python3 scripts/coach.py items 39 --level N3 --count 4` (banque `exercises/`, règles 34–39)
   - dictée : `python3 scripts/coach.py words --count 10 --seed <date>`
+  - souhait d’Ella : `python3 scripts/coach.py feedback "…" --set target_minutes=20`, réglages actifs : `prefs show`
   - mise en route : `python3 scripts/coach.py doctor`
   - contenu : `python3 scripts/validate_content.py` (ré-extraction : `python3 scripts/extract_memento.py`, seule commande nécessitant `pymupdf`)
+- Quand Ella demande un changement (durée, ton, types d’exercices, exemples) : reformuler, enregistrer par `coach.py feedback`, confirmer, appliquer **dès maintenant**. Un réglage d’Ella prime sur les défauts du contrat ; les demandes hors négociation (§8.3) sont refusées avec une contrepartie, jamais avec un reproche.
 - Invoquer `python3` et non `python` ; rien à installer pour coacher (bibliothèque standard uniquement).

@@ -76,6 +76,21 @@ python3 scripts/coach.py record 39 --justified
 
 > Voilà. Le CVD `qu’` reprend « les livres », il est placé avant, donc accord : `prêtés`.
 
+## 3 bis. Ella demande un changement
+
+Ella : *« Ces phrases à corriger, j’aime bien. Mais les questions où il faut tout expliquer, ça me saoule. »*
+
+```bash
+python3 scripts/coach.py feedback "Les phrases à corriger j'aime bien, mais les questions où il faut tout expliquer ça me saoule" \
+  --set preferred_types=corriger,transformer
+```
+
+> Noté, on part sur des phrases à corriger et des transformations. Je garderai quand même une question de justification de temps en temps — c’est ce que l’examen demande —, mais courte.
+
+Le réglage est enregistré et s’appliquera aux séances suivantes sans qu’elle ait à le redemander : `items` fait passer ces types devant, et `session start` rappelle les adaptations actives.
+
+Si la demande avait touché au contrat (« ne me cite plus le mémento »), le script l’aurait refusée en fournissant la contrepartie à proposer, tout en journalisant la demande.
+
 ## 4. Point de mi-séance
 
 ```bash
@@ -122,4 +137,4 @@ Le script imprime d’abord le brief de motivation, puis les chiffres. Le coach 
 
 ## Ce que le coach n’a pas fait à la main
 
-Aucune citation recopiée, aucune page devinée, aucune durée estimée, aucun pourcentage calculé de tête, aucun choix de règle « au feeling » : tout vient de `scripts/coach.py` (voir `CLAUDE.md` §7). Le LLM a écrit les phrases, jugé les réponses d’Ella, choisi le ton — et rien d’autre.
+Aucune citation recopiée, aucune page devinée, aucune durée estimée, aucun pourcentage calculé de tête, aucun choix de règle « au feeling », aucune préférence retenue « de mémoire » : tout vient de `scripts/coach.py` (voir `CLAUDE.md` §7). Le LLM a écrit les phrases, jugé les réponses d’Ella, choisi le ton — et rien d’autre.

@@ -155,7 +155,7 @@ Le repo expose [`../CLAUDE.md`](../CLAUDE.md) (miroir Cursor : `.cursor/rules/el
 
 | Intention | Exemple de prompt |
 |-----------|-------------------|
-| Démarrer | `Séance 15 min — homophones faibles` |
+| Démarrer | `Séance 30 min — homophones faibles` |
 | Cibler | `Règle 7, niveau examen, 8 items` |
 | Diagnostiquer | `Corrige ce texte selon le mémento : …` |
 | Bilan | `Où en suis-je sur les accords ?` |
@@ -201,6 +201,7 @@ Fichier local versionnable (gitignored optionnel pour données perso), **écrit 
       "section": "homophones",
       "started_at": "ISO-8601",
       "ended_at": "ISO-8601",
+      "target_minutes": 30,
       "items": [
         { "rule": "39", "correct": false, "justified": false, "at": "ISO-8601",
           "level_before": "N3", "level_after": "N3" }
@@ -229,14 +230,17 @@ Ce que le journal rend calculable, donc fiable :
 | Progrès | taux de réussite avant / après la séance par règle, changements de niveau, règles découvertes |
 | Séries | meilleure suite de réponses justifiées, record personnel, jours consécutifs travaillés |
 | Jalons | règles au niveau examen sur 59, paliers de questions, paliers de série |
-| Depuis le début | séances, temps cumulé, questions, règles vues et au niveau examen sur 59, blocs entamés, réussite des séances précédentes et de la première séance |
+| Objectif de durée | `target_minutes` de la séance (30 par défaut), atteint ou non, écart en minutes |
+| Depuis le début | séances, temps cumulé, questions, séances ayant atteint les 30 min, règles vues et au niveau examen sur 59, blocs entamés, réussite des séances précédentes et de la première séance |
 | Objectif suivant | `next_rules` (deux propositions à soumettre au choix d’Ella) |
 
 `coach.py program` agrège les séances : nombre de séances, temps cumulé, couverture des 59 règles bloc par bloc, règles au niveau examen. C’est ce qui transforme des séances isolées en **programme de préparation d’examen** et sert de base au bilan parent.
 
 Leviers de motivation retenus pour le récap (§6.1 de `CLAUDE.md`) : progression visible et finie (X/59), séries et records personnels, erreur reformulée en acquis, point fort nommé précisément, objectif court laissé au choix d’Ella. Écartés : note sur 20, moyenne globale, comparaison entre élèves, éloge systématique.
 
-Le récap se termine par un **mot de motivation de 2 à 4 phrases** (D15) qui articule trois temps : ce qui a été fait aujourd’hui, l’effet cumulé depuis le début (le bloc « Depuis le début » sert à cela : une séance de 15 min paraît peu, 2 h 30 et 12 règles se voient), et une raison concrète de revenir le lendemain. Le script fournit les chiffres, le LLM la formulation — qui doit **changer à chaque séance**, un texte répété cessant de motiver.
+Le récap **commence** par un **mot de motivation de 2 à 4 phrases** (D15, D17), et les informations chiffrées viennent ensuite : Ella lit la première phrase, pas la dernière. Ce mot articule trois temps — ce qui a été fait aujourd’hui (dont la durée par rapport à l’objectif de 30 min), l’effet cumulé depuis le début (une séance de 30 min paraît peu, 2 h 30 et 12 règles se voient), et une raison concrète de revenir le lendemain. Ton enjoué et complice ; le script fournit les chiffres, le LLM la formulation — qui doit **changer à chaque séance**, un texte répété cessant d’être lu.
+
+Attente de durée (D16) : **30 minutes minimum par séance**, annoncées à l’ouverture (« C’est parti pour la séance d’aujourd’hui ! On s’encourage : au moins 30 minutes, et plus si possible. »). `coach.py session status` donne le temps écoulé et le reste à courir pour relancer en cours de séance ; `session end` indique si l’objectif est atteint, et `program` le taux de séances qui l’ont atteint. Une séance plus courte n’est jamais reprochée : on nomme ce qui a été fait et on pose l’objectif suivant.
 
 ---
 
@@ -334,7 +338,7 @@ Le MVP est OK quand :
 
 1. Au moins **un bloc complet** de règles structurées (ex. Homophones 34–46) est dans `content/`.
 2. `CLAUDE.md` force la citation des règles du mémento (guillemets + règle + page).
-3. Une séance type (15 min) fonctionne de bout en bout avec feedback traçable et se clôt par le récap du §6.1.
+3. Une séance type (30 min) fonctionne de bout en bout avec feedback traçable, s’ouvre sur l’objectif de durée et se clôt par le récap du §6.1 (mot de motivation en premier).
 4. La progression d’au moins 5 règles est enregistrée, et les séances sont journalisées (`coach.py program` renvoie une couverture non vide).
 5. Aucun exercice du pack MVP n’enseigne une règle absente du mémento.
 6. Les items du pack MVP sont au niveau N3 (examen 11e) sauf filets de sécurité explicitement marqués.

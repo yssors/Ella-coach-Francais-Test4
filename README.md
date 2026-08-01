@@ -28,7 +28,8 @@ Le LLM rédige et explique ; **tout ce qui est calculable passe par un script** 
 | `python scripts/coach.py rule 7` | Règle avec ses lignes citables et leur page |
 | `python scripts/coach.py verify brouillon.md` | Vérifie qu’une réponse cite le mémento, littéralement et à la bonne page |
 | `python scripts/coach.py plan --items 8 --section homophones` | Compose une séance (règles, niveaux, nombre d’items) |
-| `python scripts/coach.py session start --theme "homophones"` | Ouvre le journal de séance (obligatoire avant le 1er item) |
+| `python scripts/coach.py session start --theme "homophones"` | Ouvre le journal de séance et fixe l’objectif de 30 min (obligatoire avant le 1er item) |
+| `python scripts/coach.py session status` | Temps écoulé et reste à courir avant les 30 min |
 | `python scripts/coach.py record 39 --incorrect` | Enregistre un item, calcule le niveau et la consigne |
 | `python scripts/coach.py session end` | Clôture et sort les chiffres du récap (durée, questions, sujets, progrès, jalons, cumul depuis le début) |
 | `python scripts/coach.py program` | Vue programme : couverture des 59 règles, temps cumulé, séries |
@@ -47,8 +48,8 @@ Phase **spec + extraction mémento + contrat coach** — voir [`docs/SPEC.md`](d
 
 1. Ouvrir le repo dans Claude Code (le contrat [`CLAUDE.md`](CLAUDE.md) s’applique automatiquement)  
 2. Pointer le coach vers `content/memento/` (règle ciblée ou `FULL.md`)  
-3. Demander une séance : `Séance 15 min — homophones`
+3. Demander une séance : `Séance 30 min — homophones`
 
 Les items sont calibrés **niveau examen 11e (N3)** par défaut, y compris sur les sujets réputés simples ; le coach ne descend en difficulté qu’en réaction à une difficulté observée, et remonte dès deux réussites justifiées.
 
-Chaque séance est **journalisée** (`progress/ella.json`) et se termine par un récap à Ella : temps passé, nombre de questions, sujets traités, progrès, jalons, objectif suivant, puis un mot de motivation qui replace la séance du jour dans le travail accumulé depuis le début. `coach.py program` situe ces séances dans le programme complet des 59 règles.
+Une séance dure **au moins 30 minutes**, annoncées à l’ouverture. Chaque séance est **journalisée** (`progress/ella.json`) et se termine par un récap à Ella qui **commence par un mot de motivation** (aujourd’hui, l’effet cumulé depuis le début, une raison de revenir demain), suivi des informations : temps passé et objectif, nombre de questions, sujets traités, progrès, jalons, objectif suivant. `coach.py program` situe ces séances dans le programme complet des 59 règles.

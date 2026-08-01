@@ -235,6 +235,46 @@ class SessionTests(unittest.TestCase):
         self.assertEqual(by_section["accords"]["seen"], 1)
         self.assertEqual(sum(row["total"] for row in program["by_section"]), 59)
 
+    def test_default_target_is_thirty_minutes(self) -> None:
+        session = lib.start_session(self.state)
+        self.assertEqual(session["target_minutes"], lib.DEFAULT_TARGET_MINUTES)
+        self.assertEqual(lib.DEFAULT_TARGET_MINUTES, 30)
+
+    def test_status_reports_time_left_before_the_target(self) -> None:
+        lib.start_session(self.state)
+        session = lib.open_session(self.state)
+        session["started_at"] = lib.now_iso()
+        status = lib.session_status(self.state)
+        self.assertFalse(status["target_reached"])
+        self.assertGreater(status["remaining_seconds"], 29 * 60)
+
+    def test_recap_flags_the_target_as_reached_or_missed(self) -> None:
+        lib.start_session(self.state)
+        session = lib.open_session(self.state)
+        lib.record_attempt(self.state, "39", True, True)
+        session["started_at"] = "2026-08-01T17:00:00+00:00"
+        session["items"][0]["at"] = "2026-08-01T17:10:00+00:00"
+        session["ended_at"] = "2026-08-01T17:38:00+00:00"
+
+        recap = lib.session_recap(self.index, self.state)
+        self.assertTrue(recap["target_reached"])
+        self.assertEqual(recap["target_minutes"], 30)
+        self.assertEqual(recap["seconds_vs_target"], 8 * 60)
+
+        session["ended_at"] = "2026-08-01T17:22:00+00:00"
+        short = lib.session_recap(self.index, self.state)
+        self.assertFalse(short["target_reached"])
+        self.assertEqual(short["seconds_vs_target"], -8 * 60)
+
+    def test_program_counts_sessions_reaching_the_target(self) -> None:
+        for ended, expected in (("17:34:00", 1), ("17:12:00", 1)):
+            lib.start_session(self.state)
+            session = lib.open_session(self.state)
+            lib.record_attempt(self.state, "39", True, True)
+            session["started_at"] = "2026-08-01T17:00:00+00:00"
+            session["ended_at"] = f"2026-08-01T{ended}+00:00"
+            self.assertEqual(lib.program_view(self.index, self.state)["sessions_at_target"], expected)
+
     def test_duration_formatting(self) -> None:
         self.assertEqual(lib.format_duration(45), "45 s")
         self.assertEqual(lib.format_duration(15 * 60), "15 min")

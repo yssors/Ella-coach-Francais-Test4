@@ -174,11 +174,74 @@ def cmd_report(args: argparse.Namespace) -> int:
     return 0
 
 
+def _plural(count: int, word: str) -> str:
+    return f"{count} {word}" if abs(count) <= 1 else f"{count} {word}s"
+
+
+def _print_motivation_brief(data: dict) -> None:
+    """Le mot de motivation s'écrit d'abord : il ouvre le récap (§6.1)."""
+    start = data["since_start"]
+    target = data["target_minutes"]
+    delta = data["seconds_vs_target"]
+
+    print("À ÉCRIRE EN PREMIER — mot de motivation (2 à 4 phrases, ton enjoué)")
+    print("  aujourd’hui   :")
+    print(f"    - {lib.format_duration(data['elapsed_seconds'])} de travail"
+          f" pour un objectif de {target} min"
+          + (f" → dépassé de {lib.format_duration(delta)}" if delta >= 0
+             else f" → il a manqué {lib.format_duration(-delta)}"))
+    print(f"    - {data['items']} questions, {data['correct']} justes,"
+          f" {data['justified']} justifiées")
+    for topic in data["improved"][:2]:
+        print(f"    - {topic['ref']} : réussite {topic['mastery_before']:.0%}"
+              f" → {topic['mastery_after']:.0%}")
+    for topic in data["promoted"][:2]:
+        print(f"    - {topic['ref']} : niveau {topic['level_before']} → {topic['level_after']}")
+    if data["best_justified_run"] >= 2:
+        record = ", record personnel" if data["is_personal_best"] else ""
+        print(f"    - {data['best_justified_run']} réponses justifiées d’affilée{record}")
+
+    print("  depuis le début:")
+    print(f"    - {_plural(start['sessions'], 'séance')},"
+          f" {lib.format_duration(start['total_seconds'])} cumulées,"
+          f" {start['total_items']} questions")
+    print(f"    - objectif de {target} min atteint :"
+          f" {start['sessions_at_target']}/{start['sessions']}")
+    print(f"    - {start['rules_seen']}/{start['rules_total']} règles vues,"
+          f" {start['rules_solid']} au niveau examen")
+    if start["previous_accuracy"] is not None and data["accuracy"] is not None:
+        print(f"    - réussite {start['previous_accuracy']:.0%} avant"
+              f" → {data['accuracy']:.0%} aujourd’hui")
+    if data["day_streak"]:
+        streak = _plural(data["day_streak"], "jour")
+        print(f"    - {streak} consécutif" + ("s" if data["day_streak"] > 1 else ""))
+
+    print("  raison de revenir demain :")
+    if data["next_rules_milestone"]:
+        missing = data["next_rules_milestone"] - data["rules_at_n3"]
+        print(f"    - {_plural(missing, 'règle')} de plus pour atteindre le palier de"
+              f" {data['next_rules_milestone']} règles au niveau examen")
+    if data["next_streak_milestone"] and data["day_streak"]:
+        gap = data["next_streak_milestone"] - data["day_streak"]
+        print(f"    - {_plural(gap, 'jour')} de plus pour un palier de série")
+    if data["next_focus"]:
+        choices = " ou ".join(f"{row['ref']} — {row['title']}" for row in data["next_focus"])
+        print(f"    - prochaine séance de {target} min : {choices} (laisser Ella choisir)")
+    print("  consignes     : ton enjoué et concret, pas de superlatif ni d’emoji,")
+    print("                  formulation différente de la séance précédente ;")
+    print("                  si l’objectif de durée n’est pas atteint, encourager sans culpabiliser.")
+
+
 def _print_recap(data: dict) -> None:
+    _print_motivation_brief(data)
+    print()
+
     accuracy = "—" if data["accuracy"] is None else f"{data['accuracy']:.0%}"
     print(f"Récap — séance {data['session']}" + (f" ({data['theme']})" if data["theme"] else ""))
+    goal = "atteint" if data["target_reached"] else "non atteint"
     print(f"  durée         : {lib.format_duration(data['elapsed_seconds'])}"
-          f" (temps actif {lib.format_duration(data['active_seconds'])})")
+          f" (temps actif {lib.format_duration(data['active_seconds'])})"
+          f" — objectif {data['target_minutes']} min {goal}")
     print(f"  questions     : {data['items']} — {data['correct']} justes ({accuracy}),"
           f" {data['justified']} justifiées")
 
@@ -237,15 +300,16 @@ def _print_recap(data: dict) -> None:
               f" → {data['accuracy']:.0%} aujourd’hui")
     if start["first_session_accuracy"] is not None and start["sessions"] > 1:
         print(f"  1re séance    : {start['first_session_accuracy']:.0%} de réussite")
+    print(f"  objectif durée: {start['sessions_at_target']}/{start['sessions']} séances"
+          f" à {data['target_minutes']} min ou plus")
 
     print()
-    print("# À rédiger pour Ella (§6.1 de CLAUDE.md) — sans changer les chiffres :")
-    print("#   1. durée, nombre de questions, sujets traités, progrès de la séance")
-    print("#   2. un point fort nommé précisément, une erreur devenue acquis")
-    print("#   3. jalon /59, séries, puis un objectif court au choix entre deux règles")
-    print("#   4. un mot de motivation de 2 à 4 phrases : ce qui a été fait aujourd’hui,")
-    print("#      l’effet cumulé « depuis le début », et une raison concrète de revenir demain")
-    print("#      (ton sobre, formulation différente de la séance précédente)")
+    print("# Ordre imposé du message à Ella (§6.1 de CLAUDE.md) :")
+    print("#   1. le mot de motivation ci-dessus — il ouvre le message")
+    print("#   2. puis les informations : durée et objectif, questions, sujets, progrès")
+    print("#   3. un point fort nommé précisément, une erreur devenue acquis")
+    print("#   4. jalon /59, séries, et l’objectif suivant au choix entre deux règles")
+    print("# Les chiffres ne sont ni recalculés ni arrondis autrement que par le script.")
 
 
 def cmd_session(args: argparse.Namespace) -> int:
@@ -253,12 +317,41 @@ def cmd_session(args: argparse.Namespace) -> int:
     state = lib.load_progress(args.progress)
 
     if args.action == "start":
-        session = lib.start_session(state, theme=args.theme, section=args.section)
+        session = lib.start_session(
+            state, theme=args.theme, section=args.section, target_minutes=args.target
+        )
         lib.save_progress(state, args.progress)
         label = f" — {session['theme']}" if session["theme"] else ""
+        target = session["target_minutes"]
         print(f"Séance {session['id']} ouverte{label} ({session['started_at']}).")
+        print(f"Objectif de durée : au moins {target} min, plus si l’élan est là.")
+        print()
+        print("À DIRE À ELLA POUR OUVRIR (reformuler, ton enjoué) :")
+        print(f"  « C’est parti pour la séance d’aujourd’hui ! On s’encourage :"
+              f" au moins {target} minutes, et plus si possible. »")
+        print()
         print("Chaque item enregistré avec `coach.py record` y sera rattaché.")
+        print(f"Où en est-on de l’objectif : python scripts/coach.py session status")
         print("Clôture et récap : python scripts/coach.py session end")
+        return 0
+
+    if args.action == "status":
+        status = lib.session_status(state)
+        if args.json:
+            print(json.dumps(status, ensure_ascii=False, indent=2))
+            return 0
+        target = status["target_seconds"] // 60
+        print(f"Séance {status['session']} en cours"
+              + (f" ({status['theme']})" if status["theme"] else ""))
+        print(f"  écoulé        : {lib.format_duration(status['elapsed_seconds'])}"
+              f" sur un objectif de {target} min")
+        print(f"  questions     : {status['items']} — {status['correct']} justes")
+        if status["target_reached"]:
+            print("  objectif      : atteint — proposer de continuer si l’élan est là,"
+                  " ou clôturer proprement")
+        else:
+            print(f"  reste         : {lib.format_duration(status['remaining_seconds'])}"
+                  " avant l’objectif — encourager à tenir jusque-là")
         return 0
 
     if args.action == "end":
@@ -294,6 +387,8 @@ def cmd_program(args: argparse.Namespace) -> int:
     print(f"  séances       : {data['sessions']} (de {data['first_session']} à {data['last_session']})")
     print(f"  temps cumulé  : {lib.format_duration(data['total_seconds'])}"
           f" — {data['total_items']} questions")
+    print(f"  objectif durée: {data['sessions_at_target']}/{data['sessions']} séances"
+          f" à {data['target_minutes']} min ou plus")
     print(f"  couverture    : {data['rules_seen']}/{data['rules_total']} règles vues,"
           f" {data['rules_solid']} au niveau examen")
     print("  par bloc      :")
@@ -374,10 +469,16 @@ def build_parser() -> argparse.ArgumentParser:
     p_report.add_argument("--json", action="store_true")
     p_report.set_defaults(func=cmd_report)
 
-    p_session = sub.add_parser("session", help="Journal de séance : start / end / recap")
-    p_session.add_argument("action", choices=("start", "end", "recap"))
+    p_session = sub.add_parser("session", help="Journal de séance : start / status / end / recap")
+    p_session.add_argument("action", choices=("start", "status", "end", "recap"))
     p_session.add_argument("--theme", help="Thème annoncé à Ella (séance start)")
     p_session.add_argument("--section", choices=lib.SECTIONS)
+    p_session.add_argument(
+        "--target",
+        type=int,
+        default=lib.DEFAULT_TARGET_MINUTES,
+        help=f"Objectif de durée en minutes (défaut : {lib.DEFAULT_TARGET_MINUTES})",
+    )
     p_session.add_argument("--id", help="Identifiant de séance (recap ; défaut : la dernière)")
     p_session.add_argument("--json", action="store_true")
     p_session.set_defaults(func=cmd_session)

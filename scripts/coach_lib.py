@@ -69,6 +69,9 @@ SECTION_TOTALS = {
 # A gap longer than this between two items is a pause, not work time.
 MAX_ITEM_GAP_S = 300
 
+# Attente de séance : au moins 30 minutes, davantage si l'élan est là.
+DEFAULT_TARGET_MINUTES = 30
+
 # Paliers annoncés à Ella : ils rendent la progression tangible sans note.
 MILESTONES_RULES_AT_N3 = (5, 10, 20, 30, 40, 50, 59)
 MILESTONES_ITEMS = (25, 50, 100, 250, 500, 1000)
@@ -517,9 +520,16 @@ def open_session(state: dict) -> dict | None:
     return None
 
 
-def start_session(state: dict, theme: str | None = None, section: str | None = None) -> dict:
+def start_session(
+    state: dict,
+    theme: str | None = None,
+    section: str | None = None,
+    target_minutes: int = DEFAULT_TARGET_MINUTES,
+) -> dict:
     if section and section not in SECTIONS:
         raise CoachError(f"Section inconnue : {section}. Attendu : {', '.join(SECTIONS)}")
+    if target_minutes <= 0:
+        raise CoachError("L’objectif de durée doit être positif (attendu : au moins 30 min)")
     running = open_session(state)
     if running is not None:
         raise CoachError(
@@ -536,10 +546,32 @@ def start_session(state: dict, theme: str | None = None, section: str | None = N
         "section": section,
         "started_at": now_iso(),
         "ended_at": None,
+        "target_minutes": target_minutes,
         "items": [],
     }
     sessions.append(session)
     return session
+
+
+def session_status(state: dict) -> dict:
+    """Où en est la séance en cours par rapport à l'objectif de durée."""
+    session = open_session(state)
+    if session is None:
+        raise CoachError("Aucune séance ouverte. Démarrer avec : coach.py session start")
+    started = parse_iso(session["started_at"])
+    elapsed = (parse_iso(now_iso()) - started).total_seconds() if started else 0.0
+    target = session.get("target_minutes", DEFAULT_TARGET_MINUTES) * 60
+    items = session["items"]
+    return {
+        "session": session["id"],
+        "theme": session.get("theme"),
+        "elapsed_seconds": round(elapsed),
+        "target_seconds": target,
+        "remaining_seconds": max(0, round(target - elapsed)),
+        "target_reached": elapsed >= target,
+        "items": len(items),
+        "correct": sum(1 for item in items if item["correct"]),
+    }
 
 
 def end_session(state: dict) -> dict:
@@ -687,6 +719,7 @@ def session_recap(index: dict, state: dict, session_id: str | None = None) -> di
     )
     since_start = {
         "sessions": program["sessions"],
+        "sessions_at_target": program["sessions_at_target"],
         "first_session": program["first_session"],
         "total_seconds": program["total_seconds"],
         "total_items": program["total_items"],
@@ -699,11 +732,17 @@ def session_recap(index: dict, state: dict, session_id: str | None = None) -> di
         "sections_started": [row["label"] for row in program["by_section"] if row["seen"]],
     }
 
+    target_minutes = session.get("target_minutes", DEFAULT_TARGET_MINUTES)
+    target_seconds = target_minutes * 60
+
     return {
         "session": session["id"],
         "theme": session.get("theme"),
         "elapsed_seconds": round(elapsed),
         "active_seconds": round(active),
+        "target_minutes": target_minutes,
+        "target_reached": elapsed >= target_seconds,
+        "seconds_vs_target": round(elapsed - target_seconds),
         "items": len(items),
         "correct": sum(1 for item in items if item["correct"]),
         "justified": sum(1 for item in items if item["justified"]),
@@ -730,9 +769,15 @@ def program_view(index: dict, state: dict) -> dict:
     """Longitudinal view: what the sessions add up to, out of the 59 rules."""
     sessions = [s for s in state.get("sessions", []) if s.get("items")]
     total_seconds = 0.0
+    at_target = 0
     for session in sessions:
         _, active = _item_seconds(session)
         total_seconds += active
+        started = parse_iso(session.get("started_at"))
+        ended = parse_iso(session.get("ended_at"))
+        target = session.get("target_minutes", DEFAULT_TARGET_MINUTES) * 60
+        if started and ended and (ended - started).total_seconds() >= target:
+            at_target += 1
 
     rules = state.get("rules", {})
     seen = {key for key, st in rules.items() if st.get("attempts")}
@@ -759,6 +804,8 @@ def program_view(index: dict, state: dict) -> dict:
         "learner": state.get("learner", "Ella"),
         "grade": state.get("grade", "11e CO"),
         "sessions": len(sessions),
+        "sessions_at_target": at_target,
+        "target_minutes": DEFAULT_TARGET_MINUTES,
         "first_session": sessions[0]["id"] if sessions else None,
         "last_session": sessions[-1]["id"] if sessions else None,
         "total_seconds": round(total_seconds),

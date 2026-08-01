@@ -18,7 +18,9 @@
 | D12 | Répartition LLM / script | **Verrouillé** | **Toute action déterministe est exécutée par un script (`scripts/coach.py`), jamais par le LLM : citation et page, niveau, progression, priorisation, tirage de mots, validation du contenu** | 2026-08-01 |
 | D13 | Récap de fin de séance | **Verrouillé** | **Obligatoire, adressé à Ella, à partir des chiffres de `coach.py session end` : temps passé (total et par sujet), nombre de questions, sujets traités, progrès — plus point fort nommé, erreur devenue acquis, jalon /59, séries, objectif au choix. Ni note sur 20, ni comparaison entre élèves** | 2026-08-01 |
 | D14 | Journalisation des séances | **Verrouillé** | **Chaque séance est enregistrée (`progress/ella.json` : id, thème, horodatages, un enregistrement par item) ; `coach.py program` en donne la vue longitudinale sur les 59 règles** | 2026-08-01 |
-| D15 | Mot de motivation | **Verrouillé** | **Le récap se clôt par 2 à 4 phrases : ce qui a été fait aujourd’hui, l’effet cumulé depuis le début (chiffres du bloc « Depuis le début »), et une raison concrète de revenir le lendemain. Ton sobre, formulation renouvelée à chaque séance** | 2026-08-01 |
+| D15 | Mot de motivation | **Verrouillé** | **2 à 4 phrases : ce qui a été fait aujourd’hui, l’effet cumulé depuis le début (chiffres du bloc « depuis le début »), et une raison concrète de revenir le lendemain. Ton enjoué et complice, formulation renouvelée à chaque séance** | 2026-08-01 |
+| D16 | Durée attendue d’une séance | **Verrouillé** | **Au moins 30 minutes, annoncées à l’ouverture (« on s’encourage : au moins 30 minutes, et plus si possible ») ; suivi par `coach.py session status`, objectif reporté dans le récap et dans `program`. Une séance plus courte n’est jamais reprochée** | 2026-08-01 |
+| D17 | Ordre du récap | **Verrouillé** | **Le mot de motivation vient en premier, les informations chiffrées ensuite** | 2026-08-01 |
 
 Contrat d’exécution : [`../CLAUDE.md`](../CLAUDE.md) (§2 citations, §3 niveau, §4 difficulté, §5 ton, §6.1 récap, §6.2 programme, §7 actions déterministes).
 

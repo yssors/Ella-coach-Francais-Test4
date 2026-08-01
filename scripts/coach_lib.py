@@ -553,6 +553,81 @@ def start_session(
     return session
 
 
+def opening_brief(
+    index: dict,
+    state: dict,
+    target_minutes: int = DEFAULT_TARGET_MINUTES,
+    section: str | None = None,
+    focus_count: int = 2,
+) -> dict:
+    """Faits disponibles **avant** la séance, pour l'encouragement d'ouverture.
+
+    Ne regarde que les séances ayant des items : la séance du jour, encore vide,
+    n'est donc jamais comptée dans son propre encouragement.
+    """
+    past = [s for s in state.get("sessions", []) if s.get("items")]
+    program = program_view(index, state)
+    today = parse_iso(now_iso()[:10] + "T00:00:00+00:00")
+
+    last = None
+    if past:
+        session = past[-1]
+        items = session["items"]
+        started = parse_iso(session.get("started_at"))
+        ended = parse_iso(session.get("ended_at"))
+        elapsed = (ended - started).total_seconds() if started and ended else 0.0
+        target = session.get("target_minutes", DEFAULT_TARGET_MINUTES) * 60
+        day = parse_iso(session["id"][:10] + "T00:00:00+00:00")
+        correct = sum(1 for item in items if item["correct"])
+        last = {
+            "id": session["id"],
+            "theme": session.get("theme"),
+            "days_ago": (today - day).days if today and day else None,
+            "elapsed_seconds": round(elapsed),
+            "target_reached": elapsed >= target,
+            "items": len(items),
+            "correct": correct,
+            "accuracy": correct / len(items) if items else None,
+            "rules": sorted({item["rule"] for item in items}, key=int),
+        }
+
+    carry_over = []
+    if last:
+        for key in last["rules"]:
+            st = {**blank_rule_state(), **state.get("rules", {}).get(key, {})}
+            score = mastery(st)
+            if (score or 0) < 0.8 or st["level"] != "N3":
+                carry_over.append(
+                    {
+                        "rule": key,
+                        "ref": index["rules"][key]["ref"],
+                        "title": index["rules"][key]["title"],
+                        "level": st["level"],
+                        "mastery": score,
+                    }
+                )
+
+    rules_at_n3 = program["rules_solid"]
+    return {
+        "learner": state.get("learner", "Ella"),
+        "grade": state.get("grade", "11e CO"),
+        "target_minutes": target_minutes,
+        "is_first_session": not past,
+        "last_session": last,
+        "day_streak": day_streak(state),
+        "sessions": program["sessions"],
+        "sessions_at_target": program["sessions_at_target"],
+        "total_seconds": program["total_seconds"],
+        "total_items": program["total_items"],
+        "rules_seen": program["rules_seen"],
+        "rules_solid": rules_at_n3,
+        "rules_total": program["rules_total"],
+        "next_rules_milestone": _next_milestone(rules_at_n3, MILESTONES_RULES_AT_N3),
+        "carry_over": carry_over,
+        "focus": next_rules(index, state, count=focus_count, section=section),
+    }
+
+
 def session_status(state: dict) -> dict:
     """Où en est la séance en cours par rapport à l'objectif de durée."""
     session = open_session(state)

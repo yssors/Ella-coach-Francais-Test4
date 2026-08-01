@@ -171,7 +171,7 @@ Le LLM n’est utilisé que pour ce qui demande du jugement. Tout le reste est d
 | Vérification d’une réponse (`coach.py verify`) | Jugement de la réponse d’Ella |
 | Composition de séance (`coach.py plan`) | Explication et reformulation pédagogique |
 | Niveau et progression (`coach.py record`, `next`, `report`) | Ton, moment d’une touche d’humour |
-| Journal de séance et chiffres du récap (`coach.py session`) | Formulation du récap à Ella |
+| Journal de séance, chiffres de l’ouverture et du récap (`coach.py session`) | Formulation de l’encouragement d’ouverture et du récap |
 | Vue programme (`coach.py program`) | Choix du prochain thème avec Ella |
 | Tirage de mots pour dictée (`coach.py words`) | Formulation du bilan |
 | Extraction et validation du contenu (`extract_memento.py`, `validate_content.py`) | — |
@@ -240,7 +240,11 @@ Leviers de motivation retenus pour le récap (§6.1 de `CLAUDE.md`) : progressio
 
 Le récap **commence** par un **mot de motivation de 2 à 4 phrases** (D15, D17), et les informations chiffrées viennent ensuite : Ella lit la première phrase, pas la dernière. Ce mot articule trois temps — ce qui a été fait aujourd’hui (dont la durée par rapport à l’objectif de 30 min), l’effet cumulé depuis le début (une séance de 30 min paraît peu, 2 h 30 et 12 règles se voient), et une raison concrète de revenir le lendemain. Ton enjoué et complice ; le script fournit les chiffres, le LLM la formulation — qui doit **changer à chaque séance**, un texte répété cessant d’être lu.
 
+La séance s’**ouvre** aussi par un message (D18) : 2 à 3 phrases qui rappellent un acquis concret (dernière séance, élan, règles au niveau examen), annoncent le programme du jour, puis l’objectif de durée. `coach.py session start` en fournit les chiffres — dernière séance et son ancienneté, jours consécutifs, cumul, palier à portée, règles restées à consolider — et distingue trois cas : séance suivante, reprise après une pause (accueil sans reproche), toute première séance.
+
 Attente de durée (D16) : **30 minutes minimum par séance**, annoncées à l’ouverture (« C’est parti pour la séance d’aujourd’hui ! On s’encourage : au moins 30 minutes, et plus si possible. »). `coach.py session status` donne le temps écoulé et le reste à courir pour relancer en cours de séance ; `session end` indique si l’objectif est atteint, et `program` le taux de séances qui l’ont atteint. Une séance plus courte n’est jamais reprochée : on nomme ce qui a été fait et on pose l’objectif suivant.
+
+Le coach encadre donc chaque séance par deux messages calculés puis rédigés : **encouragement à l’ouverture**, **mot de motivation en tête du récap**.
 
 ---
 

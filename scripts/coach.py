@@ -178,6 +178,61 @@ def _plural(count: int, word: str) -> str:
     return f"{count} {word}" if abs(count) <= 1 else f"{count} {word}s"
 
 
+def _print_opening_brief(data: dict) -> None:
+    """Le message d'encouragement d'ouverture s'écrit avant le premier item (§6.0)."""
+    target = data["target_minutes"]
+    print("À ÉCRIRE EN PREMIER — message d’encouragement d’ouverture (2 à 3 phrases, ton enjoué)")
+
+    if data["is_first_session"]:
+        print("  contexte      : toute première séance — pas d’historique à rappeler")
+        print(f"  cap           : 59 règles au mémento, on en attaque les premières aujourd’hui")
+    else:
+        last = data["last_session"]
+        when = {0: "plus tôt aujourd’hui", 1: "hier"}.get(
+            last["days_ago"], f"il y a {last['days_ago']} jours"
+        )
+        accuracy = "—" if last["accuracy"] is None else f"{last['accuracy']:.0%}"
+        goal = "objectif atteint" if last["target_reached"] else "objectif non atteint"
+        theme = f" sur {last['theme']}" if last["theme"] else ""
+        print(f"  dernière fois : {when}{theme} — {lib.format_duration(last['elapsed_seconds'])},"
+              f" {last['items']} questions, {accuracy} de réussite, {goal}")
+        if last["days_ago"] and last["days_ago"] >= 3:
+            print(f"  reprise       : {last['days_ago']} jours de pause — accueillir le retour,"
+                  " sans reproche")
+        if data["day_streak"]:
+            print(f"  élan          : {_plural(data['day_streak'], 'jour')} consécutif"
+                  + ("s" if data["day_streak"] > 1 else ""))
+        print(f"  acquis        : {_plural(data['sessions'], 'séance')},"
+              f" {lib.format_duration(data['total_seconds'])} cumulées,"
+              f" {data['rules_seen']}/{data['rules_total']} règles vues,"
+              f" {data['rules_solid']} au niveau examen")
+        print(f"  objectif tenu : {data['sessions_at_target']}/{data['sessions']} séances"
+              f" à {target} min ou plus")
+        if data["next_rules_milestone"]:
+            missing = data["next_rules_milestone"] - data["rules_solid"]
+            print(f"  à portée      : {_plural(missing, 'règle')} pour le palier de"
+                  f" {data['next_rules_milestone']} règles au niveau examen")
+        if data["carry_over"]:
+            refs = " · ".join(
+                f"{row['ref']} ({row['mastery']:.0%})" if row["mastery"] is not None else row["ref"]
+                for row in data["carry_over"]
+            )
+            print(f"  à finir       : {refs}")
+
+    if data["focus"]:
+        planned = " · ".join(f"{row['ref']} — {row['title']}" for row in data["focus"])
+        print(f"  au programme  : {planned}")
+    print(f"  objectif      : au moins {target} min, plus si l’élan est là")
+    if data["is_first_session"]:
+        print("  consignes     : accueillir, expliquer en une phrase comment ça va se passer,")
+        print("                  annoncer le programme du jour puis l’objectif de durée ;")
+        print("                  ton entraînant, pas de superlatif ni d’emoji.")
+    else:
+        print("  consignes     : rappeler une réussite concrète de la dernière fois, annoncer le")
+        print("                  programme du jour, puis l’objectif de durée sur un ton entraînant ;")
+        print("                  pas de superlatif ni d’emoji, formulation différente de la dernière fois.")
+
+
 def _print_motivation_brief(data: dict) -> None:
     """Le mot de motivation s'écrit d'abord : il ouvre le récap (§6.1)."""
     start = data["since_start"]
@@ -317,21 +372,29 @@ def cmd_session(args: argparse.Namespace) -> int:
     state = lib.load_progress(args.progress)
 
     if args.action == "start":
+        brief = lib.opening_brief(
+            index, state, target_minutes=args.target, section=args.section
+        )
         session = lib.start_session(
             state, theme=args.theme, section=args.section, target_minutes=args.target
         )
         lib.save_progress(state, args.progress)
+        if args.json:
+            print(json.dumps(brief, ensure_ascii=False, indent=2))
+            return 0
+
         label = f" — {session['theme']}" if session["theme"] else ""
         target = session["target_minutes"]
         print(f"Séance {session['id']} ouverte{label} ({session['started_at']}).")
-        print(f"Objectif de durée : au moins {target} min, plus si l’élan est là.")
         print()
-        print("À DIRE À ELLA POUR OUVRIR (reformuler, ton enjoué) :")
+        _print_opening_brief(brief)
+        print()
+        print("Exemple d’ouverture à reformuler :")
         print(f"  « C’est parti pour la séance d’aujourd’hui ! On s’encourage :"
               f" au moins {target} minutes, et plus si possible. »")
         print()
         print("Chaque item enregistré avec `coach.py record` y sera rattaché.")
-        print(f"Où en est-on de l’objectif : python scripts/coach.py session status")
+        print("Où en est-on de l’objectif : python scripts/coach.py session status")
         print("Clôture et récap : python scripts/coach.py session end")
         return 0
 

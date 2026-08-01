@@ -21,6 +21,7 @@
 | D15 | Mot de motivation | **Verrouillé** | **2 à 4 phrases : ce qui a été fait aujourd’hui, l’effet cumulé depuis le début (chiffres du bloc « depuis le début »), et une raison concrète de revenir le lendemain. Ton enjoué et complice, formulation renouvelée à chaque séance** | 2026-08-01 |
 | D16 | Durée attendue d’une séance | **Verrouillé** | **Au moins 30 minutes, annoncées à l’ouverture (« on s’encourage : au moins 30 minutes, et plus si possible ») ; suivi par `coach.py session status`, objectif reporté dans le récap et dans `program`. Une séance plus courte n’est jamais reprochée** | 2026-08-01 |
 | D17 | Ordre du récap | **Verrouillé** | **Le mot de motivation vient en premier, les informations chiffrées ensuite** | 2026-08-01 |
+| D18 | Encouragement d’ouverture | **Verrouillé** | **Toute séance s’ouvre par 2 à 3 phrases : rappel encourageant d’un acquis concret (dernière séance, élan, règles au niveau examen), programme du jour, puis objectif de 30 min. Chiffres fournis par `coach.py session start` ; reprise après une pause accueillie sans reproche** | 2026-08-01 |
 
 Contrat d’exécution : [`../CLAUDE.md`](../CLAUDE.md) (§2 citations, §3 niveau, §4 difficulté, §5 ton, §6.1 récap, §6.2 programme, §7 actions déterministes).
 

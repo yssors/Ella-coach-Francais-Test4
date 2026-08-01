@@ -235,6 +235,40 @@ class SessionTests(unittest.TestCase):
         self.assertEqual(by_section["accords"]["seen"], 1)
         self.assertEqual(sum(row["total"] for row in program["by_section"]), 59)
 
+    def test_opening_brief_on_the_very_first_session(self) -> None:
+        brief = lib.opening_brief(self.index, self.state)
+        self.assertTrue(brief["is_first_session"])
+        self.assertIsNone(brief["last_session"])
+        self.assertEqual(brief["rules_seen"], 0)
+        self.assertEqual(brief["target_minutes"], 30)
+        self.assertTrue(brief["focus"])
+
+    def test_opening_brief_recalls_the_previous_session(self) -> None:
+        lib.start_session(self.state, theme="homophones")
+        session = lib.open_session(self.state)
+        for correct in (False, True, True, True):
+            lib.record_attempt(self.state, "39", correct, justified=correct)
+        session["id"] = "2026-07-30-1"
+        session["started_at"] = "2026-07-30T17:00:00+00:00"
+        session["ended_at"] = "2026-07-30T17:34:00+00:00"
+
+        brief = lib.opening_brief(self.index, self.state)
+        self.assertFalse(brief["is_first_session"])
+        last = brief["last_session"]
+        self.assertEqual(last["items"], 4)
+        self.assertAlmostEqual(last["accuracy"], 0.75)
+        self.assertTrue(last["target_reached"])
+        self.assertEqual(last["elapsed_seconds"], 34 * 60)
+        self.assertGreater(last["days_ago"], 0)
+        # 75 % : la règle reste à consolider, donc annoncée dans « à finir ».
+        self.assertEqual([row["rule"] for row in brief["carry_over"]], ["39"])
+
+    def test_opening_brief_ignores_the_session_being_opened(self) -> None:
+        lib.start_session(self.state)
+        brief = lib.opening_brief(self.index, self.state)
+        self.assertTrue(brief["is_first_session"])
+        self.assertEqual(brief["sessions"], 0)
+
     def test_default_target_is_thirty_minutes(self) -> None:
         session = lib.start_session(self.state)
         self.assertEqual(session["target_minutes"], lib.DEFAULT_TARGET_MINUTES)

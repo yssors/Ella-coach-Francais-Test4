@@ -8,10 +8,13 @@ Contrat du coach : [`CLAUDE.md`](CLAUDE.md) — niveau examen par défaut, citat
 
 ## Démarrage
 
+**Aucune installation nécessaire pour coacher.** Le contenu du mémento est déjà dans le dépôt et `scripts/coach.py` n’utilise que la bibliothèque standard de Python 3.9+ : le projet démarre tel quel dans une session Claude, locale ou cloud.
+
 ```bash
-pip install -r scripts/requirements.txt     # une seule fois (pymupdf, pour l’extraction)
-python scripts/coach.py doctor              # vérifie l’installation et affiche les 1res commandes
+python3 scripts/coach.py doctor     # vérifie l’état du dépôt et affiche les 1res commandes
 ```
+
+`pymupdf` (`scripts/requirements.txt`) sert **uniquement** à ré-extraire le PDF via `scripts/extract_memento.py`, ce qui n’est utile que si le mémento change.
 
 Puis, dans Claude Code (le contrat `CLAUDE.md` s’applique automatiquement) :
 
@@ -20,14 +23,14 @@ Puis, dans Claude Code (le contrat `CLAUDE.md` s’applique automatiquement) :
 Déroulé d’une séance de 30 minutes, tel que le coach l’exécute :
 
 ```bash
-python scripts/coach.py session start --theme "leur / leurs" --section homophones
-python scripts/coach.py plan --items 14 --rules 4 --covered
-python scripts/coach.py rule 39
-python scripts/coach.py cite 39 --contains "devant un verbe"
-python scripts/coach.py items 39 --level N3 --count 4
-python scripts/coach.py record 39 --justified        # après chaque item
-python scripts/coach.py session status               # à mi-séance
-python scripts/coach.py session end                  # récap
+python3 scripts/coach.py session start --theme "leur / leurs" --section homophones
+python3 scripts/coach.py plan --items 14 --rules 4 --covered
+python3 scripts/coach.py rule 39
+python3 scripts/coach.py cite 39 --contains "devant un verbe"
+python3 scripts/coach.py items 39 --level N3 --count 4
+python3 scripts/coach.py record 39 --justified        # après chaque item
+python3 scripts/coach.py session status               # à mi-séance
+python3 scripts/coach.py session end                  # récap
 ```
 
 Séance complète, commande par commande et message par message : [`docs/EXEMPLE-SEANCE.md`](docs/EXEMPLE-SEANCE.md).
@@ -52,29 +55,34 @@ Le LLM rédige, explique et juge les réponses ; **tout ce qui est calculable pa
 | [`exercises/`](exercises/) | Banque d’items par règle (règles 34–39 pour l’instant) |
 | [`progress/`](progress/) | État d’apprentissage et journal des séances |
 
-Régénérer l’extraction : `python scripts/extract_memento.py`
+Régénérer l’extraction (seule commande à dépendance externe) :
+
+```bash
+python3 -m pip install -r scripts/requirements.txt
+python3 scripts/extract_memento.py
+```
 
 ## Scripts
 
 | Commande | Rôle |
 |----------|------|
-| `python scripts/coach.py doctor` | Vérifie l’installation et affiche les premières commandes |
-| `python scripts/coach.py cite 39 --contains "devant un verbe"` | Citation littérale + page (jamais recopiée à la main) |
-| `python scripts/coach.py rule 7` | Règle avec ses lignes citables et leur page |
-| `python scripts/coach.py items 39 --level N3 --count 4` | Tire des items de la banque, citation attachée |
-| `python scripts/coach.py verify brouillon.md` | Vérifie qu’une réponse cite le mémento, littéralement et à la bonne page |
-| `python scripts/coach.py plan --items 14 --section homophones --covered` | Compose une séance (règles, niveaux, nombre d’items) |
-| `python scripts/coach.py session start --theme "homophones"` | Ouvre le journal, fixe l’objectif de 30 min, sort les chiffres de l’encouragement |
-| `python scripts/coach.py session status` | Temps écoulé et reste à courir avant les 30 min |
-| `python scripts/coach.py record 39 --incorrect` | Enregistre un item, calcule le niveau et la consigne |
-| `python scripts/coach.py session end` | Clôture et sort les chiffres du récap (motivation d’abord) |
-| `python scripts/coach.py program` | Vue programme : couverture des 59 règles, temps cumulé, séries |
-| `python scripts/coach.py next --count 3` | Règles à revoir en priorité |
-| `python scripts/coach.py report` | Chiffres du bilan par règle |
-| `python scripts/coach.py words --count 10 --seed 20260801` | Tirage reproductible de mots à savoir (dictée) |
-| `python scripts/extract_memento.py` | Régénère `content/memento/` depuis le PDF |
-| `python scripts/validate_content.py` | Contrôle les 59 règles, l’index de citations, INDEX/FULL, le lexique et la banque d’items |
-| `python scripts/test_coach.py` | Tests de la logique déterministe |
+| `python3 scripts/coach.py doctor` | Vérifie l’installation et affiche les premières commandes |
+| `python3 scripts/coach.py cite 39 --contains "devant un verbe"` | Citation littérale + page (jamais recopiée à la main) |
+| `python3 scripts/coach.py rule 7` | Règle avec ses lignes citables et leur page |
+| `python3 scripts/coach.py items 39 --level N3 --count 4` | Tire des items de la banque, citation attachée |
+| `python3 scripts/coach.py verify brouillon.md` | Vérifie qu’une réponse cite le mémento, littéralement et à la bonne page |
+| `python3 scripts/coach.py plan --items 14 --section homophones --covered` | Compose une séance (règles, niveaux, nombre d’items) |
+| `python3 scripts/coach.py session start --theme "homophones"` | Ouvre le journal, fixe l’objectif de 30 min, sort les chiffres de l’encouragement |
+| `python3 scripts/coach.py session status` | Temps écoulé et reste à courir avant les 30 min |
+| `python3 scripts/coach.py record 39 --incorrect` | Enregistre un item, calcule le niveau et la consigne |
+| `python3 scripts/coach.py session end` | Clôture et sort les chiffres du récap (motivation d’abord) |
+| `python3 scripts/coach.py program` | Vue programme : couverture des 59 règles, temps cumulé, séries |
+| `python3 scripts/coach.py next --count 3` | Règles à revoir en priorité |
+| `python3 scripts/coach.py report` | Chiffres du bilan par règle |
+| `python3 scripts/coach.py words --count 10 --seed 20260801` | Tirage reproductible de mots à savoir (dictée) |
+| `python3 scripts/extract_memento.py` | Régénère `content/memento/` depuis le PDF (seule commande nécessitant `pymupdf`) |
+| `python3 scripts/validate_content.py` | Contrôle les 59 règles, l’index de citations, INDEX/FULL, le lexique et la banque d’items |
+| `python3 scripts/test_coach.py` | Tests de la logique déterministe |
 
 ## État actuel
 

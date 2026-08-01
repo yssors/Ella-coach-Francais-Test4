@@ -1,14 +1,51 @@
 #!/usr/bin/env python3
 """Tests de la logique déterministe du coach.
 
-    python scripts/test_coach.py
+    python3 scripts/test_coach.py
 """
 
 from __future__ import annotations
 
+import ast
+import sys
 import unittest
+from pathlib import Path
 
 import coach_lib as lib
+
+SCRIPTS = Path(__file__).resolve().parent
+# Modules utilisés pendant une séance : ils doivent tourner sans rien installer.
+SESSION_MODULES = ("coach.py", "coach_lib.py", "validate_content.py", "test_coach.py")
+
+
+class RuntimeTests(unittest.TestCase):
+    """Le coaching doit démarrer sans installation (docs/SPEC.md §6, D20)."""
+
+    def _imported_roots(self, name: str) -> set[str]:
+        tree = ast.parse((SCRIPTS / name).read_text(encoding="utf-8"))
+        roots: set[str] = set()
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Import):
+                roots.update(alias.name.split(".")[0] for alias in node.names)
+            elif isinstance(node, ast.ImportFrom) and node.module and node.level == 0:
+                roots.add(node.module.split(".")[0])
+        return roots
+
+    def test_session_modules_use_only_the_standard_library(self) -> None:
+        local = {path.stem for path in SCRIPTS.glob("*.py")}
+        allowed = set(sys.stdlib_module_names) | local
+        for name in SESSION_MODULES:
+            extra = self._imported_roots(name) - allowed
+            self.assertEqual(extra, set(), f"{name} importe hors stdlib : {extra}")
+
+    def test_only_the_extractor_depends_on_pymupdf(self) -> None:
+        self.assertIn("fitz", self._imported_roots("extract_memento.py"))
+        for name in SESSION_MODULES:
+            self.assertNotIn("fitz", self._imported_roots(name), name)
+
+    def test_extracted_content_is_versioned(self) -> None:
+        self.assertTrue(lib.CITATIONS_PATH.exists(), "citations.json doit être dans le dépôt")
+        self.assertEqual(len(list((lib.MEMENTO_DIR / "rules").glob("*.md"))), 59)
 
 
 class CitationTests(unittest.TestCase):

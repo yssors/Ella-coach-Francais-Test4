@@ -275,9 +275,11 @@ ella-coach-francais/
     └── test_coach.py         # tests de la logique déterministe
 ```
 
-**Stack :** fichiers Markdown/JSON + CLI Python (stdlib ; `pymupdf` seulement pour l’extraction) + instructions agent. Pas de backend.
+**Stack :** fichiers Markdown/JSON + CLI Python + instructions agent. Pas de backend.
 
-**Mise en route :** `pip install -r scripts/requirements.txt` puis `python scripts/coach.py doctor`, qui vérifie PDF, extraction, index, banque d’items et progression, et affiche les premières commandes.
+**Contrainte d’exécution (D20) :** le coaching doit démarrer **sans installation**, y compris dans une session cloud. Tout ce qui sert pendant une séance (`coach.py`, `validate_content.py`, `test_coach.py`) n’utilise que la **bibliothèque standard** de Python 3.9+, et le contenu extrait est versionné. Seul `extract_memento.py` dépend de `pymupdf`, et uniquement pour ré-extraire le PDF ; il l’indique clairement s’il manque. Les commandes s’invoquent avec `python3`, `python` n’existant pas dans beaucoup d’environnements.
+
+**Mise en route :** `python3 scripts/coach.py doctor` — vérifie la version de Python, la présence du PDF, l’extraction, l’index, la banque d’items et la progression, puis affiche les premières commandes.
 
 **Évolution possible :** UI locale plus tard ; la CLI existe déjà pour les actions déterministes.
 
@@ -296,9 +298,10 @@ ella-coach-francais/
 | Journal et récap | `scripts/test_coach.py` | Rattachement des items à la séance, chiffres du récap, deltas entre séances, temps hors pauses, couverture du programme |
 | Fidélité au PDF | revue humaine | Spot-check vs PDF pour règles critiques (6, 7, 14, 58…) |
 | Couverture d’exercices | `scripts/coach.py doctor` | Règles couvertes, volume d’items, alerte si moins de 3 items N3 |
-| Installation | `scripts/coach.py doctor` | PDF, extraction, index, banque, progression inscriptible, séance restée ouverte |
+| Installation | `scripts/coach.py doctor` | Version de Python, PDF, extraction, index, banque, progression inscriptible, séance restée ouverte |
+| Zéro dépendance | `scripts/test_coach.py` | Les modules de séance n’importent que la stdlib ; seul `extract_memento.py` dépend de `pymupdf` ; contenu extrait versionné |
 
-Commande de contrôle complète : `python scripts/validate_content.py && python scripts/test_coach.py`.
+Commande de contrôle complète : `python3 scripts/validate_content.py && python3 scripts/test_coach.py`.
 
 ---
 
@@ -347,6 +350,7 @@ Le MVP est OK quand :
 6. [x] Aucun item n’enseigne une règle absente du mémento : `cite` est résolu contre le contenu extrait.
 7. [x] Les items sont au niveau N3 sauf filets N1/N2 explicitement marqués.
 8. [x] Aucune action déterministe n’est faite à la main : `validate_content.py` et `test_coach.py` passent.
+9. [x] Une séance démarre **sans installation**, y compris en session cloud (D20).
 
 Reste à faire pour couvrir tout l’examen : étendre la banque d’items aux 53 autres règles (le coach peut déjà les enseigner et les citer, mais doit rédiger les items à la volée).
 

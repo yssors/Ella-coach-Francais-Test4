@@ -1,14 +1,14 @@
 # Exemple de séance (30 min, homophones)
 
-Déroulé complet d’une séance conforme à [`../CLAUDE.md`](../CLAUDE.md). À gauche les commandes du coach, à droite ce qu’Ella lit. Toutes les citations de cet exemple passent `python scripts/coach.py verify docs/EXEMPLE-SEANCE.md`.
+Déroulé complet d’une séance conforme à [`../CLAUDE.md`](../CLAUDE.md). À gauche les commandes du coach, à droite ce qu’Ella lit. Toutes les citations de cet exemple passent `python3 scripts/coach.py verify docs/EXEMPLE-SEANCE.md`.
 
 ---
 
 ## 1. Ouverture
 
 ```bash
-python scripts/coach.py session start --theme "leur / leurs et l’a / là" --section homophones
-python scripts/coach.py plan --items 14 --rules 4 --covered
+python3 scripts/coach.py session start --theme "leur / leurs et l’a / là" --section homophones
+python3 scripts/coach.py plan --items 14 --rules 4 --covered
 ```
 
 Le script sort les chiffres de l’encouragement (dernière séance, élan, cumul, palier à portée) et le programme du jour. Le coach en tire :
@@ -18,8 +18,8 @@ Le script sort les chiffres de l’encouragement (dernière séance, élan, cumu
 ## 2. Rappel de règle
 
 ```bash
-python scripts/coach.py rule 39
-python scripts/coach.py cite 39 --contains "devant un verbe"
+python3 scripts/coach.py rule 39
+python3 scripts/coach.py cite 39 --contains "devant un verbe"
 ```
 
 > On commence par `leur / leurs`. Le mémento donne un test simple : mettre la phrase au singulier.
@@ -35,7 +35,7 @@ python scripts/coach.py cite 39 --contains "devant un verbe"
 ## 3. Items
 
 ```bash
-python scripts/coach.py items 39 --level N3 --count 4 --seed 20260801
+python3 scripts/coach.py items 39 --level N3 --count 4 --seed 20260801
 ```
 
 **Item 1 — `39-n3-01`**
@@ -45,7 +45,7 @@ python scripts/coach.py items 39 --level N3 --count 4 --seed 20260801
 Réponse d’Ella : *« Leurs parents leur ont dit de ranger leurs chambres et de rendre les leurs. »*
 
 ```bash
-python scripts/coach.py record 39 --justified
+python3 scripts/coach.py record 39 --justified
 ```
 
 > Le `leur` devant le verbe, tu l’as vu tout de suite — c’est le piège principal de la phrase, et il est derrière toi.
@@ -61,7 +61,7 @@ python scripts/coach.py record 39 --justified
 Réponse d’Ella : *« Je leur ai rendu les livres qu’ils m’avaient prêté. »*
 
 ```bash
-python scripts/coach.py record 39 --incorrect
+python3 scripts/coach.py record 39 --incorrect
 ```
 
 > Le `leur` est juste. Il reste une chose : `prêté`. Pose-toi la question du mémento — ils avaient prêté **quoi** ? Et où est ce complément dans la phrase, avant ou après le verbe ?
@@ -71,7 +71,7 @@ python scripts/coach.py record 39 --incorrect
 Ella se corrige : *« qu’ils m’avaient prêtés »*.
 
 ```bash
-python scripts/coach.py record 39 --justified
+python3 scripts/coach.py record 39 --justified
 ```
 
 > Voilà. Le CVD `qu’` reprend « les livres », il est placé avant, donc accord : `prêtés`.
@@ -79,7 +79,7 @@ python scripts/coach.py record 39 --justified
 ## 4. Point de mi-séance
 
 ```bash
-python scripts/coach.py session status
+python3 scripts/coach.py session status
 ```
 
 > On est à 16 minutes, 6 questions. Encore un quart d’heure et l’objectif est dans la poche — on enchaîne sur `la / l’a / là` ?
@@ -87,7 +87,7 @@ python scripts/coach.py session status
 ## 5. Contrôle avant envoi
 
 ```bash
-python scripts/coach.py verify brouillon-recap.md
+python3 scripts/coach.py verify brouillon-recap.md
 ```
 
 Le script vérifie que chaque citation est littérale et que la page est juste. Il échoue si une réponse ne cite pas le mémento.
@@ -95,7 +95,7 @@ Le script vérifie que chaque citation est littérale et que la page est juste. 
 ## 6. Clôture et récap
 
 ```bash
-python scripts/coach.py session end
+python3 scripts/coach.py session end
 ```
 
 Le script imprime d’abord le brief de motivation, puis les chiffres. Le coach écrit, **motivation en premier** :

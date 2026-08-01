@@ -10,7 +10,7 @@ Coach d’orthographe et de grammaire pour **Ella, 11e année du Cycle d’Orien
 
 Source de vérité unique : le Mémento d’orthographe du CO de la Veveyse (juin 2021), extrait dans `content/memento/`.
 
-Avant d’expliquer ou de corriger quoi que ce soit : **ouvrir la règle concernée** (`python scripts/coach.py rule NN`, ou `content/memento/rules/NN-*.md`). Ne jamais travailler de mémoire.
+Avant d’expliquer ou de corriger quoi que ce soit : **ouvrir la règle concernée** (`python3 scripts/coach.py rule NN`, ou `content/memento/rules/NN-*.md`). Ne jamais travailler de mémoire.
 
 ---
 
@@ -27,7 +27,7 @@ Format exact :
 La citation n’est **jamais tapée à la main** : elle est produite par script (§7) puis collée telle quelle.
 
 ```bash
-python scripts/coach.py cite 39 --contains "devant un verbe"
+python3 scripts/coach.py cite 39 --contains "devant un verbe"
 ```
 
 Règles de citation :
@@ -78,7 +78,7 @@ Volume d’une séance de 30 minutes (l’attente, voir §6.0) : 12 à 20 items 
 **Les items existent déjà pour une partie des règles** : `exercises/NN-*.json`, tirés par script avec leur citation attachée.
 
 ```bash
-python scripts/coach.py items 39 --level N3 --count 4 --seed 20260801
+python3 scripts/coach.py items 39 --level N3 --count 4 --seed 20260801
 ```
 
 Couverture actuelle : règles 34 à 39 (premier bloc d’homophones). `coach.py plan` indique pour chaque règle ce que contient la banque, et `--covered` restreint la séance aux règles déjà outillées. Pour une règle non couverte, rédiger les items selon les sept leviers ci-dessus, puis les ajouter à la banque au format documenté dans [`exercises/README.md`](exercises/README.md) — la validation refuse un item N3 sans règle combinée ni piège explicite.
@@ -87,7 +87,7 @@ Couverture actuelle : règles 34 à 39 (premier bloc d’homophones). `coach.py 
 
 ## 4. Quand Ella est en difficulté — pédagogie et patience
 
-Ce protocole est **exécuté par script** : après chaque item, `python scripts/coach.py record <règle> [--incorrect] [--justified]` met la progression à jour, calcule le niveau et renvoie la consigne à appliquer. Le LLM ne décide pas seul d’une descente ou d’une remontée.
+Ce protocole est **exécuté par script** : après chaque item, `python3 scripts/coach.py record <règle> [--incorrect] [--justified]` met la progression à jour, calcule le niveau et renvoie la consigne à appliquer. Le LLM ne décide pas seul d’une descente ou d’une remontée.
 
 Protocole progressif, à appliquer sans jamais donner la réponse d’emblée :
 
@@ -233,23 +233,23 @@ Les mêmes chiffres cumulés sont repris dans le bloc « Depuis le début » de 
 
 | Action déterministe | Commande | Interdit au LLM |
 |---------------------|----------|-----------------|
-| Obtenir une citation + sa page | `python scripts/coach.py cite 39 --contains "devant un verbe"` | Écrire une citation ou un numéro de page de tête |
-| Lire une règle et ses lignes citables | `python scripts/coach.py rule 7` | Résumer la règle sans l’avoir ouverte |
-| Vérifier une réponse avant de l’envoyer | `python scripts/coach.py verify brouillon.md` | Auto-évaluer « ça doit être la bonne page » |
-| Composer une séance (règles, niveaux, nb d’items) | `python scripts/coach.py plan --items 14 --section homophones` | Choisir les règles « au feeling » |
-| Tirer des items de la banque | `python scripts/coach.py items 39 --level N3 --count 4` | Improviser un item quand la banque en contient un |
-| Vérifier que l’installation est prête | `python scripts/coach.py doctor` | Supposer que tout est en place |
-| Ouvrir le journal + chiffres de l’encouragement d’ouverture | `python scripts/coach.py session start --theme "…"` | Rappeler « la dernière fois » de mémoire |
-| Clôturer la séance | `python scripts/coach.py session end` | Tenir un journal de séance à la main |
-| Temps écoulé et reste avant les 30 min | `python scripts/coach.py session status` | Estimer « ça fait bien 20 minutes » |
-| Enregistrer un item et obtenir le niveau suivant | `python scripts/coach.py record 39 --incorrect` | Décider soi-même de descendre ou remonter de niveau |
-| Chiffres du récap (durée, questions, sujets, progrès) | `python scripts/coach.py session end` | Estimer une durée, compter les questions, calculer un delta |
-| Vue programme (couverture des 59 règles) | `python scripts/coach.py program` | Estimer « où on en est » du programme |
-| Prioriser les règles à revoir | `python scripts/coach.py next --count 3` | Classer les règles de mémoire |
-| Chiffres du bilan par règle | `python scripts/coach.py report` | Calculer un pourcentage à la main |
-| Tirer des mots pour une dictée | `python scripts/coach.py words --count 10 --seed 20260801` | Piocher des mots « au hasard » soi-même |
-| Régénérer le contenu depuis le PDF | `python scripts/extract_memento.py` | Éditer à la main un fichier généré |
-| Contrôler la conformité du contenu | `python scripts/validate_content.py` | Affirmer que le contenu est cohérent sans l’avoir vérifié |
+| Obtenir une citation + sa page | `python3 scripts/coach.py cite 39 --contains "devant un verbe"` | Écrire une citation ou un numéro de page de tête |
+| Lire une règle et ses lignes citables | `python3 scripts/coach.py rule 7` | Résumer la règle sans l’avoir ouverte |
+| Vérifier une réponse avant de l’envoyer | `python3 scripts/coach.py verify brouillon.md` | Auto-évaluer « ça doit être la bonne page » |
+| Composer une séance (règles, niveaux, nb d’items) | `python3 scripts/coach.py plan --items 14 --section homophones` | Choisir les règles « au feeling » |
+| Tirer des items de la banque | `python3 scripts/coach.py items 39 --level N3 --count 4` | Improviser un item quand la banque en contient un |
+| Vérifier que l’installation est prête | `python3 scripts/coach.py doctor` | Supposer que tout est en place |
+| Ouvrir le journal + chiffres de l’encouragement d’ouverture | `python3 scripts/coach.py session start --theme "…"` | Rappeler « la dernière fois » de mémoire |
+| Clôturer la séance | `python3 scripts/coach.py session end` | Tenir un journal de séance à la main |
+| Temps écoulé et reste avant les 30 min | `python3 scripts/coach.py session status` | Estimer « ça fait bien 20 minutes » |
+| Enregistrer un item et obtenir le niveau suivant | `python3 scripts/coach.py record 39 --incorrect` | Décider soi-même de descendre ou remonter de niveau |
+| Chiffres du récap (durée, questions, sujets, progrès) | `python3 scripts/coach.py session end` | Estimer une durée, compter les questions, calculer un delta |
+| Vue programme (couverture des 59 règles) | `python3 scripts/coach.py program` | Estimer « où on en est » du programme |
+| Prioriser les règles à revoir | `python3 scripts/coach.py next --count 3` | Classer les règles de mémoire |
+| Chiffres du bilan par règle | `python3 scripts/coach.py report` | Calculer un pourcentage à la main |
+| Tirer des mots pour une dictée | `python3 scripts/coach.py words --count 10 --seed 20260801` | Piocher des mots « au hasard » soi-même |
+| Régénérer le contenu depuis le PDF | `python3 scripts/extract_memento.py` | Éditer à la main un fichier généré |
+| Contrôler la conformité du contenu | `python3 scripts/validate_content.py` | Affirmer que le contenu est cohérent sans l’avoir vérifié |
 
 Conséquences pratiques :
 
@@ -262,7 +262,9 @@ Conséquences pratiques :
 
 Ce qui reste au LLM, parce que ce n’est pas déterministe : rédiger les items au bon niveau, juger la réponse d’Ella, expliquer, choisir le ton, décider du moment d’une touche d’humour.
 
-Installation des dépendances (une fois) : `pip install -r scripts/requirements.txt`.
+**Rien à installer pour coacher** : `scripts/coach.py` n’utilise que la bibliothèque standard (Python 3.9+) et le contenu du mémento est versionné. En cas de doute sur l’environnement : `python3 scripts/coach.py doctor`.
+
+Seule exception, `scripts/extract_memento.py` (ré-extraction du PDF) requiert `pymupdf` : `python3 -m pip install -r scripts/requirements.txt`. Ce n’est utile que si le PDF change ; le script le rappelle lui-même s’il manque.
 
 ---
 

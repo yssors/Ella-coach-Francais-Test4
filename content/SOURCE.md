@@ -20,11 +20,11 @@ Le PDF est extrait en Markdown structuré sous [`../memento/`](../memento/) :
 | `../memento/mots-a-savoir.md` | Lexique |
 | `../memento/mnemoniques.md` | Trucs mnémotechniques |
 
-Régénération :
+Régénération (utile seulement si le PDF change ; seule étape du dépôt à dépendance externe) :
 
 ```bash
-pip install -r scripts/requirements.txt
-python scripts/extract_memento.py
+python3 -m pip install -r scripts/requirements.txt
+python3 scripts/extract_memento.py
 ```
 
 ## Règle d’usage dans ce projet

@@ -109,7 +109,7 @@ def load_index() -> dict:
     if not CITATIONS_PATH.exists():
         raise CoachError(
             f"Index de citations absent ({CITATIONS_PATH.relative_to(ROOT)}). "
-            "Lancer : python scripts/extract_memento.py"
+            "Lancer : python3 scripts/extract_memento.py"
         )
     return json.loads(CITATIONS_PATH.read_text(encoding="utf-8"))
 

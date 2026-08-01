@@ -6,19 +6,20 @@ règles, tirage de mots) passe par ce script — jamais par le LLM. Voir
 CLAUDE.md §7.
 
 Exemples :
-  python scripts/coach.py cite 39 --contains "devant un verbe"
-  python scripts/coach.py rule 7
-  python scripts/coach.py verify brouillon.md
-  python scripts/coach.py plan --items 8 --section homophones
-  python scripts/coach.py record 39 --incorrect
-  python scripts/coach.py next --count 3
-  python scripts/coach.py report
-  python scripts/coach.py words --count 10 --seed 20260801
+  python3 scripts/coach.py cite 39 --contains "devant un verbe"
+  python3 scripts/coach.py rule 7
+  python3 scripts/coach.py verify brouillon.md
+  python3 scripts/coach.py plan --items 8 --section homophones
+  python3 scripts/coach.py record 39 --incorrect
+  python3 scripts/coach.py next --count 3
+  python3 scripts/coach.py report
+  python3 scripts/coach.py words --count 10 --seed 20260801
 """
 
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import json
 import sys
 from pathlib import Path
@@ -57,7 +58,7 @@ def cmd_rule(args: argparse.Namespace) -> int:
     for line in rule["lines"]:
         print(f"{line['n']:>3} | p.{line['page']} | {line['text']}")
     print()
-    print(f"# Citer via : python scripts/coach.py cite {int(args.rule):d} --contains \"…\"")
+    print(f"# Citer via : python3 scripts/coach.py cite {int(args.rule):d} --contains \"…\"")
     if not path.exists():
         print(f"# ATTENTION : {path} manquant, relancer scripts/extract_memento.py")
     return 0
@@ -116,7 +117,7 @@ def cmd_plan(args: argparse.Namespace) -> int:
             available += draw
             print(f"  banque     : {counts['N3']} N3, {counts['N2']} N2, {counts['N1']} N1")
             if draw:
-                print(f"  commande   : python scripts/coach.py items {int(row['rule'])}"
+                print(f"  commande   : python3 scripts/coach.py items {int(row['rule'])}"
                       f" --level {row['level']} --count {draw}")
             if stock < items:
                 manque = items - stock
@@ -421,8 +422,8 @@ def cmd_session(args: argparse.Namespace) -> int:
               f" au moins {target} minutes, et plus si possible. »")
         print()
         print("Chaque item enregistré avec `coach.py record` y sera rattaché.")
-        print("Où en est-on de l’objectif : python scripts/coach.py session status")
-        print("Clôture et récap : python scripts/coach.py session end")
+        print("Où en est-on de l’objectif : python3 scripts/coach.py session status")
+        print("Clôture et récap : python3 scripts/coach.py session end")
         return 0
 
     if args.action == "status":
@@ -518,6 +519,16 @@ def cmd_doctor(args: argparse.Namespace) -> int:
 
     print("Diagnostic — Ella Coach Français")
 
+    version = ".".join(str(part) for part in sys.version_info[:3])
+    print(f"  Python            : {version} — bibliothèque standard uniquement")
+    if sys.version_info < (3, 9):
+        problems.append(f"Python {version} : 3.9 ou plus récent attendu")
+    # Détection sans import : le coaching ne doit dépendre d'aucun paquet externe.
+    if importlib.util.find_spec("fitz") is not None:
+        print("  pymupdf           : présent (ré-extraction possible)")
+    else:
+        print("  pymupdf           : absent — sans effet, requis seulement par extract_memento.py")
+
     pdf = lib.ROOT / "content" / "source" / "memento_2021.pdf"
     print(f"  PDF source        : {'ok' if pdf.exists() else 'MANQUANT'}")
     if not pdf.exists():
@@ -526,7 +537,7 @@ def cmd_doctor(args: argparse.Namespace) -> int:
     rules = sorted((lib.MEMENTO_DIR / "rules").glob("*.md")) if lib.MEMENTO_DIR.exists() else []
     print(f"  Règles extraites  : {len(rules)}/59")
     if len(rules) != 59:
-        problems.append("Extraction incomplète — lancer : python scripts/extract_memento.py")
+        problems.append("Extraction incomplète — lancer : python3 scripts/extract_memento.py")
 
     if lib.CITATIONS_PATH.exists():
         index = lib.load_index()
@@ -535,7 +546,7 @@ def cmd_doctor(args: argparse.Namespace) -> int:
     else:
         index = None
         print("  Index citations   : MANQUANT")
-        problems.append("citations.json absent — lancer : python scripts/extract_memento.py")
+        problems.append("citations.json absent — lancer : python3 scripts/extract_memento.py")
 
     counts = lib.bank_index()
     covered = sorted(counts)
@@ -577,13 +588,13 @@ def cmd_doctor(args: argparse.Namespace) -> int:
 
     print()
     print("Prêt. Séance de 30 min, dans l’ordre :")
-    print("  python scripts/coach.py session start --theme \"homophones\" --section homophones")
-    print("  python scripts/coach.py plan --items 14 --rules 4 --section homophones --covered")
+    print("  python3 scripts/coach.py session start --theme \"homophones\" --section homophones")
+    print("  python3 scripts/coach.py plan --items 14 --rules 4 --section homophones --covered")
     if covered:
-        print(f"  python scripts/coach.py items {int(covered[0])} --level N3 --count 4")
-    print("  python scripts/coach.py record <règle> [--incorrect] [--justified]   # après chaque item")
-    print("  python scripts/coach.py session status                               # à mi-séance")
-    print("  python scripts/coach.py session end                                  # récap")
+        print(f"  python3 scripts/coach.py items {int(covered[0])} --level N3 --count 4")
+    print("  python3 scripts/coach.py record <règle> [--incorrect] [--justified]   # après chaque item")
+    print("  python3 scripts/coach.py session status                               # à mi-séance")
+    print("  python3 scripts/coach.py session end                                  # récap")
     return 0
 
 

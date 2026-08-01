@@ -5,7 +5,7 @@ Un fichier par règle : `NN-slug.json`, calé sur `content/memento/rules/NN-slug
 Tirage par script (jamais à la main) :
 
 ```bash
-python scripts/coach.py items 38 --level N3 --count 4 --seed 20260801
+python3 scripts/coach.py items 38 --level N3 --count 4 --seed 20260801
 ```
 
 Le script attache à chaque item la **citation littérale du mémento avec sa page**, calculée depuis `cite`.
@@ -55,7 +55,7 @@ Le script attache à chaque item la **citation littérale du mémento avec sa pa
 ## Contrôle
 
 ```bash
-python scripts/validate_content.py
+python3 scripts/validate_content.py
 ```
 
 Vérifie le schéma, l’unicité des identifiants, l’existence des règles citées, la résolution de chaque `cite`, le niveau des items et la couverture minimale.

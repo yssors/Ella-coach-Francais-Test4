@@ -5,7 +5,7 @@ Vérifie ce qu'un relecteur ne doit pas avoir à vérifier à la main :
 frontmatter, couverture des 59 règles, cohérence de l'index de citations
 (ligne → page), lexique, INDEX/FULL. Sortie non nulle si un contrôle échoue.
 
-    python scripts/validate_content.py
+    python3 scripts/validate_content.py
 """
 
 from __future__ import annotations

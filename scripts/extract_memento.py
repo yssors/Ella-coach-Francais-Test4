@@ -17,7 +17,15 @@ import re
 import unicodedata
 from pathlib import Path
 
-import fitz
+try:
+    import fitz
+except ModuleNotFoundError:  # pragma: no cover - dépend de l'environnement
+    raise SystemExit(
+        "pymupdf est requis pour ré-extraire le PDF (et seulement pour cela) :\n"
+        "  python3 -m pip install -r scripts/requirements.txt\n"
+        "Le coaching ne nécessite aucune installation : content/memento/ est déjà "
+        "dans le dépôt et scripts/coach.py n’utilise que la bibliothèque standard."
+    ) from None
 
 ROOT = Path(__file__).resolve().parents[1]
 PDF_PATH = ROOT / "content" / "source" / "memento_2021.pdf"
@@ -555,16 +563,18 @@ def main() -> None:
 
 ## Régénération
 
+Seule opération du dépôt qui demande une dépendance externe (pymupdf) :
+
 ```bash
-pip install -r scripts/requirements.txt
-python scripts/extract_memento.py
+python3 -m pip install -r scripts/requirements.txt
+python3 scripts/extract_memento.py
 ```
 
 Fichiers **générés** : ne pas les éditer à la main. Toute correction de fond
 passe par le script ou par une relecture vs PDF, et doit rester fidèle au mémento.
 
 Les citations ne se recopient pas à la main : utiliser
-`python scripts/coach.py cite <règle> --contains "<texte>"`.
+`python3 scripts/coach.py cite <règle> --contains "<texte>"`.
 """,
         encoding="utf-8",
     )

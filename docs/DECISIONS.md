@@ -23,6 +23,7 @@
 | D17 | Ordre du récap | **Verrouillé** | **Le mot de motivation vient en premier, les informations chiffrées ensuite** | 2026-08-01 |
 | D18 | Encouragement d’ouverture | **Verrouillé** | **Toute séance s’ouvre par 2 à 3 phrases : rappel encourageant d’un acquis concret (dernière séance, élan, règles au niveau examen), programme du jour, puis objectif de 30 min. Chiffres fournis par `coach.py session start` ; reprise après une pause accueillie sans reproche** | 2026-08-01 |
 | D19 | Format de la banque d’items | **Verrouillé** | **Un JSON par règle (`exercises/NN-slug.json`) : `id`, `level`, `type`, `prompt`, `answer`, `rule_ids`, `traps`, `explanation`, `cite`. Le champ `cite` relie l’item au mémento et sa résolution est contrôlée par `validate_content.py` ; tirage par `coach.py items`** | 2026-08-01 |
+| D20 | Zéro installation pour coacher | **Verrouillé** | **Une séance doit démarrer sans rien installer, y compris en session cloud : `coach.py`, `validate_content.py` et `test_coach.py` n’utilisent que la bibliothèque standard (Python 3.9+), le contenu extrait est versionné, et les commandes s’invoquent avec `python3`. `pymupdf` ne sert qu’à `extract_memento.py`. Garanti par des tests** | 2026-08-01 |
 
 Contrat d’exécution : [`../CLAUDE.md`](../CLAUDE.md) (§2 citations, §3 niveau et banque d’items, §4 difficulté, §5 ton, §6.0 ouverture, §6.1 récap, §6.2 programme, §7 actions déterministes).
 

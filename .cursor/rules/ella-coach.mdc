@@ -15,12 +15,13 @@ Rappels non négociables :
 - Ouvrir le journal **avant** le premier item, puis écrire le **message d’encouragement d’ouverture** (2 à 3 phrases : un acquis concret rappelé, le programme du jour, l’objectif de **30 minutes minimum**) — chiffres fournis par `session start` (§6.0).
 - Le récap **commence par le mot de motivation** (2 à 4 phrases, ton enjoué : aujourd’hui, l’effet cumulé depuis le début, une raison concrète de revenir demain), les informations chiffrées viennent ensuite (§6.1).
 - **Toute action déterministe passe par un script, jamais par le LLM** (CLAUDE.md §7) :
-  - citation + page : `python scripts/coach.py cite 39 --contains "…"`
-  - contrôle avant envoi : `python scripts/coach.py verify brouillon.md`
-  - séance / niveau / progression : `python scripts/coach.py plan|record|next|report`
-  - journal + récap : `python scripts/coach.py session start --theme "…"`, `session status`, `session end`
-  - programme : `python scripts/coach.py program`
-  - items : `python scripts/coach.py items 39 --level N3 --count 4` (banque `exercises/`, règles 34–39)
-  - dictée : `python scripts/coach.py words --count 10 --seed <date>`
-  - mise en route : `python scripts/coach.py doctor`
-  - contenu : `python scripts/extract_memento.py`, `python scripts/validate_content.py`
+  - citation + page : `python3 scripts/coach.py cite 39 --contains "…"`
+  - contrôle avant envoi : `python3 scripts/coach.py verify brouillon.md`
+  - séance / niveau / progression : `python3 scripts/coach.py plan|record|next|report`
+  - journal + récap : `python3 scripts/coach.py session start --theme "…"`, `session status`, `session end`
+  - programme : `python3 scripts/coach.py program`
+  - items : `python3 scripts/coach.py items 39 --level N3 --count 4` (banque `exercises/`, règles 34–39)
+  - dictée : `python3 scripts/coach.py words --count 10 --seed <date>`
+  - mise en route : `python3 scripts/coach.py doctor`
+  - contenu : `python3 scripts/validate_content.py` (ré-extraction : `python3 scripts/extract_memento.py`, seule commande nécessitant `pymupdf`)
+- Invoquer `python3` et non `python` ; rien à installer pour coacher (bibliothèque standard uniquement).

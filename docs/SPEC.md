@@ -214,7 +214,7 @@ Fichier local versionnable (gitignored optionnel pour données perso), **écrit 
 }
 ```
 
-`error_streak` et `justified_streak` portent la machine à états du §5.1 (descente / remontée de niveau) ; `level` est le niveau courant de la règle.
+`error_streak` et `justified_streak` portent la machine à états du §5.1 (descente / remontée de niveau) ; `level` est le niveau courant de la règle. `by_level` compte séparément les tentatives et réussites **par niveau d’item** (D26) : une règle n’est « acquise au niveau examen » qu’après au moins 3 items N3 réussis à 80 %, si bien qu’une série de questions faciles ne peut pas simuler une maîtrise. Chaque item du journal porte son `item_level` réel.
 
 Priorisation (`coach.py next`) : faiblesse (`1 - correct/attempts`) + pénalité de niveau + difficulté de la règle + récence.
 

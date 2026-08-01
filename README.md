@@ -77,6 +77,7 @@ Ne le sont pas, et le script le refuse en proposant une contrepartie : supprimer
 | [`content/memento/citations.json`](content/memento/citations.json) | Index généré : ligne → page du livret |
 | [`exercises/`](exercises/) | Banque d’items par règle (règles 34–39 pour l’instant) |
 | [`progress/`](progress/) | État d’apprentissage, journal des séances et préférences d’Ella |
+| [`sessions/`](sessions/) | Transcripts de séances menées hors du dépôt, et leur import |
 | [`.claude/settings.json`](.claude/settings.json) | Hooks : reprise au démarrage, détection d’inactivité, clôture et sauvegarde |
 
 Régénérer l’extraction (seule commande à dépendance externe) :
@@ -114,5 +115,7 @@ python3 scripts/extract_memento.py
 ## État actuel
 
 Utilisable pour le bloc **homophones 34–39** (36 items). Le reste des 59 règles est extrait et citable, mais sans items en banque : le coach doit alors les rédiger au niveau N3.
+
+Les deux séances NotebookLM des 29 et 30 juillet 2026 sont déjà reprises dans le suivi (`python3 scripts/import_notebooklm.py`, voir [`sessions/README.md`](sessions/README.md)) : 14 questions, aucune erreur, mais **aucune règle au niveau examen** — les items étaient de niveau N1, et Ella les a jugés « beaucoup trop simples ».
 
 Spec et décisions : [`docs/SPEC.md`](docs/SPEC.md), [`docs/DECISIONS.md`](docs/DECISIONS.md).

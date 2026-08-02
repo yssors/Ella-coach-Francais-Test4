@@ -12,7 +12,7 @@ python3 scripts/coach.py session start --theme "leur / leurs et l’a / là" --s
 python3 scripts/coach.py plan --items 14 --rules 4 --covered
 ```
 
-`resume` dit où Ella s’est arrêtée et clôt une séance restée ouverte la fois précédente. S’il annonce une séance close d’office, en livrer le récap avant de démarrer.
+`resume` dit où Ella s’est arrêtée et clôt une séance restée ouverte la fois précédente. S’il annonce une séance close d’office, en livrer le récap avant de démarrer. S’il affiche **banque prête / démarrage immédiat**, le premier message à Ella est l’encouragement ci-dessous — **pas** « Juste un instant… ».
 
 Le script sort les chiffres de l’encouragement (dernière séance, élan, cumul, palier à portée) et le programme du jour. Le coach en tire :
 

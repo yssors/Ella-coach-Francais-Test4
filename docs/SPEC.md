@@ -391,7 +391,7 @@ Commande de contrôle complète : `python3 scripts/validate_content.py && python
 
 ## 9. Décisions
 
-Toutes tranchées et consignées dans [`DECISIONS.md`](DECISIONS.md) : D1 premier bloc (homophones 34–39 outillés) · D2 Claude Code + CLI · D3 JSON local · D4 FR · D5 niveau 11e · D7 items rédigés puis validés mécaniquement · D8 nom produit · D9 difficulté N3 par défaut · D10 citation mot pour mot + page · D11 ton · D12 actions déterministes scriptées · D13 récap · D14 journalisation · D15 mot de motivation · D16 30 min · D17 ordre du récap · D18 encouragement d’ouverture · D19 format de la banque · D28 journal Markdown des séances · D29 pas d’improvisation — banque d’abord · D30 canal Ella (chat = exercices + attente).
+Toutes tranchées et consignées dans [`DECISIONS.md`](DECISIONS.md) : D1 premier bloc (homophones 34–39 outillés) · D2 Claude Code + CLI · D3 JSON local · D4 FR · D5 niveau 11e · D7 items rédigés puis validés mécaniquement · D8 nom produit · D9 difficulté N3 par défaut · D10 citation mot pour mot + page · D11 ton · D12 actions déterministes scriptées · D13 récap · D14 journalisation · D15 mot de motivation · D16 30 min · D17 ordre du récap · D18 encouragement d’ouverture · D19 format de la banque · D28 journal Markdown des séances · D29 pas d’improvisation — banque d’abord · D30 canal Ella (chat = exercices + attente) · D31 démarrage immédiat si banque prête.
 
 Seule décision encore ouverte : **D6**, le diagnostic de texte libre, à reprendre une fois la banque d’items étendue.
 

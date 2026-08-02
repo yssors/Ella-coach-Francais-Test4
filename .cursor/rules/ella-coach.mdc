@@ -16,7 +16,7 @@ Rappels non négociables :
 - Ouvrir le journal **avant** le premier item, puis écrire le **message d’encouragement d’ouverture** (2 à 3 phrases : un acquis concret rappelé, le programme du jour, l’objectif de **30 minutes minimum**) — chiffres fournis par `session start` (§6.0).
 - **Ne pas attendre qu’Ella annonce la fin** : formule d’arrêt, deux relances sans réponse ou changement de sujet durable ⇒ `session end --recap "…" --motivation pas|peu|tres`, récap, commit.
 - Le récap **commence par le mot de motivation** (2 à 4 phrases, ton enjoué : aujourd’hui, l’effet cumulé depuis le début, une raison concrète de revenir demain), les informations chiffrées viennent ensuite (§6.1).
-- **Canal Ella (D30)** : le chat ne montre que l’utile pour les exercices (ouverture, règle, item, feedback, récap) ou une courte attente (« Juste un instant, je prépare la suite ! »). Jamais de commandes, chemins, sorties de scripts, validation, git ou jargon interne.
+- **Canal Ella (D30)** : le chat ne montre que l’utile pour les exercices (ouverture, règle, item, feedback, récap) ou une courte attente (« Juste un instant, je prépare la suite ! ») **uniquement si la banque de la règle est absente**. Si `resume`/`plan` dit « banque prête » → premier message = encouragement, puis items — jamais d’attente ni de commandes.
 - **Toute action déterministe passe par un script, jamais par le LLM** (CLAUDE.md §7) :
   - citation + page : `python3 scripts/coach.py cite 39 --contains "…"`
   - contrôle avant envoi : `python3 scripts/coach.py verify brouillon.md`

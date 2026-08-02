@@ -286,6 +286,40 @@ class BankTests(unittest.TestCase):
         self.assertTrue(rows)
         self.assertTrue({row["rule"] for row in rows} <= covered)
 
+    def test_cli_plan_ready_bank_does_not_trigger_rewrite(self) -> None:
+        import subprocess
+
+        out = subprocess.check_output(
+            [
+                sys.executable,
+                str(SCRIPTS / "coach.py"),
+                "plan",
+                "--items",
+                "14",
+                "--rules",
+                "3",
+                "--covered",
+            ],
+            text=True,
+            cwd=lib.ROOT,
+        )
+        self.assertIn("banque     : prête", out)
+        self.assertNotIn("à rédiger dans exercises/ avant de poser", out)
+        self.assertNotIn("Banque manquante pour", out)
+        self.assertIn("démarrer", out.lower())
+
+    def test_cli_resume_signals_immediate_start_when_bank_ready(self) -> None:
+        import subprocess
+
+        out = subprocess.check_output(
+            [sys.executable, str(SCRIPTS / "coach.py"), "resume"],
+            text=True,
+            cwd=lib.ROOT,
+        )
+        self.assertIn("banque suite   : prête", out)
+        self.assertIn("Démarrage immédiat", out)
+        self.assertIn("AUCUNE phrase d’attente", out)
+
 
 class VerifyFormattingTests(unittest.TestCase):
     @classmethod

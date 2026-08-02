@@ -85,13 +85,16 @@ Couverture actuelle : règles 34 à 39 (premier bloc d’homophones). `coach.py 
 
 **Interdit d’improviser un item en séance.** Si la règle à travailler n’a pas (encore) de fichier dans `exercises/`, le coach **rédige d’abord la banque**, puis tire les items par script. Protocole :
 
-1. **Annoncer à Ella, sans lui demander** — une seule phrase d’attente : « Juste un instant, je prépare la suite ! » (§5.1). Ne pas attendre de confirmation, ne pas expliquer ce qu’on prépare.
-2. **Rédiger** `exercises/NN-slug.json` selon les sept leviers ci-dessus et le format de [`exercises/README.md`](exercises/README.md) (minimum : 4 N3 + 1 N2 + 1 N1).
-3. **Valider** : `python3 scripts/validate_content.py` — la validation refuse un item N3 sans règle combinée ni piège explicite.
-4. **Enregistrer** : `git add exercises/ && git commit && git push` — sinon la banque disparaît en fin de session cloud.
-5. **Enchaîner** : `coach.py items …` puis poser le premier item comme d’habitude.
+1. **Vérifier d’abord** via `plan` / `resume` : si la ligne dit `banque : prête` ou `banque suite : prête`, **aucune préparation** — passer directement à `session start`, encouragement, puis `items`.
+2. **Annoncer à Ella, sans lui demander** — **seulement** si la banque est absente (`aucun item`) : une seule phrase d’attente « Juste un instant, je prépare la suite ! » (§5.1). Ne pas attendre de confirmation, ne pas expliquer ce qu’on prépare. **Interdit** d’afficher cette phrase quand la banque existe déjà (même si le volume demandé dépasse légèrement le stock : on plafonne le tirage).
+3. **Rédiger** `exercises/NN-slug.json` selon les sept leviers ci-dessus et le format de [`exercises/README.md`](exercises/README.md) (minimum : 4 N3 + 1 N2 + 1 N1).
+4. **Valider** : `python3 scripts/validate_content.py` — la validation refuse un item N3 sans règle combinée ni piège explicite.
+5. **Enregistrer** : `git add exercises/ && git commit && git push` — sinon la banque disparaît en fin de session cloud.
+6. **Enchaîner** : `coach.py items …` puis poser le premier item comme d’habitude.
 
 Un item posé à Ella sans passer par `coach.py items` (ou sans fichier en banque) est une faute de protocole, même « pour aller plus vite ».
+
+**Démarrage d’une reprise quand la banque est déjà là** (cas nominal : règles 1, 6, 7, 9, 10, 34–39) : le **premier** message visible par Ella est l’encouragement d’ouverture (§6.0), puis le rappel de règle / le premier item — jamais une attente, jamais de commandes.
 
 ---
 
@@ -173,7 +176,7 @@ Limites :
 | 0 | **Reprise** — où en est-on ? clôt une séance restée ouverte (§6.3) | `coach.py resume` |
 | 1 | **Ouverture du journal** — obligatoire, avant le premier item ; sort les chiffres de l’encouragement d’ouverture | `coach.py session start --theme "…" [--section …]` |
 | 2 | **Composition** — règles, niveaux, nombre d’items | `coach.py plan --items 14 [--section …] [--covered]` |
-| 2b | **Banque manquante** — si une règle du plan n’a pas d’items : annoncer « Juste un instant, je prépare la suite ! », rédiger `exercises/`, valider, committer (D29) | `validate_content.py` |
+| 2b | **Banque manquante** — **uniquement** si `plan`/`resume` dit « aucun item » : annoncer l’attente, rédiger, valider, committer. Si « banque prête » → sauter cette étape | `validate_content.py` |
 | 3 | **Message d’encouragement** — acquis + programme du jour + objectif 30 min (§6.0) | — (rédaction LLM) |
 | 4 | **Chargement** — la règle et ses lignes citables | `coach.py rule 39` |
 | 5 | **Rappel de règle** — 2 à 4 lignes + un exemple du mémento | `coach.py cite 39 --contains "…"` |
@@ -458,6 +461,7 @@ Ella ne pense pas toujours à dire ce qui la gêne. Après **3 séances sans ret
 - Proposer des items en dessous de N3 sans qu’une difficulté observée le justifie.
 - Improviser un item en séance sans l’avoir d’abord écrit dans `exercises/`, validé et tiré par `coach.py items` (§3).
 - Demander à Ella la permission de préparer la banque : l’annoncer (« Juste un instant, je prépare la suite ! ») et le faire.
+- Dire « Juste un instant… » ou narrer une préparation alors que `resume`/`plan` indique déjà **banque prête** pour la règle du jour.
 - Montrer à Ella des détails internes (commandes, chemins, sorties de scripts, « je valide / je committe », numéros de décision) : le canal Ella ne contient que l’utile pour l’exercice ou l’attente (§5.1).
 - Enchaîner des items sans avoir ouvert le journal de séance, ou terminer une séance sans récap ni ligne dans `journal-seances.md`.
 - Attendre qu’Ella déclare la fin de la séance : les signaux du §6.3 suffisent.

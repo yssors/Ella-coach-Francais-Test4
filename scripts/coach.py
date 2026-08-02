@@ -107,13 +107,15 @@ def cmd_plan(args: argparse.Namespace) -> int:
     print(f"# Apprenante : {state.get('learner', 'Ella')} ({state.get('grade', '11e CO')})")
     print("# Coulisses (D30) — ne pas coller ce bloc dans le chat ; Ella ne voit que"
           " l’ouverture, les items, le feedback, le récap, ou « Juste un instant… »")
+    print("# « Juste un instant… » UNIQUEMENT si une règle affiche « aucun item »."
+          " Si la banque est listée → démarrer tout de suite, sans attendre.")
     print()
     available = 0
+    missing_bank = []
     for position, row in enumerate(rows):
         items = per_rule + (1 if position < remainder else 0)
         print(f"{row['ref']} — {row['title']}")
         print(f"  niveau     : {lib.LEVEL_LABELS[row['level']]}")
-        print(f"  items      : {items}")
         print(f"  fichier    : content/memento/{row['file']} (p. {lib.format_pages(row['pages'])})")
         mastery = row["mastery"]
         seen = "jamais travaillée" if not row["attempts"] else (
@@ -121,29 +123,38 @@ def cmd_plan(args: argparse.Namespace) -> int:
         )
         print(f"  historique : {seen}")
         counts = bank.get(row["rule"])
-        if counts:
+        if counts and counts.get(row["level"], 0) > 0:
             stock = counts[row["level"]]
             draw = min(items, stock)
             available += draw
-            print(f"  banque     : {counts['N3']} N3, {counts['N2']} N2, {counts['N1']} N1")
-            if draw:
-                print(f"  commande   : python3 scripts/coach.py items {int(row['rule'])}"
-                      f" --level {row['level']} --count {draw}")
-            if stock < items:
-                manque = items - stock
-                print(f"  à compléter: {manque} item(s) {row['level']} à rédiger"
-                      " dans exercises/ avant de poser (D29 — annoncer,"
-                      " ne pas improviser)")
+            print(f"  banque     : prête — {counts['N3']} N3, {counts['N2']} N2, {counts['N1']} N1")
+            print(f"  items      : {draw}"
+                  + (f" (demandé {items}, plafonné au stock — ne pas rédiger)" if draw < items else ""))
+            print(f"  commande   : python3 scripts/coach.py items {int(row['rule'])}"
+                  f" --level {row['level']} --count {draw}")
+        elif counts:
+            missing_bank.append(row["ref"])
+            print(f"  items      : {items}")
+            print(f"  banque     : présente mais 0 item {row['level']} — rédiger ce niveau"
+                  " en coulisses (à Ella : « Juste un instant, je prépare la suite ! »)")
         else:
+            missing_bank.append(row["ref"])
+            print(f"  items      : {items}")
             print("  banque     : aucun item — rédiger exercises/ en coulisses"
                   " (à Ella : seulement « Juste un instant, je prépare la suite ! » ;"
                   " puis valider, committer — D29/D30 / CLAUDE.md §3 et §5.1)")
         print()
-    if available < args.items:
+    if missing_bank:
+        print(f"# Banque manquante pour : {', '.join(missing_bank)} — préparer"
+              " avant le premier message pédagogique (D29).")
+        print("# Rappel D30 : à Ella, uniquement la phrase d’attente.")
+    elif available < args.items:
         print(f"# Stock disponible : {available} items sur {args.items} prévus —"
-              f" ajouter une règle (--rules {args.rules + 1}) ou rédiger le complément"
-              f" dans exercises/ (D29).")
-        print("# Rappel D30 : ne pas narrer la préparation à Ella.")
+              f" ajouter une règle (--rules {args.rules + 1}) ou baisser --items."
+              " Banque déjà là → démarrer sans attendre, sans rédiger.")
+    else:
+        print("# Banque prête pour tout le plan → démarrer immédiatement"
+              " (session start → encouragement → items). Aucune attente à Ella.")
     print("# Rappel : items au niveau indiqué, justification exigée, citation obligatoire.")
     custom = lib.customised(prefs)
     if custom:
@@ -721,12 +732,15 @@ def cmd_resume(args: argparse.Namespace) -> int:
               f" {last['items']} questions, {accuracy} de réussite")
 
     stopped = data["stopped_on"]
+    bank = lib.bank_index()
     if stopped:
         score = "—" if stopped["mastery"] is None else f"{stopped['mastery']:.0%}"
         label = "dernier item   " if running else "arrêtée sur    "
+        ready = stopped["rule"] in bank
         print(f"  {label}: {stopped['ref']} — {stopped['title']}")
         print(f"                   niveau {stopped['level']}, réussite {score},"
               f" {stopped['items_on_that_rule']} question(s) sur cette règle")
+        print(f"  banque suite   : {'prête — démarrer tout de suite' if ready else 'absente — préparer en coulisses (D29)'}")
         if stopped["finished"]:
             print("  suite          : cette règle est acquise — passer à la suivante")
         else:
@@ -735,9 +749,9 @@ def cmd_resume(args: argparse.Namespace) -> int:
                   " puis enchaîner")
 
     if data["focus"]:
-        bank = lib.bank_index()
         focus = " ou ".join(
-            f"{row['ref']} — {row['title']}" + ("" if row["rule"] in bank else " (rédiger banque d’abord — D29)")
+            f"{row['ref']} — {row['title']}"
+            + (" (banque prête)" if row["rule"] in bank else " (rédiger banque d’abord — D29)")
             for row in data["focus"]
         )
         print(f"  ensuite        : {focus}")
@@ -746,10 +760,21 @@ def cmd_resume(args: argparse.Namespace) -> int:
         print("  aucune séance encore enregistrée — première séance à démarrer")
 
     print()
+    suite_ready = bool(
+        (stopped and stopped["rule"] in bank)
+        or (data["focus"] and all(row["rule"] in bank for row in data["focus"]))
+    )
     if running:
         print("# Poursuivre : record après chaque item, session end à la fin.")
+    elif suite_ready:
+        print("# Démarrage immédiat (banque déjà là) :")
+        print("#   1. python3 scripts/coach.py session start --theme \"…\"")
+        print("#   2. Premier message à Ella = encouragement d’ouverture (§6.0)")
+        print("#   3. Puis items via coach.py items — AUCUNE phrase d’attente")
+        print("# Interdit : « Juste un instant… » tant que la banque de la règle est prête.")
     else:
         print("# Démarrer : python3 scripts/coach.py session start --theme \"…\"")
+        print("# Banque manquante sur la suite : préparer en coulisses avant le 1er item (D29).")
     if data["needs_commit"]:
         print("# Puis conserver la séance close : git add progress/ && git commit && git push")
     return 0

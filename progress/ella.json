@@ -2,7 +2,7 @@
   "learner": "Ella",
   "grade": "11e CO",
   "default_level": "N3",
-  "updated_at": "2026-08-01T13:01:37+00:00",
+  "updated_at": "2026-08-02T11:18:08+00:00",
   "rules": {
     "01": {
       "attempts": 13,
@@ -204,6 +204,15 @@
       "note": "Séance NotebookLM. Reprise de « j’en ai fini », puis 7 questions sur les classes de mots (nom, adjectif, déterminant, verbe, préposition) : hors périmètre du mémento, donc non comptées dans la progression. Séance interrompue sans clôture sur une question restée sans réponse.",
       "ended_by": "auto",
       "idle_minutes_at_close": null
+    },
+    {
+      "id": "2026-08-02-1",
+      "theme": "Règle 1 : sujet et complément du verbe",
+      "section": null,
+      "started_at": "2026-08-02T11:18:08+00:00",
+      "ended_at": null,
+      "target_minutes": 30,
+      "items": []
     }
   ]
 }

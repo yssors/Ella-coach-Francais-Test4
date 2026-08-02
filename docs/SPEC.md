@@ -118,7 +118,7 @@ Types MVP :
 4. **Expliquer** (« quelle règle ? ») — mode coaching fort
 5. **Dictée courte** (mots à savoir + 1 règle)
 
-Banque en place : `exercises/NN-slug.json`, un fichier par règle, tirage par `coach.py items` (D19). Couverture actuelle : **règles 34 à 39**, 6 items par règle (4 N3, 1 N2, 1 N1).
+Banque en place : `exercises/NN-slug.json`, un fichier par règle, tirage par `coach.py items` (D19). Couverture actuelle : **règles 34 à 39**, 6 items par règle (4 N3, 1 N2, 1 N1). **Aucun item improvisé en chat** : règle sans banque → rédaction dans `exercises/`, validation, commit, puis tirage (D29).
 
 Chaque item : `id`, `level` (`N1` | `N2` | `N3`), `type`, `prompt`, `answer`, `rule_ids[]`, `traps[]`, `explanation`, et `cite` (`{rule, contains}`) — d’où le script tire la citation littérale et sa page. Détail du schéma : [`../exercises/README.md`](../exercises/README.md).
 
@@ -390,7 +390,7 @@ Commande de contrôle complète : `python3 scripts/validate_content.py && python
 
 ## 9. Décisions
 
-Toutes tranchées et consignées dans [`DECISIONS.md`](DECISIONS.md) : D1 premier bloc (homophones 34–39 outillés) · D2 Claude Code + CLI · D3 JSON local · D4 FR · D5 niveau 11e · D7 items rédigés puis validés mécaniquement · D8 nom produit · D9 difficulté N3 par défaut · D10 citation mot pour mot + page · D11 ton · D12 actions déterministes scriptées · D13 récap · D14 journalisation · D15 mot de motivation · D16 30 min · D17 ordre du récap · D18 encouragement d’ouverture · D19 format de la banque · D28 journal Markdown des séances.
+Toutes tranchées et consignées dans [`DECISIONS.md`](DECISIONS.md) : D1 premier bloc (homophones 34–39 outillés) · D2 Claude Code + CLI · D3 JSON local · D4 FR · D5 niveau 11e · D7 items rédigés puis validés mécaniquement · D8 nom produit · D9 difficulté N3 par défaut · D10 citation mot pour mot + page · D11 ton · D12 actions déterministes scriptées · D13 récap · D14 journalisation · D15 mot de motivation · D16 30 min · D17 ordre du récap · D18 encouragement d’ouverture · D19 format de la banque · D28 journal Markdown des séances · D29 pas d’improvisation — banque d’abord.
 
 Seule décision encore ouverte : **D6**, le diagnostic de texte libre, à reprendre une fois la banque d’items étendue.
 
@@ -410,7 +410,7 @@ Le MVP est OK quand :
 8. [x] Aucune action déterministe n’est faite à la main : `validate_content.py` et `test_coach.py` passent.
 9. [x] Une séance démarre **sans installation**, y compris en session cloud (D20).
 
-Reste à faire pour couvrir tout l’examen : étendre la banque d’items aux 53 autres règles (le coach peut déjà les enseigner et les citer, mais doit rédiger les items à la volée).
+Reste à faire pour couvrir tout l’examen : étendre la banque d’items aux 53 autres règles. Le coach peut déjà les enseigner et les citer ; s’il manque la banque pour une règle du jour, il la rédige **avant** de poser des items (annonce courte à Ella, pas d’improvisation en chat — D29).
 
 ---
 
@@ -423,7 +423,7 @@ Reste à faire pour couvrir tout l’examen : étendre la banque d’items aux 5
 | Surcharge / démotivation | Séances courtes, récap avec progrès visibles et jalons /59, choix du thème par Ella |
 | Récap flatteur ou approximatif | Chiffres issus de `coach.py session end` uniquement ; ni note globale ni éloge générique |
 | Ambiguïté mémento (ex. PP) | Décomposer en `statements` atomiques ; exercices unitaires |
-| Exercices trop faciles pour une 11e | N3 par défaut + leviers de calibrage (`CLAUDE.md` §3) ; contrôle qualité « ≥ 80 % N3 » |
+| LLM pose un item improvisé | D29 + CLAUDE.md §3 : banque d’abord, tirage par `coach.py items` uniquement |
 | Découragement face au niveau examen | Protocole de descente N3 → N2 → N1 annoncé, remontée dès 2 réussites, humour dans les passages ingrats |
 | Citation inventée ou page fausse | Citation produite par `coach.py cite` (page issue de `citations.json`) et contrôlée par `coach.py verify` |
 | Comptes de progression approximatifs | Progression et niveaux calculés par `coach.py record` ; fichier jamais édité à la main |

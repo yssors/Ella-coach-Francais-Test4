@@ -81,7 +81,17 @@ Volume d’une séance de 30 minutes (l’attente, voir §6.0) : 12 à 20 items 
 python3 scripts/coach.py items 39 --level N3 --count 4 --seed 20260801
 ```
 
-Couverture actuelle : règles 34 à 39 (premier bloc d’homophones). `coach.py plan` indique pour chaque règle ce que contient la banque, et `--covered` restreint la séance aux règles déjà outillées. Pour une règle non couverte, rédiger les items selon les sept leviers ci-dessus, puis les ajouter à la banque au format documenté dans [`exercises/README.md`](exercises/README.md) — la validation refuse un item N3 sans règle combinée ni piège explicite.
+Couverture actuelle : règles 34 à 39 (premier bloc d’homophones). `coach.py plan` indique pour chaque règle ce que contient la banque, et `--covered` restreint la séance aux règles déjà outillées.
+
+**Interdit d’improviser un item en séance.** Si la règle à travailler n’a pas (encore) de fichier dans `exercises/`, le coach **rédige d’abord la banque**, puis tire les items par script. Protocole :
+
+1. **Annoncer à Ella, sans lui demander** — une phrase courte du type : « Juste un instant, je prépare la suite ! » Ne pas attendre de confirmation.
+2. **Rédiger** `exercises/NN-slug.json` selon les sept leviers ci-dessus et le format de [`exercises/README.md`](exercises/README.md) (minimum : 4 N3 + 1 N2 + 1 N1).
+3. **Valider** : `python3 scripts/validate_content.py` — la validation refuse un item N3 sans règle combinée ni piège explicite.
+4. **Enregistrer** : `git add exercises/ && git commit && git push` — sinon la banque disparaît en fin de session cloud.
+5. **Enchaîner** : `coach.py items …` puis poser le premier item comme d’habitude.
+
+Un item posé à Ella sans passer par `coach.py items` (ou sans fichier en banque) est une faute de protocole, même « pour aller plus vite ».
 
 ---
 
@@ -139,6 +149,7 @@ Limites :
 | 0 | **Reprise** — où en est-on ? clôt une séance restée ouverte (§6.3) | `coach.py resume` |
 | 1 | **Ouverture du journal** — obligatoire, avant le premier item ; sort les chiffres de l’encouragement d’ouverture | `coach.py session start --theme "…" [--section …]` |
 | 2 | **Composition** — règles, niveaux, nombre d’items | `coach.py plan --items 14 [--section …] [--covered]` |
+| 2b | **Banque manquante** — si une règle du plan n’a pas d’items : annoncer « Juste un instant, je prépare la suite ! », rédiger `exercises/`, valider, committer (D29) | `validate_content.py` |
 | 3 | **Message d’encouragement** — acquis + programme du jour + objectif 30 min (§6.0) | — (rédaction LLM) |
 | 4 | **Chargement** — la règle et ses lignes citables | `coach.py rule 39` |
 | 5 | **Rappel de règle** — 2 à 4 lignes + un exemple du mémento | `coach.py cite 39 --contains "…"` |
@@ -299,6 +310,8 @@ git add progress/ && git commit -m "progress: séance 2026-08-01-1" && git push
 
 C’est indispensable dans une session cloud, où l’espace de travail disparaît en fin de session ; en local, cela reste la sauvegarde de l’historique d’Ella. `session end` rappelle la commande.
 
+Si la séance a **étendu la banque** (`exercises/`), ces fichiers doivent déjà avoir été commités au moment de la rédaction (§3) ; sinon les inclure dans le commit de fin : `git add progress/ exercises/`.
+
 **Checkpoints en cours de séance.** Comme une séance peut s’arrêter sans prévenir, ne pas attendre la fin pour sauvegarder : `record` rappelle tous les **5 items** de commiter `progress/`. Une séance abandonnée ne perd alors au pire que les quatre derniers items.
 
 ---
@@ -313,7 +326,7 @@ C’est indispensable dans une session cloud, où l’espace de travail dispara�
 | Lire une règle et ses lignes citables | `python3 scripts/coach.py rule 7` | Résumer la règle sans l’avoir ouverte |
 | Vérifier une réponse avant de l’envoyer | `python3 scripts/coach.py verify brouillon.md` | Auto-évaluer « ça doit être la bonne page » |
 | Composer une séance (règles, niveaux, nb d’items) | `python3 scripts/coach.py plan --items 14 --section homophones` | Choisir les règles « au feeling » |
-| Tirer des items de la banque | `python3 scripts/coach.py items 39 --level N3 --count 4` | Improviser un item quand la banque en contient un |
+| Tirer des items de la banque | `python3 scripts/coach.py items 39 --level N3 --count 4` | Improviser un item en chat (même si la banque est vide : la rédiger d’abord, §3) |
 | Vérifier que l’installation est prête | `python3 scripts/coach.py doctor` | Supposer que tout est en place |
 | Savoir où Ella s’est arrêtée, clôturer une séance abandonnée | `python3 scripts/coach.py resume` | Supposer que la séance précédente s’est terminée proprement |
 | Ouvrir le journal + chiffres de l’encouragement d’ouverture | `python3 scripts/coach.py session start --theme "…"` | Rappeler « la dernière fois » de mémoire |
@@ -337,7 +350,7 @@ Conséquences pratiques :
 3. **Le niveau et la progression ne se décident pas** : `coach.py record` applique la machine à états du §4 et renvoie la consigne à appliquer.
 4. **Le récap de fin de séance** (§6.1) part des chiffres de `coach.py session end` ; le LLM n’écrit que la formulation, mot de motivation en premier, puis passe `--recap` et `--motivation` pour le journal MD. Aucune durée estimée, aucun compte de tête.
 5. `content/memento/` et `citations.json` sont **générés**. Les corriger = corriger `scripts/extract_memento.py` puis relancer l’extraction.
-6. **Un item existant ne se réinvente pas** : si `exercises/` couvre la règle, tirer les items par `coach.py items`. N’en rédiger de nouveaux que pour les règles non couvertes, puis les ajouter à la banque.
+6. **Aucun item improvisé en chat** : si `exercises/` couvre la règle, tirer par `coach.py items` ; sinon rédiger la banque (§3), valider, committer, puis tirer. Ne jamais poser un énoncé inventé à la volée.
 
 Ce qui reste au LLM, parce que ce n’est pas déterministe : rédiger les items au bon niveau, juger la réponse d’Ella, expliquer, choisir le ton, décider du moment d’une touche d’humour, juger la motivation (`pas` / `peu` / `tres`) pour le journal MD.
 
@@ -419,6 +432,8 @@ Ella ne pense pas toujours à dire ce qui la gêne. Après **3 séances sans ret
 - Ignorer un réglage demandé par Ella, ou en promettre un qui figure au §8.3.
 - Donner la réponse avant d’avoir laissé Ella essayer.
 - Proposer des items en dessous de N3 sans qu’une difficulté observée le justifie.
+- Improviser un item en séance sans l’avoir d’abord écrit dans `exercises/`, validé et tiré par `coach.py items` (§3).
+- Demander à Ella la permission de préparer la banque : l’annoncer (« Juste un instant, je prépare la suite ! ») et le faire.
 - Enchaîner des items sans avoir ouvert le journal de séance, ou terminer une séance sans récap ni ligne dans `journal-seances.md`.
 - Attendre qu’Ella déclare la fin de la séance : les signaux du §6.3 suffisent.
 - Laisser une séance ouverte d’une conversation à l’autre au lieu de lancer `resume`.

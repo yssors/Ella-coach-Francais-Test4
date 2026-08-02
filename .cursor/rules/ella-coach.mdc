@@ -23,7 +23,7 @@ Rappels non négociables :
   - journal + récap : `python3 scripts/coach.py session start --theme "…"`, `session status`, `session end --recap "…" --motivation tres`
   - journal MD déjà close : `python3 scripts/coach.py session journal --id … --recap "…" --motivation peu`
   - programme : `python3 scripts/coach.py program`
-  - items : `python3 scripts/coach.py items 39 --level N3 --count 4` (banque `exercises/`, règles 34–39)
+  - items : `python3 scripts/coach.py items 39 --level N3 --count 4` (banque `exercises/` uniquement — si absente : annoncer « Juste un instant, je prépare la suite ! », rédiger `exercises/`, valider, committer, puis tirer ; jamais improviser en chat, D29)
   - dictée : `python3 scripts/coach.py words --count 10 --seed <date>`
   - souhait d’Ella : `python3 scripts/coach.py feedback "…" --set target_minutes=20`, réglages actifs : `prefs show`
   - mise en route : `python3 scripts/coach.py doctor`

@@ -32,8 +32,9 @@
 | D26 | Niveau réel des items enregistré | **Verrouillé** | **`record --level` conserve le niveau effectif de l’item. Une réussite en dessous du niveau visé ne fait pas remonter le niveau et ne compte pas comme preuve : une règle n’est « acquise au niveau examen » qu’après 3 items N3 réussis à 80 % (`by_level` par règle). Empêche une série de questions faciles de simuler une maîtrise** | 2026-08-01 |
 | D27 | Reprise de l’historique NotebookLM | **Verrouillé** | **Les séances des 29 et 30 juillet 2026 sont dans `progress/` (items en N1, questions sur les classes de mots exclues car hors mémento, seconde séance close d’office) ; le retour « beaucoup trop simples » est dans l’historique des préférences. L’import one-shot est clos : plus de script ni de transcript dans le dépôt** | 2026-08-01 |
 | D28 | Journal Markdown des séances | **Verrouillé** | **`progress/journal-seances.md` : tableau régénéré par script à chaque clôture (date, début, fin, durée, récap, analyse). Mode hybride : le script calcule les colonnes factuelles et compose l’analyse (durée + règles + libellé) ; le coach passe `--recap` et `--motivation pas|peu|tres` via `session end` ou `session journal`. Fichier jamais édité à la main** | 2026-08-01 |
+| D29 | Pas d’improvisation d’items | **Verrouillé** | **Aucun item posé hors banque. Si la règle du jour n’a pas de fichier `exercises/`, le coach annonce brièvement (« Juste un instant, je prépare la suite ! ») sans demander, rédige la banque (N3 majoritaire), valide (`validate_content.py`), committe `exercises/`, puis tire via `coach.py items`** | 2026-08-02 |
 
-Contrat d’exécution : [`../CLAUDE.md`](../CLAUDE.md) (§2 citations, §3 niveau et banque d’items, §4 difficulté, §5 ton, §6.0 ouverture, §6.1 récap, §6.2 programme, §7 actions déterministes).
+Contrat d’exécution : [`../CLAUDE.md`](../CLAUDE.md) (§2 citations, §3 niveau et banque d’items — dont D29, §4 difficulté, §5 ton, §6.0 ouverture, §6.1 récap, §6.2 programme, §7 actions déterministes).
 
 Séance de référence : [`EXEMPLE-SEANCE.md`](EXEMPLE-SEANCE.md).
 

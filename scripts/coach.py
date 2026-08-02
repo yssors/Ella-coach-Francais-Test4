@@ -130,13 +130,17 @@ def cmd_plan(args: argparse.Namespace) -> int:
             if stock < items:
                 manque = items - stock
                 print(f"  à compléter: {manque} item(s) {row['level']} à rédiger"
-                      " (CLAUDE.md §3) ou prendre le relais sur une autre règle")
+                      " dans exercises/ avant de poser (D29 — annoncer,"
+                      " ne pas improviser)")
         else:
-            print("  banque     : aucun item — à rédiger au niveau visé (CLAUDE.md §3)")
+            print("  banque     : aucun item — rédiger exercises/ d’abord"
+                  " (annoncer « Juste un instant, je prépare la suite ! »,"
+                  " valider, committer — D29 / CLAUDE.md §3)")
         print()
     if available < args.items:
         print(f"# Stock disponible : {available} items sur {args.items} prévus —"
-              f" ajouter une règle (--rules {args.rules + 1}) ou rédiger le complément.")
+              f" ajouter une règle (--rules {args.rules + 1}) ou rédiger le complément"
+              f" dans exercises/ (D29).")
     print("# Rappel : items au niveau indiqué, justification exigée, citation obligatoire.")
     custom = lib.customised(prefs)
     if custom:
@@ -338,7 +342,7 @@ def _print_motivation_brief(data: dict) -> None:
         bank = lib.bank_index()
         choices = " ou ".join(
             f"{row['ref']} — {row['title']}"
-            + ("" if row["rule"] in bank else " (items à rédiger)")
+            + ("" if row["rule"] in bank else " (rédiger banque d’abord — D29)")
             for row in data["next_focus"]
         )
         print(f"    - prochaine séance de {target} min : {choices} (laisser Ella choisir)")
@@ -728,7 +732,7 @@ def cmd_resume(args: argparse.Namespace) -> int:
     if data["focus"]:
         bank = lib.bank_index()
         focus = " ou ".join(
-            f"{row['ref']} — {row['title']}" + ("" if row["rule"] in bank else " (items à rédiger)")
+            f"{row['ref']} — {row['title']}" + ("" if row["rule"] in bank else " (rédiger banque d’abord — D29)")
             for row in data["focus"]
         )
         print(f"  ensuite        : {focus}")
@@ -981,7 +985,10 @@ def cmd_doctor(args: argparse.Namespace) -> int:
         if thin:
             notes.append(f"moins de 3 items N3 pour : {', '.join(thin)}")
     else:
-        problems.append("Aucun item dans exercises/ — le coach devrait en rédiger avant la séance")
+        problems.append(
+            "Aucun item dans exercises/ — rédiger la banque avant la séance"
+            " (D29 : annoncer, valider, committer — ne pas improviser)"
+        )
 
     state = lib.load_progress(args.progress)
     sessions = [s for s in state.get("sessions", []) if s.get("items")]

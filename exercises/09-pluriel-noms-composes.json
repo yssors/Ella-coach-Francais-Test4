@@ -1,0 +1,71 @@
+{
+  "rule": "09",
+  "ref": "Règle 9",
+  "title": "Pluriel des noms composés",
+  "items": [
+    {
+      "id": "09-n3-01",
+      "level": "N3",
+      "type": "corriger",
+      "prompt": "Mets au pluriel et justifie : « un pèse-lettre, un garde-robe, un garde-pêche, une arrière-pensée ».",
+      "answer": "des pèse-lettres, des garde-robes, des gardes-pêche, des arrière-pensées. — verbe invariable ; « garde » verbe → invariable ; « garde » personne → pluriel ; adverbe invariable + nom qui s’accorde.",
+      "rule_ids": ["09", "01"],
+      "traps": ["garde personne vs garde verbe", "verbe + nom invariable sur le verbe"],
+      "explanation": "Verbes/adverbes invariables ; GARDE s’accorde s’il désigne une personne.",
+      "cite": { "rule": "09", "contains": "gardes-pêche" }
+    },
+    {
+      "id": "09-n3-02",
+      "level": "N3",
+      "type": "corriger",
+      "prompt": "Corrige : « Elle est nue-tête ; j’arrive dans une demie-heure ; elle marche pied nu. »",
+      "answer": "Elle est nu-tête ; j’arrive dans une demi-heure ; elle marche pieds nus.",
+      "rule_ids": ["09", "07"],
+      "traps": ["nu/demi devant le nom = invariables + trait d’union", "nu après le nom s’accorde"],
+      "explanation": "Devant le nom : nu, demi invariables ; après : nu s’accorde en genre et nombre.",
+      "cite": { "rule": "09", "contains": "demi-heure" }
+    },
+    {
+      "id": "09-n3-03",
+      "level": "N3",
+      "type": "transformer",
+      "prompt": "Réécris au pluriel : « un chou-fleur, un grand-parent, un portefeuille, un bonheur ». Justifie ce qui change et ce qui ne change pas.",
+      "answer": "des choux-fleurs, des grands-parents, des portefeuilles, des bonheurs. — noms/adjectifs s’accordent si le sens le permet ; un seul mot → pluriel comme un nom simple.",
+      "rule_ids": ["09"],
+      "traps": ["un seul mot vs plusieurs mots", "nom+nom et adjectif+nom"],
+      "explanation": "En un mot : pluriel des noms simples ; en plusieurs mots : noms et adjectifs s’accordent.",
+      "cite": { "rule": "09", "contains": "verbes, des adverbes" }
+    },
+    {
+      "id": "09-n3-04",
+      "level": "N3",
+      "type": "expliquer",
+      "prompt": "Pourquoi « trois heures et demie » mais « une demi-heure » ? Puis corrige : « Il est arrivé à deux heures et demi. »",
+      "answer": "« demi » devant le nom (demi-heure) est invariable ; après le nom, « demie » s’accorde en genre. Correction : « Il est arrivé à deux heures et demie. »",
+      "rule_ids": ["09", "10"],
+      "traps": ["position de demi avant/après", "genre de « heure »"],
+      "explanation": "Nu et demi après le nom : demi s’accorde en genre.",
+      "cite": { "rule": "09", "contains": "pieds nus" }
+    },
+    {
+      "id": "09-n2-01",
+      "level": "N2",
+      "type": "completer",
+      "prompt": "Complète au pluriel : « des ___ (pèse-lettre), des ___ (arrière-pensée) ».",
+      "answer": "des pèse-lettres, des arrière-pensées",
+      "rule_ids": ["09"],
+      "explanation": "Le verbe reste invariable ; l’adverbe aussi ; le nom s’accorde.",
+      "cite": { "rule": "09", "contains": "verbes, des adverbes" }
+    },
+    {
+      "id": "09-n1-01",
+      "level": "N1",
+      "type": "choix",
+      "prompt": "Choisis : « des (garde-robes / gardes-robes) ».",
+      "answer": "garde-robes",
+      "rule_ids": ["09"],
+      "explanation": "Ici « garde » est un verbe → invariable.",
+      "cite": { "rule": "09", "contains": "gardes-pêche" }
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "rule": "10",
+  "ref": "Règle 10",
+  "title": "Féminin des noms",
+  "items": [
+    {
+      "id": "10-n3-01",
+      "level": "N3",
+      "type": "transformer",
+      "prompt": "Passe au féminin : « le boucher, le chanteur, l’acteur, le lycéen ». Puis accorde le verbe : « C’est elle qui ___ (chanter) le mieux. »",
+      "answer": "la bouchère, la chanteuse, l’actrice, la lycéenne. — C’est elle qui chante le mieux.",
+      "rule_ids": ["10", "06"],
+      "traps": ["-er → -ère", "-eur → -euse", "-teur → -trice", "-en double la consonne", "accord avec « qui »"],
+      "explanation": "Formations du féminin du mémento + accord avec l’antécédent de « qui ».",
+      "cite": { "rule": "10", "contains": "bouchère" }
+    },
+    {
+      "id": "10-n3-02",
+      "level": "N3",
+      "type": "corriger",
+      "prompt": "Corrige : « La doctoresse et l’enchanteresse, qui était présentes, ont accueilli la nouvelle épouse. »",
+      "answer": "La doctoresse et l’enchanteresse, qui étaient présentes, ont accueilli la nouvelle épouse.",
+      "rule_ids": ["10", "06", "07"],
+      "traps": ["féminins en -oresse / -eresse", "accord de « qui » au pluriel", "présent(e)s"],
+      "explanation": "Deux sujets → pluriel ; « épouse » est le féminin de « époux ».",
+      "cite": { "rule": "10", "contains": "épouse" }
+    },
+    {
+      "id": "10-n3-03",
+      "level": "N3",
+      "type": "corriger",
+      "prompt": "Corrige : « La candidate Veveysan a rencontré sa cousine américaine et une paysane du village. »",
+      "answer": "La candidate veveysanne a rencontré sa cousine américaine et une paysanne du village.",
+      "rule_ids": ["10", "13"],
+      "traps": ["doublement de consonne : Veveysan/Veveysanne, paysan/paysanne", "américaine avec -e", "accord de l’adjectif de nationalité"],
+      "explanation": "Certaines finales doublent la consonne au féminin (liste du mémento).",
+      "cite": { "rule": "10", "contains": "lycéenne" }
+    },
+    {
+      "id": "10-n3-04",
+      "level": "N3",
+      "type": "expliquer",
+      "prompt": "Donne le féminin de « acteur », « berger », « veuf », puis explique la formation de chacun. Ensuite, écris une phrase au féminin pluriel avec « lion » correctement accordé.",
+      "answer": "actrice (-teur → -trice) ; bergère (-er → -ère) ; veuve (changement de finale). Exemple : « Les lionnes se sont approchées. »",
+      "rule_ids": ["10", "07"],
+      "traps": ["trois formations différentes", "produire un pluriel + participe"],
+      "explanation": "Le mémento distingue -trice, -ère, et les changements de lettre finale.",
+      "cite": { "rule": "10", "contains": "actrice" }
+    },
+    {
+      "id": "10-n2-01",
+      "level": "N2",
+      "type": "completer",
+      "prompt": "Complète au féminin : « un cousin → une ___ ; un chanteur → une ___ ; un acteur → une ___ ».",
+      "answer": "une cousine ; une chanteuse ; une actrice",
+      "rule_ids": ["10"],
+      "explanation": "-in + e ; -eur → -euse ; -teur → -trice.",
+      "cite": { "rule": "10", "contains": "actrice" }
+    },
+    {
+      "id": "10-n1-01",
+      "level": "N1",
+      "type": "choix",
+      "prompt": "Choisis le féminin de « boucher » : (bouchère / bouchere / boucheure).",
+      "answer": "bouchère",
+      "rule_ids": ["10"],
+      "explanation": "Les noms en -er font leur féminin en -ère.",
+      "cite": { "rule": "10", "contains": "bouchère" }
+    }
+  ]
+}

@@ -374,10 +374,11 @@ Commande de contrôle complète : `python3 scripts/validate_content.py && python
 
 ### Phase 2 — Coaching opérationnel
 - [x] Banque d’items pour le premier bloc (homophones 34–39, 36 items).
+- [x] Banque socle reprise : règles 1, 6, 7, 9, 10 (accords / analyse) pour démarrer sans attente.
 - [x] Journal de séance, niveaux, récap et vue programme dans `progress/ella.json`.
 - [x] Journal Markdown parent (`progress/journal-seances.md`, D28).
 - [x] Séance de référence documentée + `coach.py doctor` pour la mise en route.
-- [ ] Étendre la banque aux homophones 40–46, puis aux accords 6–15.
+- [ ] Étendre la banque aux homophones 40–46, puis au reste des accords 8, 11–15.
 - [ ] Relecture spot-check fidélité vs PDF (règles critiques 6, 7, 14, 58…).
 
 ### Phase 3 — Diagnostic texte

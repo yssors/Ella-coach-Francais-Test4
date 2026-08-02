@@ -1,0 +1,71 @@
+{
+  "rule": "07",
+  "ref": "Règle 7",
+  "title": "Accord des participes passés",
+  "items": [
+    {
+      "id": "07-n3-01",
+      "level": "N3",
+      "type": "corriger",
+      "prompt": "Corrige : « Les clés qu’ils ont perdu était dans le jardin, et ces maisons sont abandonné. »",
+      "answer": "Les clés qu’ils ont perdues étaient dans le jardin, et ces maisons sont abandonnées.",
+      "rule_ids": ["07", "06"],
+      "traps": ["CVD antéposé avec avoir", "accord avec être", "accord de « était » avec « clés »"],
+      "explanation": "Avec avoir, accord avec le CVD placé avant ; avec être, accord avec le sujet.",
+      "cite": { "rule": "07", "contains": "CVD placé avant" }
+    },
+    {
+      "id": "07-n3-02",
+      "level": "N3",
+      "type": "corriger",
+      "prompt": "Corrige les deux participes : « Les enfants que j’ai vu jouer ; les photos que j’ai faites développer. »",
+      "answer": "Les enfants que j’ai vus jouer ; les photos que j’ai fait développer.",
+      "rule_ids": ["07", "01"],
+      "traps": ["CVD qui fait l’action de l’infinitif → accord", "fait + infinitif toujours invariable"],
+      "explanation": "« vus » : les enfants font l’action de jouer ; « fait » + infinitif reste invariable.",
+      "cite": { "rule": "07", "contains": "fait et laissé" }
+    },
+    {
+      "id": "07-n3-03",
+      "level": "N3",
+      "type": "corriger",
+      "prompt": "Corrige : « Elles se sont souvenu de leurs vacances, puis elles se sont lavé avant de sortir. »",
+      "answer": "Elles se sont souvenues de leurs vacances, puis elles se sont lavées avant de sortir.",
+      "rule_ids": ["07", "01"],
+      "traps": ["verbe toujours pronominal → accord avec le sujet", "pronominal de construction : CVD « se » avant → accord"],
+      "explanation": "« se souvenir » s’accorde avec le sujet ; « se laver » : ils ont lavé qui ? → se, placé avant.",
+      "cite": { "rule": "07", "contains": "se sont lavés" }
+    },
+    {
+      "id": "07-n3-04",
+      "level": "N3",
+      "type": "expliquer",
+      "prompt": "Pourquoi écrit-on « excepté la classe 11-6G » sans accord, mais « la classe 11-6G exceptée » avec accord ? Donne la règle, puis corrige : « Excepté les fautes signalés, le devoir est réussi. »",
+      "answer": "« excepté » est invariable avant le nom ; après le nom, il s’accorde. Correction : « Excepté les fautes signalées, le devoir est réussi. » (ou « les fautes signalées exceptées »).",
+      "rule_ids": ["07"],
+      "traps": ["excepté avant / après le nom", "second participe « signalé(e)s »"],
+      "explanation": "passé, excepté, étant donné, ci-joint : invariables avant le nom.",
+      "cite": { "rule": "07", "contains": "excepté" }
+    },
+    {
+      "id": "07-n2-01",
+      "level": "N2",
+      "type": "completer",
+      "prompt": "Accorde si besoin : « Les lettres qu’elle a ___ (écrire) ___ (être) longues. »",
+      "answer": "Les lettres qu’elle a écrites étaient longues.",
+      "rule_ids": ["07"],
+      "explanation": "CVD « que » (= lettres) avant → écrites ; « étaient » s’accorde avec le sujet « lettres ».",
+      "cite": { "rule": "07", "contains": "CVD placé avant" }
+    },
+    {
+      "id": "07-n1-01",
+      "level": "N1",
+      "type": "choix",
+      "prompt": "Choisis : « Ces maisons sont (abandonné / abandonnées). »",
+      "answer": "abandonnées",
+      "rule_ids": ["07"],
+      "explanation": "Avec être, le participe s’accorde avec le sujet.",
+      "cite": { "rule": "07", "contains": "avec être" }
+    }
+  ]
+}

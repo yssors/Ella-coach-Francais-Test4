@@ -62,6 +62,7 @@ Vérifie le schéma, l’unicité des identifiants, l’existence des règles ci
 
 ## Couverture actuelle
 
-Premier bloc d’homophones (D1) : règles **34 à 39**, 6 items par règle (4 N3, 1 N2, 1 N1).
+- Homophones (D1) : règles **34 à 39**, 6 items par règle (4 N3, 1 N2, 1 N1).
+- Socle prochaine séance : règles **1, 6, 7, 9, 10** (même volume) — reprise immédiate sans rédaction à chaud.
 
-**Extension (D29)** : si une règle n’a pas encore de fichier, le coach la rédige ici **avant** toute séance sur cette règle — annonce courte à Ella, validation, commit — jamais d’item improvisé en chat.
+**Extension (D29)** : si une règle n’a pas encore de fichier, le coach la rédige ici **avant** toute séance sur cette règle — Ella ne voit que l’attente (D30), validation et commit en coulisses — jamais d’item improvisé en chat.

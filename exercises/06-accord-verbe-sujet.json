@@ -1,0 +1,71 @@
+{
+  "rule": "06",
+  "ref": "Règle 6",
+  "title": "L’accord du verbe avec le sujet",
+  "items": [
+    {
+      "id": "06-n3-01",
+      "level": "N3",
+      "type": "corriger",
+      "prompt": "Corrige : « C’est toi qui chante le mieux, et beaucoup n’est pas d’accord avec le jury. » Justifie chaque accord.",
+      "answer": "C’est toi qui chantes le mieux, et beaucoup ne sont pas d’accord avec le jury. — « qui » s’accorde avec l’antécédent « toi » ; « beaucoup » commande le pluriel.",
+      "rule_ids": ["06", "01"],
+      "traps": ["antécédent de « qui »", "adverbe de quantité au pluriel"],
+      "explanation": "Accord avec l’antécédent de QUI ; adverbe de quantité → pluriel.",
+      "cite": { "rule": "06", "contains": "antécédent" }
+    },
+    {
+      "id": "06-n3-02",
+      "level": "N3",
+      "type": "corriger",
+      "prompt": "Corrige : « Toi et moi a bien ri, et dans ce contrat reste les principaux points à préciser. »",
+      "answer": "Toi et moi avons bien ri, et dans ce contrat restent les principaux points à préciser.",
+      "rule_ids": ["06", "01"],
+      "traps": ["personnes différentes : la 1re l’emporte", "inversion du sujet"],
+      "explanation": "« Toi et moi » → 1re personne du pluriel ; sujet inversé « les principaux points » → pluriel.",
+      "cite": { "rule": "06", "contains": "Toi et moi" }
+    },
+    {
+      "id": "06-n3-03",
+      "level": "N3",
+      "type": "corriger",
+      "prompt": "Corrige : « Ni les élèves ni le maître n’a compris le message, alors que Vincent ou Richard seront élus président demain. »",
+      "answer": "Ni les élèves ni le maître n’ont compris le message, alors que Vincent ou Richard sera élu président demain.",
+      "rule_ids": ["06", "07"],
+      "traps": ["ni… ni… généralement au pluriel", "ou : un seul à la fois → singulier", "accord du participe « élu »"],
+      "explanation": "Avec « ni », pluriel ; avec « ou » quand un seul peut faire l’action, singulier.",
+      "cite": { "rule": "06", "contains": "Ni les élèves" }
+    },
+    {
+      "id": "06-n3-04",
+      "level": "N3",
+      "type": "expliquer",
+      "prompt": "Explique pourquoi on écrit « C’étaient » dans « C’étaient le colonel, sa fille, leurs domestiques et leur guide », puis propose une phrase avec inversion du sujet correctement accordée.",
+      "answer": "Avec « c’est / c’était » suivi d’un nom au pluriel (ou d’une énumération), le verbe se met au pluriel. Exemple : « Cette salle où travaillent les enfants est silencieuse. »",
+      "rule_ids": ["06"],
+      "traps": ["c’est / c’étaient selon le nom qui suit", "produire une inversion correcte"],
+      "explanation": "Le mémento : avec c’est/c’était, pluriel si suivi d’un nom au pluriel.",
+      "cite": { "rule": "06", "contains": "C’étaient" }
+    },
+    {
+      "id": "06-n2-01",
+      "level": "N2",
+      "type": "completer",
+      "prompt": "Complète : « Beaucoup ___ pas de cet avis. Chacun ___ de ses affaires. »",
+      "answer": "Beaucoup ne sont pas de cet avis. Chacun s’occupe de ses affaires.",
+      "rule_ids": ["06"],
+      "explanation": "Adverbe de quantité → pluriel ; « chacun » → singulier.",
+      "cite": { "rule": "06", "contains": "Beaucoup" }
+    },
+    {
+      "id": "06-n1-01",
+      "level": "N1",
+      "type": "choix",
+      "prompt": "Choisis : « C’est toi qui (chante / chantes) le mieux. »",
+      "answer": "chantes",
+      "rule_ids": ["06"],
+      "explanation": "Accord avec l’antécédent « toi ».",
+      "cite": { "rule": "06", "contains": "antécédent" }
+    }
+  ]
+}

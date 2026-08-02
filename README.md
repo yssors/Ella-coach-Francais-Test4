@@ -113,7 +113,9 @@ python3 scripts/extract_memento.py
 
 ## État actuel
 
-Utilisable pour le bloc **homophones 34–39** (36 items). Le reste des 59 règles est extrait et citable, mais sans items en banque : le coach prépare alors `exercises/` en coulisses (Ella ne voit que « Juste un instant, je prépare la suite ! »), valide, committe, puis tire les items — **jamais d’improvisation en chat** (D29, D30).
+Utilisable pour les **homophones 34–39** et le **socle accords / analyse 1, 6, 7, 9, 10** (66 items). Le reste des 59 règles est extrait et citable, mais sans items en banque : le coach prépare alors `exercises/` en coulisses (Ella ne voit que « Juste un instant, je prépare la suite ! »), valide, committe, puis tire les items — **jamais d’improvisation en chat** (D29, D30).
+
+Prochaine séance d’Ella : banque déjà prête pour reprendre la **Règle 1** en N3, puis enchaîner sur **6 / 7** (ou 9 / 10) sans attente.
 
 Les deux séances des 29 et 30 juillet 2026 sont dans le suivi : 14 questions, aucune erreur, mais **aucune règle au niveau examen** — items N1, et Ella les a jugés « beaucoup trop simples ».
 

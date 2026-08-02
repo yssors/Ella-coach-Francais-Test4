@@ -1,0 +1,71 @@
+{
+  "rule": "01",
+  "ref": "Règle 1",
+  "title": "Comment trouver le sujet et le complément d’un verbe ?",
+  "items": [
+    {
+      "id": "01-n3-01",
+      "level": "N3",
+      "type": "expliquer",
+      "prompt": "Dans « Les lettres que la cousine a écrites à sa tante ont surpris tout le monde », trouve le sujet de « ont surpris », le CVD de « a écrites » et le CVI de « a écrites ». Justifie chaque réponse avec le test du mémento.",
+      "answer": "Sujet de « ont surpris » : « Les lettres » (qui est-ce qui a surpris ? / elles). CVD de « a écrites » : « que » (= les lettres), placé avant. CVI : « à sa tante » (a écrit à qui ?).",
+      "rule_ids": ["01", "07"],
+      "traps": ["sujet éloigné du verbe", "CVD antéposé sous forme de « que »", "CVI à ne pas confondre avec le CVD"],
+      "explanation": "Le sujet répond à « qui est-ce qui + verbe » ; le CVD à « sujet + verbe + qui/quoi » ; le CVI à « à qui / à quoi ».",
+      "cite": { "rule": "01", "contains": "qui est-ce qui + verbe" }
+    },
+    {
+      "id": "01-n3-02",
+      "level": "N3",
+      "type": "corriger",
+      "prompt": "Corrige si nécessaire et justifie en nommant sujet, CVD ou CVI : « Les élèves qui écoute le professeur leurs donnent attention. »",
+      "answer": "Les élèves qui écoutent le professeur leur donnent attention. — « qui » a pour antécédent « Les élèves » (pluriel) ; « leur » devant le verbe est invariable ; CVD de « donnent » = « attention », CVI = « leur ».",
+      "rule_ids": ["01", "06", "39"],
+      "traps": ["accord avec l’antécédent de « qui »", "leur / leurs devant un verbe", "distinguer CVI et CVD"],
+      "explanation": "« qui écoutent » s’accorde avec « les élèves » ; « leur » est CVI devant le verbe.",
+      "cite": { "rule": "01", "contains": "lui / leur / en" }
+    },
+    {
+      "id": "01-n3-03",
+      "level": "N3",
+      "type": "transformer",
+      "prompt": "Remplace le sujet, le CVD et le CVI par des pronoms dans « Les élèves apprécient les leçons d’orthographe et répondent au maître. » Puis justifie chaque remplacement.",
+      "answer": "Ils les apprécient et ils lui répondent. — sujet → ils/elles ; CVD → le/la/les ; CVI → lui/leur/en.",
+      "rule_ids": ["01", "06"],
+      "traps": ["deux verbes, deux compléments différents", "ne pas confondre CVD et CVI"],
+      "explanation": "Le mémento donne les tests de remplacement : il/elle ; le/la/les ; lui/leur/en.",
+      "cite": { "rule": "01", "contains": "le / la / les" }
+    },
+    {
+      "id": "01-n3-04",
+      "level": "N3",
+      "type": "expliquer",
+      "prompt": "Dans « Dans cette salle où travaillent les enfants, le silence règne », quel est le sujet de « travaillent » ? Quel piège faut-il éviter ? Justifie.",
+      "answer": "Sujet : « les enfants » (qui est-ce qui travaille ?). Piège : inversion du sujet — le sujet est après le verbe.",
+      "rule_ids": ["01", "06"],
+      "traps": ["inversion du sujet", "ne pas prendre « salle » pour sujet de « travaillent »"],
+      "explanation": "Poser « qui est-ce qui + verbe » évite de prendre le complément circonstanciel pour sujet.",
+      "cite": { "rule": "01", "contains": "qui est-ce qui + verbe" }
+    },
+    {
+      "id": "01-n2-01",
+      "level": "N2",
+      "type": "expliquer",
+      "prompt": "Dans « Les élèves apprécient les leçons d’orthographe », trouve le sujet et le CVD. Donne le test utilisé pour chacun.",
+      "answer": "Sujet : « Les élèves » (qui est-ce qui apprécie ?). CVD : « les leçons d’orthographe » (apprécient quoi ?).",
+      "rule_ids": ["01"],
+      "explanation": "Tests du mémento : « qui est-ce qui + verbe » et « sujet + verbe + qui/quoi ».",
+      "cite": { "rule": "01", "contains": "sujet + verbe + qui" }
+    },
+    {
+      "id": "01-n1-01",
+      "level": "N1",
+      "type": "choix",
+      "prompt": "Pour trouver le sujet, je pose la question : (a) sujet + verbe + qui/quoi ? (b) qui est-ce qui + verbe ? (c) sujet + verbe + à qui ?",
+      "answer": "(b) qui est-ce qui + verbe ?",
+      "rule_ids": ["01"],
+      "explanation": "Le mémento : pour le sujet, « qui est-ce qui + verbe ? » ou « qu’est-ce qui + verbe ? ».",
+      "cite": { "rule": "01", "contains": "qui est-ce qui + verbe" }
+    }
+  ]
+}

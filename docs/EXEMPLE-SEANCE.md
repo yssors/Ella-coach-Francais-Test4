@@ -1,6 +1,6 @@
 # Exemple de séance (30 min, homophones)
 
-Déroulé complet d’une séance conforme à [`../CLAUDE.md`](../CLAUDE.md). À gauche les commandes du coach, à droite ce qu’Ella lit. Toutes les citations de cet exemple passent `python3 scripts/coach.py verify docs/EXEMPLE-SEANCE.md`.
+Déroulé complet d’une séance conforme à [`../CLAUDE.md`](../CLAUDE.md). À gauche les commandes du coach (**coulisses**, jamais collées dans le chat — D30), à droite ce qu’Ella lit. Toutes les citations de cet exemple passent `python3 scripts/coach.py verify docs/EXEMPLE-SEANCE.md`.
 
 ---
 

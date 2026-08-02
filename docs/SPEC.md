@@ -390,7 +390,7 @@ Commande de contrôle complète : `python3 scripts/validate_content.py && python
 
 ## 9. Décisions
 
-Toutes tranchées et consignées dans [`DECISIONS.md`](DECISIONS.md) : D1 premier bloc (homophones 34–39 outillés) · D2 Claude Code + CLI · D3 JSON local · D4 FR · D5 niveau 11e · D7 items rédigés puis validés mécaniquement · D8 nom produit · D9 difficulté N3 par défaut · D10 citation mot pour mot + page · D11 ton · D12 actions déterministes scriptées · D13 récap · D14 journalisation · D15 mot de motivation · D16 30 min · D17 ordre du récap · D18 encouragement d’ouverture · D19 format de la banque · D28 journal Markdown des séances · D29 pas d’improvisation — banque d’abord.
+Toutes tranchées et consignées dans [`DECISIONS.md`](DECISIONS.md) : D1 premier bloc (homophones 34–39 outillés) · D2 Claude Code + CLI · D3 JSON local · D4 FR · D5 niveau 11e · D7 items rédigés puis validés mécaniquement · D8 nom produit · D9 difficulté N3 par défaut · D10 citation mot pour mot + page · D11 ton · D12 actions déterministes scriptées · D13 récap · D14 journalisation · D15 mot de motivation · D16 30 min · D17 ordre du récap · D18 encouragement d’ouverture · D19 format de la banque · D28 journal Markdown des séances · D29 pas d’improvisation — banque d’abord · D30 canal Ella (chat = exercices + attente).
 
 Seule décision encore ouverte : **D6**, le diagnostic de texte libre, à reprendre une fois la banque d’items étendue.
 
@@ -424,6 +424,7 @@ Reste à faire pour couvrir tout l’examen : étendre la banque d’items aux 5
 | Récap flatteur ou approximatif | Chiffres issus de `coach.py session end` uniquement ; ni note globale ni éloge générique |
 | Ambiguïté mémento (ex. PP) | Décomposer en `statements` atomiques ; exercices unitaires |
 | LLM pose un item improvisé | D29 + CLAUDE.md §3 : banque d’abord, tirage par `coach.py items` uniquement |
+| Coulisses collées dans le chat | D30 + CLAUDE.md §5.1 : Ella ne voit que l’utile (exercices / attente) |
 | Découragement face au niveau examen | Protocole de descente N3 → N2 → N1 annoncé, remontée dès 2 réussites, humour dans les passages ingrats |
 | Citation inventée ou page fausse | Citation produite par `coach.py cite` (page issue de `citations.json`) et contrôlée par `coach.py verify` |
 | Comptes de progression approximatifs | Progression et niveaux calculés par `coach.py record` ; fichier jamais édité à la main |

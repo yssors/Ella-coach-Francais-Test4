@@ -105,6 +105,8 @@ def cmd_plan(args: argparse.Namespace) -> int:
 
     print(f"# Séance — {args.items} items, {len(rows)} règle(s)")
     print(f"# Apprenante : {state.get('learner', 'Ella')} ({state.get('grade', '11e CO')})")
+    print("# Coulisses (D30) — ne pas coller ce bloc dans le chat ; Ella ne voit que"
+          " l’ouverture, les items, le feedback, le récap, ou « Juste un instant… »")
     print()
     available = 0
     for position, row in enumerate(rows):
@@ -133,14 +135,15 @@ def cmd_plan(args: argparse.Namespace) -> int:
                       " dans exercises/ avant de poser (D29 — annoncer,"
                       " ne pas improviser)")
         else:
-            print("  banque     : aucun item — rédiger exercises/ d’abord"
-                  " (annoncer « Juste un instant, je prépare la suite ! »,"
-                  " valider, committer — D29 / CLAUDE.md §3)")
+            print("  banque     : aucun item — rédiger exercises/ en coulisses"
+                  " (à Ella : seulement « Juste un instant, je prépare la suite ! » ;"
+                  " puis valider, committer — D29/D30 / CLAUDE.md §3 et §5.1)")
         print()
     if available < args.items:
         print(f"# Stock disponible : {available} items sur {args.items} prévus —"
               f" ajouter une règle (--rules {args.rules + 1}) ou rédiger le complément"
               f" dans exercises/ (D29).")
+        print("# Rappel D30 : ne pas narrer la préparation à Ella.")
     print("# Rappel : items au niveau indiqué, justification exigée, citation obligatoire.")
     custom = lib.customised(prefs)
     if custom:
@@ -682,6 +685,8 @@ def cmd_resume(args: argparse.Namespace) -> int:
         return 0
 
     print("Reprise — où Ella s’est arrêtée")
+    print("# Coulisses (D30) — ne pas coller ce bloc ; en tirer le récap / la suite,"
+          " puis parler à Ella sans jargon technique")
 
     closed = data["closed_automatically"]
     if closed:
